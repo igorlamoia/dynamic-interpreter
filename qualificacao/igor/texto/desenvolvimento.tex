@@ -575,93 +575,103 @@ A primeira etapa define o nome da linguagem e a identidade da customização (Fi
     \legend{Fonte: elaborado pelo autor.}
 \end{figure}
 
-Na segunda etapa, o usuário configura as palavras-chave dos tipos primitivos (Figura~\ref{fig:etapa2}).
+Na segunda etapa, o usuário configura as palavras-chave de entrada e saída, usadas para ler dados e exibir resultados (Figura~\ref{fig:etapa2}).
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa2.png}
-    \caption{Etapa 2 do assistente: configuração das palavras-chave de tipos primitivos.}
+    \caption{Etapa 2 do assistente: configuração das palavras-chave de entrada e saída.}
     \label{fig:etapa2}
     \legend{Fonte: elaborado pelo autor.}
 \end{figure}
 
-A terceira etapa permite redefinir as palavras-chave de controle de fluxo, como \texttt{if}, \texttt{else}, \texttt{for}, \texttt{while}, \texttt{break}, \texttt{continue} e \texttt{return}. Ela tem duas partes. A Figura~\ref{fig:etapa3-1} mostra a configuração das palavras-chave básicas.
+A terceira etapa define o modelo de tipagem da linguagem: tipado, com tipos específicos, ou não tipado, com uma palavra genérica para declarar variáveis (Figura~\ref{fig:etapa3-1}).
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa3_1.png}
-    \caption{Etapa 3 do assistente, primeira parte: palavras-chave básicas de controle de fluxo.}
+    \caption{Etapa 3 do assistente: escolha entre os modelos tipado e não tipado.}
     \label{fig:etapa3-1}
     \legend{Fonte: elaborado pelo autor.}
 \end{figure}
 
-A Figura~\ref{fig:etapa3-2} mostra a segunda parte, com a configuração estendida de construtores como \texttt{switch} e \texttt{case}.
+No modelo tipado, o usuário pode personalizar as palavras-chave dos tipos primitivos, como \texttt{int}, \texttt{float}, \texttt{bool} e \texttt{string} (Figura~\ref{fig:etapa3-2}).
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa3_2.png}
-    \caption{Etapa 3 do assistente, segunda parte: construtores estendidos de controle de fluxo.}
+    \caption{Etapa 3 do assistente: personalização das palavras-chave dos tipos primitivos.}
     \label{fig:etapa3-2}
     \legend{Fonte: elaborado pelo autor.}
 \end{figure}
 
-A quarta etapa permite substituir operadores lógicos e relacionais por palavras de uso natural, como uma alternativa de escrita a ser investigada, motivada pela discussão de escolhas sintáticas de \citeonline{stefik2013}. Primeiro, o usuário define os operadores lógicos, como \texttt{e}, \texttt{ou} e \texttt{não} (Figura~\ref{fig:etapa4-1}).
+A quarta etapa define a estrutura da linguagem. O usuário escolhe se os blocos serão delimitados por símbolos ou palavras, ou organizados por indentação. No modo delimitado, também pode personalizar os marcadores de abertura e fechamento (Figura~\ref{fig:etapa4-1}).
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa4_1.png}
-    \caption{Etapa 4 do assistente, primeira parte: operadores lógicos em forma de palavra.}
+    \caption{Etapa 4 do assistente: escolha entre blocos delimitados e indentação.}
     \label{fig:etapa4-1}
     \legend{Fonte: elaborado pelo autor.}
 \end{figure}
 
-Em seguida, redefine os operadores relacionais pelo mesmo princípio de palavras significativas (Figura~\ref{fig:etapa4-2}).
+Na mesma etapa, escolhe se o terminador de instrução, como o ponto e vírgula, será obrigatório ou opcional e se vetores e matrizes terão tamanho fixo ou dinâmico (Figura~\ref{fig:etapa4-2}).
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa4_2.png}
-    \caption{Etapa 4 do assistente, segunda parte: operadores relacionais em forma de palavra.}
+    \caption{Etapa 4 do assistente: terminador de instrução e tamanho de vetores e matrizes.}
     \label{fig:etapa4-2}
     \legend{Fonte: elaborado pelo autor.}
 \end{figure}
 
-A quinta etapa configura os literais booleanos e permite adotar termos como \texttt{verdadeiro} e \texttt{falso} no lugar de \texttt{true} e \texttt{false} (Figura~\ref{fig:etapa5}).
+A quinta etapa reúne a personalização dos literais booleanos e dos operadores lógicos e relacionais. É possível adotar, por exemplo, \texttt{verdadeiro} e \texttt{falso} no lugar de \texttt{true} e \texttt{false}, além de palavras para representar operadores. Essa possibilidade de escrita é motivada pela discussão de escolhas sintáticas de \citeonline{stefik2013} (Figura~\ref{fig:etapa5}).
 
 \begin{figure}[H]
     \centering
     \includegraphics[height=7cm,keepaspectratio]{Etapas/etapa5_1.png}
-    \caption{Etapa 5 do assistente: personalização dos literais booleanos.}
+    \caption{Etapa 5 do assistente: personalização dos literais booleanos e dos operadores.}
     \label{fig:etapa5}
     \legend{Fonte: elaborado pelo autor.}
 \end{figure}
 
-A sexta e última etapa dessa versão define os delimitadores de bloco, que podem ser chaves, palavras-chave ou indentação (Figura~\ref{fig:etapa6-1}).
+A sexta etapa personaliza as palavras-chave de controle de fluxo. A primeira parte abrange condicionais como \texttt{if}, \texttt{else}, \texttt{switch}, \texttt{case} e \texttt{default} (Figura~\ref{fig:etapa6-1}).
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa6_1.png}
-    \caption{Etapa 6 do assistente: definição dos delimitadores de bloco.}
+    \caption{Etapa 6 do assistente: personalização das palavras-chave de decisão condicional.}
     \label{fig:etapa6-1}
     \legend{Fonte: elaborado pelo autor.}
 \end{figure}
 
-Na mesma etapa, o usuário define o terminador de instrução (Figura~\ref{fig:etapa6-2}).
+Em seguida, configura as palavras-chave dos laços \texttt{while} e \texttt{for} (Figura~\ref{fig:etapa6-2}).
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa6_2.png}
-    \caption{Etapa 6 do assistente: definição do terminador de instrução.}
+    \caption{Etapa 6 do assistente: personalização das palavras-chave de repetição.}
     \label{fig:etapa6-2}
     \legend{Fonte: elaborado pelo autor.}
 \end{figure}
 
-Ao término do assistente, é exibida a pré-visualização consolidada da linguagem personalizada (Figura~\ref{fig:etapa6-3}).
+Ainda na sexta etapa, o usuário configura \texttt{return}, \texttt{break} e \texttt{continue}, que controlam o retorno de funções e a execução dos laços (Figura~\ref{fig:etapa6-3}).
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa6_3.png}
-    \caption{Pré-visualização final da linguagem personalizada, exibida ao término do assistente.}
+    \caption{Etapa 6 do assistente: personalização das palavras-chave de retorno e controle de laços.}
     \label{fig:etapa6-3}
+    \legend{Fonte: elaborado pelo autor.}
+\end{figure}
+
+A sétima etapa reúne o nome da linguagem, o resumo das regras estruturais, o vocabulário personalizado e uma comparação do código antes e depois da customização. Nela, o usuário confere as escolhas feitas ao longo do assistente antes de salvar a linguagem (Figura~\ref{fig:etapa7}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa7.png}
+    \caption{Etapa 7 do assistente: revisão das regras, do vocabulário e do código da linguagem personalizada.}
+    \label{fig:etapa7}
     \legend{Fonte: elaborado pelo autor.}
 \end{figure}
 

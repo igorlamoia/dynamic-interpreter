@@ -32,33 +32,34 @@
 \contentsline {figure}{\numberline {7.21}{\ignorespaces Página inicial da plataforma no tema escuro.}}{82}{figure.caption.261}%
 \contentsline {figure}{\numberline {7.22}{\ignorespaces Menu do usuário autenticado, com nome, papel e acesso ao painel.}}{82}{figure.caption.263}%
 \contentsline {figure}{\numberline {7.23}{\ignorespaces Etapa 1 do assistente: definição do nome da linguagem e da identidade da customização.}}{83}{figure.caption.265}%
-\contentsline {figure}{\numberline {7.24}{\ignorespaces Etapa 2 do assistente: configuração das palavras-chave de tipos primitivos.}}{84}{figure.caption.266}%
-\contentsline {figure}{\numberline {7.25}{\ignorespaces Etapa 3 do assistente, primeira parte: palavras-chave básicas de controle de fluxo.}}{84}{figure.caption.267}%
-\contentsline {figure}{\numberline {7.26}{\ignorespaces Etapa 3 do assistente, segunda parte: construtores estendidos de controle de fluxo.}}{85}{figure.caption.268}%
-\contentsline {figure}{\numberline {7.27}{\ignorespaces Etapa 4 do assistente, primeira parte: operadores lógicos em forma de palavra.}}{85}{figure.caption.269}%
-\contentsline {figure}{\numberline {7.28}{\ignorespaces Etapa 4 do assistente, segunda parte: operadores relacionais em forma de palavra.}}{86}{figure.caption.270}%
-\contentsline {figure}{\numberline {7.29}{\ignorespaces Etapa 5 do assistente: personalização dos literais booleanos.}}{86}{figure.caption.271}%
-\contentsline {figure}{\numberline {7.30}{\ignorespaces Etapa 6 do assistente: definição dos delimitadores de bloco.}}{87}{figure.caption.272}%
-\contentsline {figure}{\numberline {7.31}{\ignorespaces Etapa 6 do assistente: definição do terminador de instrução.}}{87}{figure.caption.273}%
-\contentsline {figure}{\numberline {7.32}{\ignorespaces Pré-visualização final da linguagem personalizada, exibida ao término do assistente.}}{88}{figure.caption.274}%
-\contentsline {figure}{\numberline {7.33}{\ignorespaces Tela ``Minhas Linguagens'', com uma linguagem salva na conta do aluno.}}{88}{figure.caption.276}%
-\contentsline {figure}{\numberline {7.34}{\ignorespaces Catálogo de linguagens da comunidade, com filtros e importação.}}{89}{figure.caption.277}%
-\contentsline {figure}{\numberline {7.35}{\ignorespaces Depuração passo a passo, com a execução parada em um ponto de parada e as variáveis no painel lateral.}}{90}{figure.caption.279}%
-\contentsline {figure}{\numberline {7.36}{\ignorespaces Mensagem de erro sintático exibida no editor e em notificação.}}{91}{figure.caption.280}%
-\contentsline {figure}{\numberline {7.37}{\ignorespaces Painel principal do professor.}}{91}{figure.caption.282}%
-\contentsline {figure}{\numberline {7.38}{\ignorespaces Turma vista pelo professor: participantes e estatísticas.}}{92}{figure.caption.283}%
-\contentsline {figure}{\numberline {7.39}{\ignorespaces Listas de exercícios vinculadas à turma, na visão do professor.}}{92}{figure.caption.284}%
-\contentsline {figure}{\numberline {7.40}{\ignorespaces Painel principal do aluno, com as turmas e a entrada em nova turma.}}{93}{figure.caption.285}%
-\contentsline {figure}{\numberline {7.41}{\ignorespaces Detalhe de uma turma visto pelo aluno.}}{93}{figure.caption.286}%
-\contentsline {figure}{\numberline {7.42}{\ignorespaces Listagem dos exercícios do professor.}}{94}{figure.caption.288}%
-\contentsline {figure}{\numberline {7.43}{\ignorespaces Criação de um novo exercício pelo professor.}}{94}{figure.caption.289}%
-\contentsline {figure}{\numberline {7.44}{\ignorespaces Detalhamento de um exercício.}}{95}{figure.caption.290}%
-\contentsline {figure}{\numberline {7.45}{\ignorespaces Listagem das listas de exercícios do professor.}}{95}{figure.caption.291}%
-\contentsline {figure}{\numberline {7.46}{\ignorespaces Detalhe de uma lista, com a linguagem obrigatória, os exercícios e as submissões.}}{96}{figure.caption.292}%
-\contentsline {figure}{\numberline {7.47}{\ignorespaces Vinculação de exercícios a uma lista.}}{96}{figure.caption.293}%
-\contentsline {figure}{\numberline {7.48}{\ignorespaces Publicação de uma lista para a turma.}}{97}{figure.caption.294}%
-\contentsline {figure}{\numberline {7.49}{\ignorespaces Listas de exercícios de uma turma, na visão do aluno.}}{97}{figure.caption.295}%
-\contentsline {figure}{\numberline {7.50}{\ignorespaces Submissões recebidas no detalhe de uma lista, na visão do professor.}}{98}{figure.caption.296}%
-\contentsline {figure}{\numberline {8.1}{\ignorespaces Casos de teste da persistência da linguagem personalizada (\texttt {keyword-language-storage.spec.ts}).}}{102}{figure.caption.301}%
-\contentsline {figure}{\numberline {8.2}{\ignorespaces Assistente na versão verificada em setembro de 2026, em janela de 1440 por 1000 pixels CSS: etapas na lateral e conteúdo em colunas.}}{107}{figure.caption.335}%
-\contentsline {figure}{\numberline {8.3}{\ignorespaces Assistente na versão verificada em setembro de 2026, em janela de 390 por 844 pixels CSS: etapas em linha e cartões empilhados.}}{107}{figure.caption.336}%
+\contentsline {figure}{\numberline {7.24}{\ignorespaces Etapa 2 do assistente: configuração das palavras-chave de entrada e saída.}}{84}{figure.caption.266}%
+\contentsline {figure}{\numberline {7.25}{\ignorespaces Etapa 3 do assistente: escolha entre os modelos tipado e não tipado.}}{84}{figure.caption.267}%
+\contentsline {figure}{\numberline {7.26}{\ignorespaces Etapa 3 do assistente: personalização das palavras-chave dos tipos primitivos.}}{85}{figure.caption.268}%
+\contentsline {figure}{\numberline {7.27}{\ignorespaces Etapa 4 do assistente: escolha entre blocos delimitados e indentação.}}{85}{figure.caption.269}%
+\contentsline {figure}{\numberline {7.28}{\ignorespaces Etapa 4 do assistente: terminador de instrução e tamanho de vetores e matrizes.}}{86}{figure.caption.270}%
+\contentsline {figure}{\numberline {7.29}{\ignorespaces Etapa 5 do assistente: personalização dos literais booleanos e dos operadores.}}{86}{figure.caption.271}%
+\contentsline {figure}{\numberline {7.30}{\ignorespaces Etapa 6 do assistente: personalização das palavras-chave de decisão condicional.}}{87}{figure.caption.272}%
+\contentsline {figure}{\numberline {7.31}{\ignorespaces Etapa 6 do assistente: personalização das palavras-chave de repetição.}}{87}{figure.caption.273}%
+\contentsline {figure}{\numberline {7.32}{\ignorespaces Etapa 6 do assistente: personalização das palavras-chave de retorno e controle de laços.}}{88}{figure.caption.274}%
+\contentsline {figure}{\numberline {7.33}{\ignorespaces Etapa 7 do assistente: revisão das regras, do vocabulário e do código da linguagem personalizada.}}{88}{figure.caption.275}%
+\contentsline {figure}{\numberline {7.34}{\ignorespaces Tela ``Minhas Linguagens'', com uma linguagem salva na conta do aluno.}}{89}{figure.caption.277}%
+\contentsline {figure}{\numberline {7.35}{\ignorespaces Catálogo de linguagens da comunidade, com filtros e importação.}}{90}{figure.caption.278}%
+\contentsline {figure}{\numberline {7.36}{\ignorespaces Depuração passo a passo, com a execução parada em um ponto de parada e as variáveis no painel lateral.}}{91}{figure.caption.280}%
+\contentsline {figure}{\numberline {7.37}{\ignorespaces Mensagem de erro sintático exibida no editor e em notificação.}}{92}{figure.caption.281}%
+\contentsline {figure}{\numberline {7.38}{\ignorespaces Painel principal do professor.}}{92}{figure.caption.283}%
+\contentsline {figure}{\numberline {7.39}{\ignorespaces Turma vista pelo professor: participantes e estatísticas.}}{93}{figure.caption.284}%
+\contentsline {figure}{\numberline {7.40}{\ignorespaces Listas de exercícios vinculadas à turma, na visão do professor.}}{93}{figure.caption.285}%
+\contentsline {figure}{\numberline {7.41}{\ignorespaces Painel principal do aluno, com as turmas e a entrada em nova turma.}}{94}{figure.caption.286}%
+\contentsline {figure}{\numberline {7.42}{\ignorespaces Detalhe de uma turma visto pelo aluno.}}{95}{figure.caption.287}%
+\contentsline {figure}{\numberline {7.43}{\ignorespaces Listagem dos exercícios do professor.}}{95}{figure.caption.289}%
+\contentsline {figure}{\numberline {7.44}{\ignorespaces Criação de um novo exercício pelo professor.}}{96}{figure.caption.290}%
+\contentsline {figure}{\numberline {7.45}{\ignorespaces Detalhamento de um exercício.}}{96}{figure.caption.291}%
+\contentsline {figure}{\numberline {7.46}{\ignorespaces Listagem das listas de exercícios do professor.}}{97}{figure.caption.292}%
+\contentsline {figure}{\numberline {7.47}{\ignorespaces Detalhe de uma lista, com a linguagem obrigatória, os exercícios e as submissões.}}{97}{figure.caption.293}%
+\contentsline {figure}{\numberline {7.48}{\ignorespaces Vinculação de exercícios a uma lista.}}{98}{figure.caption.294}%
+\contentsline {figure}{\numberline {7.49}{\ignorespaces Publicação de uma lista para a turma.}}{98}{figure.caption.295}%
+\contentsline {figure}{\numberline {7.50}{\ignorespaces Listas de exercícios de uma turma, na visão do aluno.}}{99}{figure.caption.296}%
+\contentsline {figure}{\numberline {7.51}{\ignorespaces Submissões recebidas no detalhe de uma lista, na visão do professor.}}{99}{figure.caption.297}%
+\contentsline {figure}{\numberline {8.1}{\ignorespaces Casos de teste da persistência da linguagem personalizada (\texttt {keyword-language-storage.spec.ts}).}}{103}{figure.caption.302}%
+\contentsline {figure}{\numberline {8.2}{\ignorespaces Assistente na versão verificada em setembro de 2026, em janela de 1440 por 1000 pixels CSS: etapas na lateral e conteúdo em colunas.}}{108}{figure.caption.336}%
+\contentsline {figure}{\numberline {8.3}{\ignorespaces Assistente na versão verificada em setembro de 2026, em janela de 390 por 844 pixels CSS: etapas em linha e cartões empilhados.}}{108}{figure.caption.337}%
