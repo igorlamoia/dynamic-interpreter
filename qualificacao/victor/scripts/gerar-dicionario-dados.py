@@ -25,17 +25,30 @@ def code(value):
     return r'\texttt{' + escape(value) + '}'
 
 
+def tipo(column):
+    """Tipo no dialeto PostgreSQL; texto sem tamanho declarado aparece como tal."""
+    compiled = code(column.type.compile(dialect=postgresql.dialect()))
+    if compiled == code('VARCHAR') and getattr(column.type, 'length', None) is None:
+        return compiled + ' (sem limite)'
+    return compiled
+
+
 tables = sorted(Base.metadata.tables.values(), key=lambda table: table.name)
 rows = [r'''% Gerado por scripts/gerar-dicionario-dados.py. Não editar manualmente.
 \chapter[APÊNDICE D -- DICIONÁRIO DE DADOS]{\parbox{0.9\textwidth}{\centering APÊNDICE D \textendash{} DICIONÁRIO DE DADOS}}
 \label{ap:dicionario-dados}
 
-Este apêndice documenta os modelos SQLAlchemy de \texttt{backend/app/models}, sem consultar um banco em execução. Os tipos são apresentados para o dialeto PostgreSQL. PK identifica chave primária; FK, chave estrangeira; UQ, unicidade; e a coluna Nulo informa se o atributo admite valor nulo. Os valores enumerados, as restrições compostas e os índices declarados são registrados após cada tabela. Uma FK sem ação de exclusão explicitada não equivale a uma cascata de exclusão no banco.
+Este apêndice documenta os modelos SQLAlchemy de \texttt{backend/app/models}, sem consultar um banco em execução. Os tipos são apresentados para o dialeto PostgreSQL. PK identifica chave primária; FK, chave estrangeira; UQ, unicidade; e a coluna Nulo informa se o atributo admite valor nulo. Os valores enumerados, as restrições compostas e os índices declarados são registrados após cada tabela. Uma FK sem ação de exclusão explicitada não equivale a uma cascata de exclusão no banco. Todos os atributos de texto foram declarados como \texttt{VARCHAR} sem tamanho máximo, indicados como \texttt{VARCHAR (sem limite)}. No PostgreSQL, esse tipo aceita cadeias de qualquer comprimento, até o limite de 1~GB por valor, e, na versão examinada, nem o banco nem os esquemas de entrada da API impõem um tamanho máximo a esses atributos.
 
 O relacionamento ORM de submissão com publicação utiliza os identificadores de lista e turma, mas não declara uma FK composta correspondente. Cascatas definidas apenas por \texttt{relationship} pertencem ao ORM, não às restrições SQL listadas aqui. A tabela técnica \texttt{alembic\_version}, mantida pelo Alembic, não integra o conjunto de entidades de domínio.
 ''']
 for table in tables:
-    rows += [r'\section*{'+code(table.name)+'}', r'\begingroup\footnotesize', r'\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}', r'\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr.28\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.23\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.09\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.40\linewidth-2\tabcolsep-5\arrayrulewidth\relax}|}',r'\hline', r'\textbf{Atributo} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Chaves e referências} \\ \hline',r'\endfirsthead',r'\hline \textbf{Atributo} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Chaves e referências} \\ \hline',r'\endhead']
+    # Reserva a altura estimada da tabela e das notas: tabelas curtas não se dividem entre páginas.
+    altura = 2.2 + 0.75 * (len(table.columns) + 1)
+    altura += sum(0.45 * (2 if 'TIMESTAMP' in str(c.type.compile(dialect=postgresql.dialect())) else (1 if c.foreign_keys and any(fk.ondelete for fk in c.foreign_keys) else 0)) for c in table.columns)
+    altura += 0.75 * (len([c for c in table.columns if getattr(c.type, 'enums', None)]) + len([x for x in table.constraints if type(x).__name__ in ('CheckConstraint',) or (type(x).__name__ in ('PrimaryKeyConstraint','UniqueConstraint') and len(x.columns) > 1)]) + len(table.indexes))
+    rows.append(r'\needspace{' + format(min(altura, 22.0), '.1f') + 'cm}')
+    rows += [r'\section*{'+code(table.name)+'}', r'\begingroup\footnotesize', r'\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}', r'\noindent\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.28\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.23\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.09\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.40\linewidth-2\tabcolsep-5\arrayrulewidth\relax}|}',r'\hline', r'\textbf{Atributo} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Chaves e referências} \\ \hline']
     for column in table.columns:
         keys = []
         if column.primary_key:
@@ -47,8 +60,8 @@ for table in tables:
             if fk.ondelete:
                 text += '; exclusão: ' + code(fk.ondelete)
             keys.append(text)
-        rows.append(' & '.join([code(column.name), code(column.type.compile(dialect=postgresql.dialect())), 'Sim' if column.nullable else 'Não', '; '.join(keys) or '--']) + r' \\ \hline')
-    rows += [r'\end{longtable}']
+        rows.append(' & '.join([code(column.name), tipo(column), 'Sim' if column.nullable else 'Não', '; '.join(keys) or '--']) + r' \\ \hline')
+    rows += [r'\end{tabular}', r'\par\medskip']
     notes = []
     for column in table.columns:
         values = getattr(column.type, 'enums', None)
@@ -70,20 +83,21 @@ for table in tables:
     rows += [r'\endgroup', '']
 (VOLUME/'texto/dicionario-dados.tex').write_text('\n'.join(rows).rstrip()+'\n')
 
-# Modelo lógico em notação de pé de galinha: cada tabela mostra suas colunas de chave
-# (PK, FK, UQ) e cada linha liga a coluna FK à chave primária referenciada.
-# Os demais atributos estão no apêndice.
-W, ROW, GAP = 5.4, 0.5, 1.0
-columns_x = [0.0, 7.6, 15.2]
-# Disposição obtida por busca local que minimiza cruzamentos; o número após cada
-# tabela é o espaço extra acima dela, em centímetros.
+# Modelo lógico em notação de pé de galinha: cada tabela mostra todos os seus atributos,
+# e cada linha liga a coluna FK à tabela referenciada. Cada referência tem uma pista
+# própria, sem trechos compartilhados com outras linhas.
+from itertools import product
+
+W, ROW, GAP, GW = 5.4, 0.5, 0.8, 2.6
+columns_x = [0.0, W + GW, 2 * (W + GW)]
 layout = [
-    [('exercise_list_items', 1.0), ('exercises', 0.5), ('test_cases', 0.5), ('languages', 2.0)],
-    [('class_exercise_lists', 0), ('submissions', 0.5), ('exercise_lists', 1.5), ('users', 0.5)],
-    [('classes', 2.0), ('class_members', 1.0), ('organizations', 0)],
+    ['exercise_list_items', 'exercises', 'test_cases', 'languages'],
+    ['class_exercise_lists', 'submissions', 'exercise_lists', 'users'],
+    ['classes', 'class_members', 'organizations'],
 ]
-assert {name for column in layout for name, _ in column} == {table.name for table in tables}, 'Atualize o layout para as novas tabelas.'
-gutters = {0: (-1.0, 0.0), 1: (W, columns_x[1]), 2: (columns_x[1] + W, columns_x[2]), 3: (columns_x[2] + W, columns_x[2] + W + 1.0)}
+assert {name for column in layout for name in column} == {table.name for table in tables}, 'Atualize o layout para as novas tabelas.'
+gutters = {0: (-GW, 0.0), 1: (W, columns_x[1]), 2: (columns_x[1] + W, columns_x[2]), 3: (columns_x[2] + W, columns_x[2] + W + GW)}
+
 
 def plain(value):
     return r'\texttt{' + str(value).replace('_', r'\_') + '}'
@@ -94,21 +108,8 @@ def key_label(column):
     return ', '.join(keys)
 
 
-row_y, boxes, rows_by_table, column_of = {}, {}, {}, {}
 by_name = {table.name: table for table in tables}
-for index, column_tables in enumerate(layout):
-    top = 0.0
-    for name, extra in column_tables:
-        table, x = by_name[name], columns_x[index]
-        top -= extra
-        shown = [c for c in table.columns if key_label(c)]
-        rows_by_table[name], column_of[name] = shown, index
-        for i, column in enumerate(shown):
-            row_y[(name, column.name)] = top - ROW * (i + 1) - ROW / 2
-        height = ROW * (len(shown) + 1 + (len(table.columns) > len(shown)))
-        boxes[name] = (x, top, x + W, top - height)
-        top -= height + GAP
-
+column_of = {name: i for i, names in enumerate(layout) for name in names}
 edges = []
 for table in tables:
     for column in table.columns:
@@ -116,26 +117,69 @@ for table in tables:
             edges.append({'src': table.name, 'col': column.name, 'dst': fk.column.table.name, 'pk': fk.column.name,
                           'optional': column.nullable})
 for edge in edges:
-    # Tabelas na mesma coluna usam um dos corredores laterais; colunas vizinhas, o corredor entre elas.
     a, b = column_of[edge['src']], column_of[edge['dst']]
     assert abs(a - b) <= 1, 'Referência entre colunas não vizinhas: ' + edge['src'] + ' -> ' + edge['dst']
     edge['options'] = (a, a + 1) if a == b else (max(a, b),)
 fk_count = len(edges)
 
 
-def side_x(table, gutter):
+refs_to = {}
+for edge in edges:
+    refs_to.setdefault((edge['dst'], edge['pk']), []).append(edge)
+
+
+def row_height(table, column):
+    """A linha da PK referenciada cresce para receber cada referência em uma altura própria."""
+    n = len(refs_to.get((table, column.name), []))
+    return max(ROW, 0.24 * (n + 1))
+
+
+def build_boxes(gaps):
+    boxes, row_y, row_top = {}, {}, {}
+    for index, names in enumerate(layout):
+        top = 0.0
+        for name, extra in zip(names, gaps[index]):
+            table, x = by_name[name], columns_x[index]
+            top -= extra
+            y = top - ROW
+            for column in table.columns:
+                h = row_height(name, column)
+                row_top[(name, column.name)] = (y, h)
+                row_y[(name, column.name)] = y - h / 2
+                y -= h
+            boxes[name] = (x, top, x + W, y)
+            top = y - GAP
+    return boxes, (row_y, row_top)
+
+
+def side_x(boxes, table, gutter):
     x1, _, x2, _ = boxes[table]
     return x2 if gutters[gutter][0] >= x2 else x1
 
 
-def place(members, gutter, lanes):
-    """Pontos de cada FK de um corredor, dadas as pistas de cada chave de destino."""
-    segs = []
-    for edge in members:
-        key = (edge['dst'], side_x(edge['dst'], gutter))
-        y1, y2 = row_y[(edge['src'], edge['col'])], row_y[(edge['dst'], edge['pk'])]
-        edge['points'] = [(side_x(edge['src'], gutter), y1), (lanes[key], y1), (lanes[key], y2), (side_x(edge['dst'], gutter), y2)]
-        segs += [(key, a, b) for a, b in zip(edge['points'], edge['points'][1:]) if a != b]
+def route(boxes, rows, combo, orders):
+    """Pontos de cada referência. Todas chegam na linha da PK de destino, cada uma em
+    uma altura própria dessa linha, para que duas linhas nunca se sobreponham."""
+    row_y, row_top = rows
+    segs, lanes = [], {}
+    for gutter in gutters:
+        members = [e for e, g in zip(edges, combo) if g == gutter]
+        start, end = gutters[gutter]
+        step = (end - start) / (len(members) + 1)
+        for rank, idx in enumerate(orders.get(gutter, [])):
+            lanes[id(members[idx])] = (start + step * (rank + 1), gutter)
+    for key, members in refs_to.items():
+        top, h = row_top[key]
+        # Distribui as chegadas pela linha da PK, das origens mais altas para as mais baixas.
+        ordered = sorted(members, key=lambda e: -row_y[(e['src'], e['col'])])
+        for j, e in enumerate(ordered):
+            e['arrive'] = top - h * (j + 1) / (len(members) + 1)
+    for e in edges:
+        lane, gutter = lanes[id(e)]
+        sx, dx = side_x(boxes, e['src'], gutter), side_x(boxes, e['dst'], gutter)
+        y1, y2 = row_y[(e['src'], e['col'])], e['arrive']
+        e['points'] = [(sx, y1), (lane, y1), (lane, y2), (dx, y2)]
+        segs += [(id(e), a, b) for a, b in zip(e['points'], e['points'][1:]) if a != b]
     return segs
 
 
@@ -148,99 +192,110 @@ def crossings_of(segs):
             h1, h2 = a1[1] == b1[1], a2[1] == b2[1]
             if h1 != h2:
                 (ha, hb), (va, vb) = ((a1, b1), (a2, b2)) if h1 else ((a2, b2), (a1, b1))
-                if min(ha[0], hb[0]) < va[0] < max(ha[0], hb[0]) and min(va[1], vb[1]) < ha[1] < max(va[1], vb[1]):
+                if min(ha[0], hb[0]) <= va[0] <= max(ha[0], hb[0]) and min(va[1], vb[1]) <= ha[1] <= max(va[1], vb[1]):
                     total += 1
-            elif h1 and a1[1] == a2[1] and max(min(a1[0], b1[0]), min(a2[0], b2[0])) < min(max(a1[0], b1[0]), max(a2[0], b2[0])):
-                total += 10
-            elif not h1 and a1[0] == a2[0] and max(min(a1[1], b1[1]), min(a2[1], b2[1])) < min(max(a1[1], b1[1]), max(a2[1], b2[1])):
-                total += 10
+            elif h1 and abs(a1[1] - a2[1]) < 1e-6 and max(min(a1[0], b1[0]), min(a2[0], b2[0])) < min(max(a1[0], b1[0]), max(a2[0], b2[0])):
+                total += 100
+            elif not h1 and abs(a1[0] - a2[0]) < 1e-6 and max(min(a1[1], b1[1]), min(a2[1], b2[1])) < min(max(a1[1], b1[1]), max(a2[1], b2[1])):
+                total += 100
     return total
 
 
-def best_lanes(members, gutter):
-    """Ordem das pistas de um corredor com menos cruzamentos; empate favorece linhas curtas."""
-    keys = sorted({(e['dst'], side_x(e['dst'], gutter)) for e in members})
-    start, end = gutters[gutter]
-    step = (end - start) / (len(keys) + 1)
-    result = None
-    for order in permutations(keys):
-        lanes = {k: start + step * (i + 1) for i, k in enumerate(order)}
-        segs = place(members, gutter, lanes)
-        score = (crossings_of(segs), sum(abs(b[0] - a[0]) + abs(b[1] - a[1]) for _, a, b in segs))
-        if result is None or score < result[0]:
-            result = (score, lanes)
-    return result
+def score_of(boxes, row_y, combo, orders):
+    segs = route(boxes, row_y, combo, orders)
+    return (crossings_of(segs), sum(abs(b[0] - a[0]) + abs(b[1] - a[1]) for _, a, b in segs))
 
 
-def evaluate(combo):
-    plan, score = {}, (0, 0)
+def best_orders(boxes, row_y, combo):
+    """Ordena as pistas de cada corredor pela altura média da referência e refina por trocas."""
+    orders = {}
     for gutter in gutters:
         members = [e for e, g in zip(edges, combo) if g == gutter]
-        if members:
-            for e in members:
-                e['gutter'] = gutter
-            (c, length), lanes = best_lanes(members, gutter)
-            plan[gutter] = lanes
-            score = (score[0] + c, score[1] + length)
-    return score, list(combo), plan
+        mid = lambda e: (row_y[0][(e['src'], e['col'])] + row_y[0][(e['dst'], e['pk'])]) / 2
+        orders[gutter] = sorted(range(len(members)), key=lambda i: mid(members[i]))
+    best = score_of(boxes, row_y, combo, orders)
+    improved = True
+    while improved:
+        improved = False
+        for gutter, order in orders.items():
+            for i in range(len(order)):
+                for j in range(i + 1, len(order)):
+                    trial = dict(orders)
+                    o = list(order); o[i], o[j] = o[j], o[i]
+                    trial[gutter] = o
+                    sc = score_of(boxes, row_y, combo, trial)
+                    if sc < best:
+                        best, orders, order, improved = sc, trial, o, True
+    return best, orders
 
 
-best = evaluate([edge['options'][0] for edge in edges])
-for _ in range(2):
+gap_choices = [0.0, 0.5, 1.0, 2.0]
+gaps = [[0.0] * len(names) for names in layout]
+combo = [edge['options'][0] for edge in edges]
+boxes, row_y = build_boxes(gaps)
+best = best_orders(boxes, row_y, combo) + (combo, [list(g) for g in gaps])
+for _ in range(3):
     for i, edge in enumerate(edges):
         for option in edge['options']:
-            trial = evaluate(best[1][:i] + [option] + best[1][i + 1:])
+            c = best[2][:i] + [option] + best[2][i + 1:]
+            b, r = build_boxes(best[3])
+            trial = best_orders(b, r, c) + (c, best[3])
             if trial[0] < best[0]:
                 best = trial
-(crossings, _), combo, plan = best
-groups = {}
-for edge, gutter in zip(edges, combo):
-    edge['gutter'] = gutter
-    groups.setdefault((gutter, edge['dst'], side_x(edge['dst'], gutter)), []).append(edge)
-assert all(len({e['optional'] for e in members}) == 1 for members in groups.values()), 'Grupo com FKs obrigatórias e opcionais.'
-for gutter, lanes in plan.items():
-    place([e for e in edges if e['gutter'] == gutter], gutter, lanes)
+    for ci, names in enumerate(layout):
+        for ti in range(len(names)):
+            for g in gap_choices:
+                gs = [list(x) for x in best[3]]
+                gs[ci][ti] = g
+                b, r = build_boxes(gs)
+                trial = best_orders(b, r, best[2]) + (best[2], gs)
+                if trial[0] < best[0]:
+                    best = trial
+(crossings, _), orders, combo, gaps = best
+boxes, rows = build_boxes(gaps)
+route(boxes, rows, combo, orders)
+assert crossings < 100, 'Há linhas sobrepostas na figura.'
 
 
 def fmt(point):
     return f'({point[0]:.2f},{point[1]:.2f})'
 
 
+arrow = lambda name, code: r'\pgfdeclarearrow{name=' + name + r',setup code={\pgfarrowssettipend{0pt}\pgfarrowssetlineend{0pt}\pgfarrowssetbackend{-13pt}\pgfarrowshullpoint{0pt}{3.5pt}\pgfarrowshullpoint{-13pt}{-3.5pt}},drawing code={\pgfsetdash{}{0pt}' + code + '}}%'
+bar = lambda x: rf'\pgfpathmoveto{{\pgfpoint{{{x}pt}}{{3.5pt}}}}\pgfpathlineto{{\pgfpoint{{{x}pt}}{{-3.5pt}}}}\pgfusepathqstroke'
+crow = r'\pgfpathmoveto{\pgfpoint{0pt}{3.5pt}}\pgfpathlineto{\pgfpoint{-7pt}{0pt}}\pgfpathlineto{\pgfpoint{0pt}{-3.5pt}}\pgfusepathqstroke'
+ring = lambda x: rf'\pgfpathcircle{{\pgfpoint{{{x}pt}}{{0pt}}}}{{2.4pt}}\pgfsetfillcolor{{white}}\pgfusepathqfillstroke'
 fig = [r'% Gerado por scripts/gerar-dicionario-dados.py. Não editar manualmente.',
-       r'\pgfdeclarearrow{name=CF many0,setup code={\pgfarrowssettipend{0pt}\pgfarrowssetlineend{0pt}\pgfarrowssetbackend{-13pt}\pgfarrowshullpoint{0pt}{3.5pt}\pgfarrowshullpoint{0pt}{-3.5pt}\pgfarrowshullpoint{-13pt}{0pt}},drawing code={\pgfsetdash{}{0pt}\pgfpathmoveto{\pgfpoint{0pt}{3.5pt}}\pgfpathlineto{\pgfpoint{-7pt}{0pt}}\pgfpathlineto{\pgfpoint{0pt}{-3.5pt}}\pgfusepathqstroke\pgfpathcircle{\pgfpoint{-10pt}{0pt}}{2.4pt}\pgfsetfillcolor{white}\pgfusepathqfillstroke}}%',
-       r'\pgfdeclarearrow{name=CF one,setup code={\pgfarrowssettipend{0pt}\pgfarrowssetlineend{0pt}\pgfarrowssetbackend{-8pt}\pgfarrowshullpoint{0pt}{3.5pt}\pgfarrowshullpoint{-8pt}{-3.5pt}},drawing code={\pgfsetdash{}{0pt}\pgfpathmoveto{\pgfpoint{-4pt}{3.5pt}}\pgfpathlineto{\pgfpoint{-4pt}{-3.5pt}}\pgfpathmoveto{\pgfpoint{-7pt}{3.5pt}}\pgfpathlineto{\pgfpoint{-7pt}{-3.5pt}}\pgfusepathqstroke}}%',
-       r'\pgfdeclarearrow{name=CF one0,setup code={\pgfarrowssettipend{0pt}\pgfarrowssetlineend{0pt}\pgfarrowssetbackend{-12pt}\pgfarrowshullpoint{0pt}{3.5pt}\pgfarrowshullpoint{-12pt}{-3.5pt}},drawing code={\pgfsetdash{}{0pt}\pgfpathmoveto{\pgfpoint{-4pt}{3.5pt}}\pgfpathlineto{\pgfpoint{-4pt}{-3.5pt}}\pgfusepathqstroke\pgfpathcircle{\pgfpoint{-9pt}{0pt}}{2.4pt}\pgfsetfillcolor{white}\pgfusepathqfillstroke}}%',
+       # O símbolo junto à tabela indica a cardinalidade máxima; o mais afastado, a mínima.
+       arrow('CF one', bar(-4) + bar(-8)),
+       arrow('CF one0', bar(-4) + ring(-9.5)),
+       arrow('CF many0', crow + ring(-10.5)),
+       arrow('CF many1', crow + bar(-10)),
        r'\resizebox{\linewidth}{!}{%',
        r'\begin{tikzpicture}[font=\footnotesize,'
        r'cell/.style={draw=black!70,anchor=north west,minimum width=' + f'{W}' + r'cm,text width=' + f'{W - 0.28:.2f}' + r'cm,minimum height=' + f'{ROW}' + r'cm,inner xsep=0.14cm,inner ysep=0pt,align=left,fill=white},'
        r'head/.style={cell,fill=black!12,align=center},'
        r'rel/.style={semithick,draw=black!80,line join=round,preaction={draw=white,line width=2.6pt,-}}]']
-for key, members in groups.items():
-    for edge in members:
-        points = [p for i, p in enumerate(edge['points']) if i == 0 or p != edge['points'][i - 1]]
-        tip = 'CF one0' if edge['optional'] else 'CF one'
-        fig.append(r'\draw[rel,{CF many0}-{' + tip + '}] ' + ' -- '.join(fmt(p) for p in points) + ';')
-    # Ponto de junção onde mais de uma referência segue pela mesma pista.
-    lane = plan[key[0]][key[1:]]
-    ys = sorted({row_y[(e['src'], e['col'])] for e in members} | {row_y[(members[0]['dst'], members[0]['pk'])]})
-    for y in ys[1:-1]:
-        fig.append(rf'\fill[black!80] ({lane:.2f},{y:.2f}) circle (2pt);')
+for edge in edges:
+    tip = 'CF one0' if edge['optional'] else 'CF one'
+    fig.append(r'\draw[rel,{CF many0}-{' + tip + '}] ' + ' -- '.join(fmt(p) for p in edge['points']) + ';')
+row_y, row_top = rows
 for table in tables:
     x, top, _, bottom = boxes[table.name]
     fig.append(rf'\node[head] at ({x:.2f},{top:.2f}) {{{plain(table.name)}}};')
-    for i, column in enumerate(rows_by_table[table.name]):
+    for column in table.columns:
+        y, h = row_top[(table.name, column.name)]
         label = r'\makebox[1.3cm][l]{\textsf{\scriptsize ' + key_label(column) + '}}' + plain(column.name)
-        fig.append(rf'\node[cell] at ({x:.2f},{top - ROW * (i + 1):.2f}) {{{label}}};')
-    rest = len(table.columns) - len(rows_by_table[table.name])
-    if rest:
-        fig.append(rf'\node[cell,text=black!60] at ({x:.2f},{bottom + ROW:.2f}) {{\makebox[1.3cm][l]{{}}\textit{{+{rest} atributo{"s" if rest > 1 else ""}}}}};')
+        fig.append(rf'\node[cell,minimum height={h:.2f}cm] at ({x:.2f},{y:.2f}) {{{label}}};')
     fig.append(rf'\draw[semithick] ({x:.2f},{top:.2f}) rectangle ({x + W:.2f},{bottom:.2f});')
 legend_y = min(box[3] for box in boxes.values()) - 0.9
+lx = columns_x[0] - GW
 fig += [
-    rf'\draw[rel,-{{CF one}}] (0,{legend_y:.2f}) -- ++(1,0) node[right,black] {{exatamente um}};',
-    rf'\draw[rel,-{{CF one0}}] (4.2,{legend_y:.2f}) -- ++(1,0) node[right,black] {{zero ou um (FK opcional)}};',
-    rf'\draw[rel,-{{CF many0}}] (10.4,{legend_y:.2f}) -- ++(1,0) node[right,black] {{zero ou muitos}};',
-    rf'\fill[black!80] (15.0,{legend_y:.2f}) circle (2pt) node[right,black,xshift=1pt] {{junção de referências à mesma chave}};',
+    rf'\node[anchor=west,font=\footnotesize\bfseries] at ({lx:.2f},{legend_y:.2f}) {{Cardinalidade (mínima, máxima):}};',
+    rf'\draw[rel,-{{CF one}}] ({lx + 5.6:.2f},{legend_y:.2f}) -- ++(1.1,0) node[right,black] {{um e somente um (1,1)}};',
+    rf'\draw[rel,-{{CF one0}}] ({lx + 11.2:.2f},{legend_y:.2f}) -- ++(1.1,0) node[right,black] {{zero ou um (0,1)}};',
+    rf'\draw[rel,-{{CF many0}}] ({lx + 5.6:.2f},{legend_y - 0.7:.2f}) -- ++(1.1,0) node[right,black] {{zero ou muitos (0,N)}};',
+    rf'\draw[rel,-{{CF many1}}] ({lx + 11.2:.2f},{legend_y - 0.7:.2f}) -- ++(1.1,0) node[right,black] {{um ou muitos (1,N)}};',
     r'\end{tikzpicture}}',
 ]
 (VOLUME/'Figuras/esquema-banco-atual.tex').write_text('\n'.join(fig)+'\n')

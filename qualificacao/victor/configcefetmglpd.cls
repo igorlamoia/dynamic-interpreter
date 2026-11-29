@@ -758,8 +758,8 @@
     \hspace{.45\textwidth}
     \begin{minipage}{.5\textwidth}
               \hyphenchar\font=-1 \sloppy
-              Trabalho de conclusão de curso apresentado ao Curso de Engenharia de Computação do Centro Federal de Educação 
-              Tecnológica de Minas Gerais, do Campus Leopoldina, como parte do requisito para obtenção do título de Bacharel em Engenharia de Computação.
+              Trabalho de conclusão de curso apresentado ao Curso de Engenharia de Computação da Universidade Federal de Ciência e Inovação 
+              de Minas Gerais, do Campus Leopoldina, como parte do requisito para obtenção do título de Bacharel em Engenharia de Computação.
     \end{minipage}%
 \end{center}
 \begin{center} Banca Examinadora: \end{center}
@@ -820,13 +820,13 @@ ciente dos:
  \item Artigos 297 a 299 do Código Penal;
  \item Decreto-Lei n 2.848 de 7 de dezembro de 1940;
  \item Lei no 9.610, de 19 de fevereiro de 1998, sobre os Direitos Autorais;
- \item Regulamento Disciplinar Discente do CEFET-MG;
+ \item Regulamento Disciplinar Discente da UFCI-MG;
  \item E que plágio consiste na reprodução de obra alheia e submissão dela como trabalho próprio ou na inclusão, em trabalho próprio, de ideias, textos, tabelas ou ilustrações (quadros, figuras, gráficos, fotografias, retratos, lâminas, desenhos, organogramas, fluxogramas, plantas, mapas e outros) transcritos de obras de terceiros sem a devida e correta citação da referência.
 \end{itemize}
 
 Por ser verdade, e por ter ciência do referido artigo, firmo a presente declaração, isentando 
 o(a) professor(a) orientador(a) \MakeUppercase{\textbf{\printaorientador}}
-\IfNonempty{\printacoorientador}{, o(a) professor(a) coorientador(a) \MakeUppercase{\textbf{\printacoorientador}}}, os membros da banca examinadora e o Centro Federal de Educação Tecnológica de Minas Gerais, 
+\IfNonempty{\printacoorientador}{, o(a) professor(a) coorientador(a) \MakeUppercase{\textbf{\printacoorientador}}}, os membros da banca examinadora e a Universidade Federal de Ciência e Inovação de Minas Gerais, 
 Campus Leopoldina, de qualquer responsabilidade.
 
 \begin{center}

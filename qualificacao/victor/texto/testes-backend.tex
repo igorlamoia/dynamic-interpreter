@@ -1,11 +1,11 @@
 \subsection{Testes do serviço FastAPI}
 \label{subsec:testes-backend}
 
-A suíte do serviço Python utiliza pytest e pytest-asyncio, com modo assíncrono automático definido na configuração do projeto. Os cenários combinam verificações de esquemas com testes das rotas e de sua integração com serviços e persistência. As \textit{fixtures} centralizam a preparação da aplicação e do banco, e as fábricas de dados criam usuários, organizações e atividades necessários a cada cenário. Essa organização corresponde aos mecanismos de preparação reutilizável apresentados na Seção~\ref{subsec:fundamentos-testes-api} \cite{pytest2026fixtures,pytestasyncio2026} (Apêndice~\ref{ap:repositorio}).
+A suíte do serviço Python utiliza pytest e pytest-asyncio, com modo assíncrono automático definido na configuração do projeto. Os cenários combinam verificações de esquemas com testes das rotas e de sua integração com serviços e persistência. As \textit{fixtures} centralizam a preparação da aplicação e do banco, e as fábricas de dados criam usuários, organizações e atividades necessários a cada cenário. Essa organização corresponde aos mecanismos de preparação reutilizável apresentados na Seção~\ref{subsec:fundamentos-testes-api} \cite{pytest2026fixtures,pytestasyncio2026}. A relação dos arquivos de teste e dos registros de verificação é apresentada no Apêndice~\ref{ap:repositorio}.
 
-O ambiente emprega SQLite em memória e sessões assíncronas do SQLAlchemy. Uma fixture cria as tabelas a partir dos modelos e insere a organização e o usuário de sistema; ao final da suíte, remove as tabelas. Os testes que utilizam o banco recebem uma sessão com transação e reversão ao término. A dependência de sessão da aplicação é substituída por essa sessão, e o HTTPX utiliza transporte ASGI para enviar requisições às rotas no próprio processo. Assim, as verificações observam respostas HTTP e efeitos no banco de teste, sem depender do serviço PostgreSQL da implantação \cite{fastapi2026async,fastapi2026overrides} (Apêndice~\ref{ap:repositorio}).
+O ambiente emprega SQLite em memória e sessões assíncronas do SQLAlchemy. Uma \textit{fixture} cria as tabelas a partir dos modelos e insere a organização e o usuário de sistema; ao final da suíte, remove as tabelas. Os testes que utilizam o banco recebem uma sessão com transação e reversão ao término. A dependência de sessão da aplicação é substituída por essa sessão, e o HTTPX utiliza transporte ASGI para enviar requisições às rotas no próprio processo. Assim, as verificações observam respostas HTTP e efeitos no banco de teste, sem depender do serviço PostgreSQL da implantação \cite{fastapi2026async,fastapi2026overrides}.
 
-Entre os casos relacionados à segurança estão o cadastro com retorno dos dados do usuário sem senha, a recusa de credenciais inválidas, a restrição de acesso à submissão de outro aluno e a impossibilidade de um aluno atribuir notas. Também há verificações de ausência de propriedades nas respostas resumidas: os testes de apresentação de linguagens conferem a omissão da configuração completa, enquanto os testes do histórico do exercício verificam que códigos enviados e submissões de colegas não sejam expostos naquele retorno (Apêndice~\ref{ap:repositorio}).
+Entre os casos relacionados à segurança estão o cadastro com retorno dos dados do usuário sem senha, a recusa de credenciais inválidas, a restrição de acesso à submissão de outro aluno e a impossibilidade de um aluno atribuir notas. Também há verificações de ausência de propriedades nas respostas resumidas: os testes de apresentação de linguagens conferem a omissão da configuração completa, enquanto os testes do histórico do exercício verificam que códigos enviados e submissões de colegas não sejam expostos naquele retorno.
 
 A Figura~\ref{lst:resumo-submissao} reproduz parte de um caso existente. A preparação da turma, dos alunos e das submissões foi omitida da listagem e está disponível no arquivo original. A asserção do estado HTTP precede a inspeção do conteúdo, de modo que uma resposta de erro sem os campos verificados não seja confundida com um resultado correto (Apêndice~\ref{ap:repositorio}).
 
@@ -24,7 +24,7 @@ for submission in response.json()["submissions"]:
     assert "codeSnapshot" not in submission
 assert "alice-v1" not in response.text
 \end{lstlisting}
-\legend{Fonte: elaborado pelo autor.}
+\legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 \subsection{Resultados e alcance da verificação}
@@ -50,7 +50,7 @@ Paginação & 1 & 4 & Páginas, totais, busca e compatibilidade das listagens. \
 Cenários complementares & 2 & 13 & Saúde do serviço, erros de autenticação e operações recusadas. \\\hline
 \textbf{Total} & \textbf{17} & \textbf{188} & Casos coletados e aprovados na revisão local. \\\hline
 \end{tabular}
-\legend{Fonte: elaboração própria a partir do registro de verificação de 19 de setembro de 2026 (Apêndice~\ref{ap:repositorio}).}
+\legend{Fonte: Elaborado pelo autor a partir do registro de verificação de 19 de setembro de 2026 (Apêndice~\ref{ap:repositorio}).}
 \end{table}
 \FloatBarrier
 
@@ -61,4 +61,4 @@ A contagem corresponde a casos executados e não a uma porcentagem de cobertura 
 
 O workflow atual executa verificações nas solicitações de integração e nos envios à branch \texttt{main}. O job denominado \texttt{unit} reúne Vitest para compilador e IDE e pytest para o back-end; seu nome não implica que todos os casos sejam unitários, pois há integração de rotas e persistência. Outro job executa Playwright com serviços locais em Docker. A implantação por SSH depende da aprovação dos dois jobs e só ocorre em envio à \texttt{main}. Esse arquivo documenta a condição para deploy (Apêndice~\ref{ap:repositorio}).
 
-Nos merges examinados, a dependência de sessão passou a encerrar a transação antes do envio da resposta, utilizando o escopo de função do FastAPI. A resposta de autenticação também passou a incluir o modelo de usuário, evitando uma consulta imediata adicional para obter seus dados. Essas alterações relacionam a consistência do serviço ao fluxo observado pela interface; sua presença no código é distinta da evidência produzida pela suíte com SQLite. A documentação do FastAPI descreve o momento de encerramento das dependências com esse escopo \cite{fastapi2026yield} (Apêndice~\ref{ap:repositorio}).
+Nos merges examinados, a dependência de sessão passou a encerrar a transação antes do envio da resposta, utilizando o escopo de função do FastAPI. A resposta de autenticação também passou a incluir o modelo de usuário, evitando uma consulta imediata adicional para obter seus dados. Essas alterações relacionam a consistência do serviço ao fluxo observado pela interface; sua presença no código é distinta da evidência produzida pela suíte com SQLite. A documentação do FastAPI descreve o momento de encerramento das dependências com esse escopo \cite{fastapi2026yield}.

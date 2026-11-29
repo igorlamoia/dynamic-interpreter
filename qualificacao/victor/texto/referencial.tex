@@ -60,7 +60,7 @@ O núcleo implementado neste trabalho cobre as fases de análise e a geração d
 
 \subsection{A Análise Léxica e o Reconhecimento de \textit{Tokens}}
 
-A análise léxica, frequentemente denominada \textit{scanner}, constitui a primeira fase do processo de compilação. A função primária deste módulo é realizar a leitura do programa fonte, caractere por caractere, e agrupá-los logicamente em unidades com significado gramatical, denominadas lexemas, conforme exemplificado na Figura \ref{fig:lexemas_nystrom}. 
+A análise léxica, frequentemente denominada \textit{scanner}, constitui a primeira fase do processo de compilação. A função primária deste módulo é realizar a leitura do programa fonte, caractere por caractere, e agrupá-los logicamente em unidades com significado gramatical, denominadas lexemas, conforme exemplificado na Figura \ref{fig:lexemas_nystrom}. Durante essa varredura, o analisador léxico também filtra as informações que não têm relevância para as fases posteriores, descartando espaços em branco, tabulações e comentários inseridos pelo programador \cite{aho1995}.
 
 \begin{figure}[htb]
     \centering
@@ -70,13 +70,11 @@ A análise léxica, frequentemente denominada \textit{scanner}, constitui a prim
     \legend{Fonte: \citeonline[p. 43]{nystrom2021}.}
 \end{figure}
 
-Durante essa varredura, o analisador léxico também atua filtrando informações que não possuem relevância para as fases posteriores, descartando ativamente espaços em branco, tabulações e comentários inseridos pelo programador.
-
-Lexema e \textit{token} são conceitos distintos. Um lexema é a sequência exata de caracteres no código-fonte que representa uma unidade léxica, ou seja, é a \textit{string} literal que foi digitada pelo usuário, como por exemplo a sequência ``123'' ou ``var''. Por outro lado, o \textit{token} é a representação lógica ou estrutura de dados gerada a partir desse lexema. Ele encapsula a classificação da unidade (sua classe ou categoria sintática, como identificador, palavra reservada ou operador) e, frequentemente, o valor original do lexema e sua posição no texto (linha e coluna) para auxiliar na emissão de erros sintáticos e semânticos \cite{nystrom2021,cooper2012}.
+Lexema e \textit{token} são conceitos distintos. \citeonline{cooper2012} explicam que um lexema é a sequência exata de caracteres no código-fonte que representa uma unidade léxica, ou seja, é a \textit{string} literal que foi digitada pelo usuário, como por exemplo a sequência ``123'' ou ``var''. O \textit{token}, por sua vez, é a representação lógica ou estrutura de dados gerada a partir desse lexema. Ele encapsula a classificação da unidade (sua classe ou categoria sintática, como identificador, palavra reservada ou operador) e, frequentemente, o valor original do lexema e sua posição no texto (linha e coluna) para auxiliar na emissão de erros sintáticos e semânticos, como detalha \citeonline{nystrom2021}.
 
 Para que o analisador léxico consiga identificar e classificar esses lexemas corretamente, a micro-sintaxe da linguagem de programação precisa ser formalmente descrita. Isso é feito com expressões regulares, uma notação concisa para especificar a estrutura exata de cada tipo de \textit{token} (como, por exemplo, a regra que define que um identificador deve começar com uma letra seguida de letras ou dígitos). As expressões regulares descrevem conjuntos de cadeias de caracteres chamados de linguagens regulares, que figuram entre as linguagens mais simples na hierarquia das linguagens formais \cite{price2001}.
 
-Embora as expressões regulares sejam excelentes para a especificação humana, o reconhecimento mecânico em tempo de execução exige um formalismo executável. Para a implementação computacional, as expressões regulares são traduzidas para autômatos finitos. Um autômato finito é uma máquina abstrata de transição de estados que atua como um reconhecedor. Ele processa a fita de entrada caractere por caractere, mudando de estado lógico; se, ao final da leitura de um lexema, o autômato atingir um estado de aceitação (estado final), o \textit{token} é validado e encaminhado para o analisador sintático.
+Embora as expressões regulares sejam excelentes para a especificação humana, o reconhecimento mecânico em tempo de execução exige um formalismo executável. Para a implementação computacional, as expressões regulares são traduzidas para autômatos finitos. Segundo \citeonline{aho1995}, um autômato finito é uma máquina abstrata de transição de estados que atua como um reconhecedor. Ele processa a fita de entrada caractere por caractere, mudando de estado lógico; se, ao final da leitura de um lexema, o autômato atingir um estado de aceitação (estado final), o \textit{token} é validado e encaminhado para o analisador sintático.
 
 Com autômatos finitos, a análise léxica tem custo linear em relação ao tamanho do código-fonte. Geradores de analisadores léxicos, como o \textit{Lex}, recebem as expressões regulares definidas pelo projetista da linguagem e geram o código de um autômato finito determinístico que reconhece os \textit{tokens} \cite{cooper2012}.
 
@@ -111,19 +109,17 @@ Uma vez que a estrutura gramatical do código é validada pela análise sintáti
 
 A verificação de tipos é outra atividade da análise semântica. Utilizando a árvore de derivação e as informações armazenadas na tabela de símbolos, o compilador checa se os operadores estão sendo aplicados a operandos compatíveis. Durante essa inspeção, o sistema infere os tipos das expressões e detecta interpretações de valores que seriam semanticamente inválidas. Caso a linguagem permita, o analisador também pode aplicar coerções, que são conversões implícitas de tipos (como transformar um inteiro em ponto flutuante) para viabilizar operações entre tipos distintos \cite{price2001,nystrom2021}.
 
-\subsubsection*{Tipos de Erros Semânticos}
-
-Diferente dos erros de sintaxe, as falhas semânticas ocorrem em códigos que possuem uma estrutura gramatical perfeita, mas que violam as regras de contexto ou significado da linguagem. O foco do tratamento de erros nesta fase é capturar inconsistências lógicas, destacando-se:
+Diferente dos erros de sintaxe, as falhas semânticas ocorrem em códigos que possuem uma estrutura gramatical perfeita, mas que violam as regras de contexto ou significado da linguagem. Ao tratar dos erros dessa fase, \citeonline{aho1995} destacam as seguintes inconsistências:
 
 \begin{itemize}
     \item \textbf{Incompatibilidade de Tipos:} Manifesta-se quando um operador é utilizado com operandos cujos tipos não podem interagir entre si, seja por falta de suporte da linguagem ou por ausência de regras de conversão. Um caso típico em linguagens fortemente tipadas é a tentativa de realizar operações aritméticas entre textos (\textit{strings}) e valores lógicos (booleanos).
     
     \item \textbf{Identificadores Não Declarados e Violações de Escopo:} Este erro surge quando o programa tenta acessar uma variável, função ou objeto que não foi definido ou que não está visível no bloco de código atual. Um exemplo comum é a tentativa de utilizar uma variável local fora dos limites do seu escopo de definição.
     
-    \item \textbf{Inconsistências de Aridade e Estruturais:} Refere-se a falhas na conformidade numérica de elementos. Isso inclui chamadas de funções com um número de parâmetros diferente do que foi estabelecido na assinatura original, ou o acesso a um \textit{array} utilizando um número de dimensões que não condiz com sua declaração \cite{aho1995}.
+    \item \textbf{Inconsistências de Aridade e Estruturais:} Refere-se a falhas na conformidade numérica de elementos. Isso inclui chamadas de funções com um número de parâmetros diferente do que foi estabelecido na assinatura original, ou o acesso a um \textit{array} utilizando um número de dimensões que não condiz com sua declaração.
 \end{itemize}
 
-No núcleo do projeto, as verificações semânticas são feitas durante a análise sintática, sem construir uma árvore completa, e cobrem os três grupos acima: identificadores não declarados, tipos em expressões, atribuições e índices, e aridade de funções e arranjos (Subseção~\ref{subsec:analise-semantica}). Algumas incompatibilidades de tipo, como converter um valor real em inteiro, geram aviso durante a análise; outras, como atribuir uma cadeia a uma variável inteira, são rejeitadas quando a instrução é executada.
+No núcleo do projeto, as verificações semânticas são feitas durante a análise sintática, sem construir uma árvore completa, e cobrem os três grupos acima: identificadores não declarados, tipos em expressões, atribuições, índices e argumentos, e número de dimensões dos arranjos; o número de argumentos das chamadas não é verificado (Subseção~\ref{subsec:analise-semantica}). Algumas incompatibilidades de tipo, como converter um valor real em inteiro, geram aviso durante a análise; outras, como atribuir uma cadeia a uma variável inteira, são rejeitadas quando a instrução é executada.
 
 % -------------------------------------------------------------------------------------------------------------
 \subsection{Geração de Código Intermediário}
@@ -131,8 +127,6 @@ No núcleo do projeto, as verificações semânticas são feitas durante a anál
 A geração de código intermediário atua como um elo estrutural entre as fases de análise (\textit{front-end}) e síntese (\textit{back-end}) de um compilador. Após a verificação estrutural e semântica do código fonte, o compilador normalmente gera uma representação intermediária explícita, cujo formato é projetado para ser largamente independente das especificidades da linguagem fonte e da arquitetura da máquina alvo. A principal vantagem dessa estratégia em múltiplos passos é resolver, de maneira gradativa, a barreira de complexidade existente na conversão direta de comandos de alto nível para instruções de baixo nível. Ademais, essa etapa viabiliza a otimização de código e facilita a portabilidade, permitindo que a mesma representação interna seja traduzida para diversas arquiteturas diferentes \cite{cooper2012,price2001}.
 
 Dentre as formas de representação linear utilizadas na literatura, destaca-se o uso do código de três endereços, que se assemelha a uma linguagem de montagem (\textit{assembly}) genérica e abstrata. Nesta notação, as expressões matemáticas e lógicas são desmembradas em instruções elementares que possuem, no máximo, três operandos. A grande distinção teórica entre o código intermediário e o código objeto final reside no fato de que o intermediário se abstém de especificar detalhes físicos de \textit{hardware}, como os registradores exatos e as posições absolutas de memória a serem alocadas \cite{nystrom2021}.
-
-\subsubsection*{Método de Geração Dirigida pela Sintaxe}
 
 Para fazer essa conversão, os compiladores costumam usar a tradução dirigida pela sintaxe. Esse método estende as gramáticas livres de contexto, permitindo a associação direta de atributos aos símbolos gramaticais e a vinculação de ações semânticas específicas às regras de produção.
 
@@ -215,7 +209,7 @@ Nesse contexto, destaca-se a prática do \textit{Test-Driven Development} (Desen
 
 O processo segue um ciclo de três etapas fundamentais, muitas vezes chamado de ciclo vermelho-verde-refatora (\textit{Red-Green-Refactor}), conforme ilustrado na Figura \ref{fig:ciclo_tdd}. Primeiro, escreve-se um teste que falha, definindo o comportamento desejado; em seguida, escreve-se o código mais simples possível para fazer o teste passar; por fim, o código de produção é refatorado para remover duplicações e melhorar sua estrutura.
 
-\begin{figure}[htb]
+\begin{figure}[H]
     \centering
     \caption{Ciclo de Desenvolvimento Guiado por Testes (TDD).}
     \label{fig:ciclo_tdd}
@@ -363,26 +357,27 @@ A Tabela~\ref{tab:comparativo} sintetiza as ferramentas examinadas segundo os tr
 
 \begingroup
 \footnotesize
+\SingleSpacing
 \captionsetup{width=\dimexpr\linewidth-8pt\relax}
 \setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.15}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr.14\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.22\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.23\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.23\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.18\linewidth-2\tabcolsep-6\arrayrulewidth\relax}|}
+\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{|>{\raggedright\arraybackslash}m{\dimexpr.14\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}m{\dimexpr.22\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}m{\dimexpr.23\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}m{\dimexpr.23\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}m{\dimexpr.18\linewidth-2\tabcolsep-6\arrayrulewidth\relax}|}
 \caption[Comparativo entre as ferramentas analisadas e a plataforma proposta, segundo os três eixos de análise.]{Comparativo entre as ferramentas analisadas e a plataforma proposta,\\segundo os três eixos de análise.}
 \label{tab:comparativo}\\
 \hline
 
-        \textbf{Ferramenta} & \textbf{Escolhas de interface} & \textbf{Recursos pedagógicos} & \textbf{Estratégias de interação} & \textbf{Personalização da sintaxe pelo estudante} \\
+        \centering\arraybackslash\textbf{Ferramenta} & \centering\arraybackslash\textbf{Escolhas de interface} & \centering\arraybackslash\textbf{Recursos pedagógicos} & \centering\arraybackslash\textbf{Estratégias de interação} & \centering\arraybackslash\textbf{Personalização da sintaxe pelo estudante} \\
 \hline
 \endfirsthead
 \multicolumn{5}{c}{\tablename~\thetable{} -- continuação}\\
 \hline
 
-        \textbf{Ferramenta} & \textbf{Escolhas de interface} & \textbf{Recursos pedagógicos} & \textbf{Estratégias de interação} & \textbf{Personalização da sintaxe pelo estudante} \\
+        \centering\arraybackslash\textbf{Ferramenta} & \centering\arraybackslash\textbf{Escolhas de interface} & \centering\arraybackslash\textbf{Recursos pedagógicos} & \centering\arraybackslash\textbf{Estratégias de interação} & \centering\arraybackslash\textbf{Personalização da sintaxe pelo estudante} \\
 \hline
 \endhead
 \multicolumn{5}{r}{Continua na próxima página.}\\
 \endfoot
-\multicolumn{5}{l}{Fonte: elaborado pelo autor.}\\
+\multicolumn{5}{l}{Fonte: Elaborado pelo autor.}\\
 \endlastfoot
 
         Portugol Studio e Webstudio

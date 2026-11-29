@@ -1,282 +1,104 @@
+Este capítulo apresenta a classificação da pesquisa e as etapas em que o trabalho foi conduzido, com as ferramentas empregadas em cada uma delas. Os resultados de cada etapa são apresentados nos capítulos seguintes, indicados ao final da descrição de cada etapa.
 
-Este capítulo descreve a abordagem metodológica adotada para o desenvolvimento do interpretador dinâmico proposto, detalhando a arquitetura geral do sistema, as decisões de projeto que sustentam cada fase do compilador implementado e os mecanismos de integração com a plataforma web. A condução do trabalho seguiu as etapas previstas no cronograma do projeto, contemplando, na revisão para a segunda fase do Trabalho de Conclusão de Curso, a revisão bibliográfica, a especificação do escopo da linguagem e de seus elementos configuráveis, a modelagem da arquitetura do interpretador, a implementação das análises léxica e sintática, a geração e a execução do código intermediário e a integração entre o núcleo do compilador e o ambiente web.
+\section{Classificação da Pesquisa}
+\label{sec:classificacao-pesquisa}
 
-A descrição da implementação foi conferida inicialmente em 16 de setembro de 2026, na revisão \texttt{b4372bf}. Em 19 de setembro, a análise foi ampliada para a revisão \texttt{e0a012b}, contemplando os testes do serviço Python, os contratos de resposta, os controles de acesso e o fluxo de integração contínua. Os resultados locais da nova execução são identificados nas seções de testes; as capturas anteriores conservam seu caráter histórico (Apêndice~\ref{ap:repositorio}).
+Segundo a classificação de \citeonline{prodanov2013}, esta pesquisa é de natureza aplicada, pois produz conhecimento dirigido a um problema prático e específico: o atrito sintático que estudantes enfrentam no primeiro contato com a programação, tratado aqui por meio de um núcleo de tradução e execução em que a linguagem pode ser personalizada. Quanto à abordagem, a pesquisa é qualitativa e quantitativa. A parte quantitativa está nos escores dos questionários padronizados, nas frequências das respostas em escala e na contagem dos testes automatizados executados; a parte qualitativa, na análise das respostas abertas e na descrição da implementação a partir do código-fonte.
 
-A construção do sistema foi conduzida de forma incremental e iterativa, orientada pelas práticas técnicas do \textit{Extreme Programming} discutidas na Seção~\ref{subsec:xp}. Convém explicitar de que modo essas práticas foram efetivamente instanciadas em uma equipe de dois integrantes, uma vez que o método foi adotado de forma parcial e deliberada. Não se estabeleceram ciclos de duração fixa: o trabalho partiu de um conjunto mínimo de requisitos e avançou por acréscimos funcionais, e sempre que uma melhoria não prevista se mostrava pertinente durante a implementação, ela era incorporada naquele momento, em vez de ser postergada para um planejamento posterior. Essa incorporação contínua da mudança, e não a cadência fixa de entregas, é o traço do método que efetivamente governou o projeto \cite{beck2004,wildt2015}.
+Quanto aos objetivos, a pesquisa é exploratória e descritiva. É exploratória porque investiga um tema ainda pouco estudado, a personalização da sintaxe em ambientes de ensino de programação, e reúne informações que podem orientar estudos posteriores. É descritiva porque registra as características do núcleo construído e as opiniões dos participantes sem manipular variáveis \cite{prodanov2013}.
 
-Quanto à divisão de trabalho, este TCC concentra a atuação de Victor no núcleo de tradução e no back-end, enquanto o texto complementar de Igor trata do front-end. A colaboração manteve a propriedade coletiva do código: ambos os autores atuaram no levantamento de requisitos, no projeto, na implementação, no teste e na revisão, podendo alterar diferentes partes do sistema, com alterações registradas no histórico do repositório \cite{wildt2015}. As demais práticas foram adotadas nos termos descritos ao longo deste capítulo: o uso de testes automatizados, detalhado na Seção~\ref{sec:metodologia-testes}; o versionamento e o fluxo de implantação; o \textit{design} simples e a refatoração contínua, que orientaram a organização descrita na Seção~\ref{sec:modelagem-arquitetura}.
+Quanto aos procedimentos técnicos, o trabalho combina a pesquisa bibliográfica, feita a partir de livros, artigos e documentação técnica já publicados, e o levantamento, feito por questionários aplicados a um painel de especialistas e a uma turma de estudantes \cite{prodanov2013}. A esses procedimentos soma-se o desenvolvimento do \textit{software}, que é o artefato submetido à avaliação.
 
-O restante deste capítulo está organizado da seguinte maneira. A Seção~\ref{sec:modelagem-arquitetura} descreve a modelagem da arquitetura do projeto; a Seção~\ref{sec:especificacao-linguagem} especifica a linguagem e seus elementos configuráveis; a Seção~\ref{sec:metodologia-interpretador} detalha o núcleo do interpretador, fase a fase; a Seção~\ref{sec:integracao-plataforma} trata da integração entre o núcleo e a plataforma web; a Seção~\ref{sec:contratos-seguranca-backend} apresenta os contratos de resposta e os controles do back-end; e a Seção~\ref{sec:metodologia-testes} expõe a estratégia de testes automatizados.
+\section{Etapas do Trabalho}
+\label{sec:etapas}
 
-No ciclo de desenvolvimento guiado por testes tomado como referência, a escrita do teste precede a implementação da funcionalidade: primeiro se especifica o comportamento esperado em um teste que falha, depois se implementa o código necessário para fazê-lo passar e, por fim, se refatora preservando a aprovação da suíte. A integração de uma etapa à seguinte é uma verificação adicional, não o que caracteriza o TDD, conforme a prática consolidada por \citeonline{aniche2012} e \citeonline{martin_coder}. Os testes permitem verificar regressões nas configurações da linguagem.
+% Orientador: outras referências já publicadas que adotam as mesmas etapas serão acrescentadas aqui.
+Como o produto do trabalho é um \textit{software}, a condução seguiu o Método de Engenharia, que organiza um projeto em dez etapas: reconhecer necessidades; definir o problema; propor alternativas de solução; avaliar as alternativas; selecionar a alternativa preferida; especificar a solução e comunicar o projeto; implementar a solução; testar; analisar; e concluir \cite{febrace2021}. \citeonline{soares2025} condensaram essas etapas em seis, voltadas ao desenvolvimento de \textit{software}, e esta mesma adaptação foi adotada aqui. Portanto, para este trabalho foram adotadas seis etapas iterativas: \textbf{Etapa 1}, levantamento de referências e sistemas correlatos; \textbf{Etapa 2}, elicitação de requisitos e modelagem do \textit{software} utilizando técnicas de Engenharia de \textit{Software} e de Banco de Dados; \textbf{Etapa 3}, desenvolvimento do produto de \textit{software}; \textbf{Etapa 4}, planejamento e realização de testes para o \textit{software} desenvolvido; \textbf{Etapa 5}, manutenções no \textit{software} de acordo com os erros reportados na etapa de testes; e \textbf{Etapa 6}, disponibilização \textit{online} do \textit{software} desenvolvido. A Figura~\ref{fig:etapas-metodologia} exibe as etapas e a ordem entre elas.
+
+\begin{figure}[htbp]
+\centering
+\caption{Etapas do trabalho.}
+\label{fig:etapas-metodologia}
+\begin{tikzpicture}[
+    etapa/.style={draw=black!60,rounded corners=12pt,align=center,font=\footnotesize,text width=4.3cm,minimum height=1.45cm,inner sep=4pt},
+    seta/.style={-{Stealth[length=7pt]},thick}]
+\node[etapa,fill=green!12]  (e1) at (-4.6, 0.9)  {\textbf{ETAPA 1:}\\Levantamento de referências\\e sistemas correlatos};
+\node[etapa,fill=blue!10]   (e2) at ( 0.0, 3.1)  {\textbf{ETAPA 2:}\\Elicitação de requisitos e modelagem do \textit{software} com técnicas de Engenharia de \textit{Software} e de Banco de Dados};
+\node[etapa,fill=blue!10]   (e3) at ( 4.6, 0.9)  {\textbf{ETAPA 3:}\\Desenvolvimento do\\produto de \textit{software}};
+\node[etapa,fill=blue!10]   (e4) at ( 4.6,-2.3)  {\textbf{ETAPA 4:}\\Planejamento e realização de testes do \textit{software}};
+\node[etapa,fill=blue!10]   (e5) at ( 0.0,-4.5)  {\textbf{ETAPA 5:}\\Manutenções de acordo com os erros reportados nos testes};
+\node[etapa,fill=yellow!20] (e6) at (-4.6,-2.3)  {\textbf{ETAPA 6:}\\Disponibilização \textit{online}\\do \textit{software}};
+\draw[seta] (e1.north) to[bend left=18] (e2.west);
+\draw[seta] (e2.east) to[bend left=18] (e3.north);
+\draw[seta] (e3) -- (e4);
+\draw[seta] (e4.south) to[bend left=18] (e5.east);
+\draw[seta] (e5.west) to[bend left=18] (e6.south);
+\draw[seta] (e5.north) to[bend left=25] node[midway,left,font=\scriptsize,align=right,xshift=-2pt] {novo ciclo de\\desenvolvimento} (e3.south west);
+\end{tikzpicture}
+\legend{Fonte: Adaptado de \citeonline{soares2025}.}
+\end{figure}
+
+As etapas não foram percorridas uma única vez. Os erros apontados na Etapa~4 levaram às correções da Etapa~5 e a novos incrementos da Etapa~3, como indica a seta de retorno da Figura~\ref{fig:etapas-metodologia}, e esse ciclo se repetiu até a versão descrita neste texto. As subseções a seguir descrevem o que foi feito em cada etapa e com quais ferramentas.
+
+\subsection{Etapa 1: levantamento de referências e sistemas correlatos}
+
+A Etapa~1 caracterizou-se pela revisão de livros, artigos e documentação técnica sobre compiladores, interpretadores, práticas de engenharia de \textit{software} e ensino de programação, e pela pesquisa de ferramentas educacionais com propósito semelhante ao deste trabalho. Para cada ferramenta, registraram-se as escolhas de interface, os recursos pedagógicos, as estratégias de interação e a possibilidade de o estudante personalizar a sintaxe. Os resultados dessa etapa estão no Capítulo~\ref{cap:referencial}: os fundamentos teóricos nas primeiras seções e a comparação com os sistemas correlatos na Seção~\ref{sec:trabalhos-relacionados}.
+
+\subsection{Etapa 2: elicitação de requisitos e modelagem do \textit{software}}
+
+Na Etapa~2, foram definidos os casos de uso e os requisitos funcionais e não funcionais da plataforma, e o sistema foi modelado. Os casos de uso foram representados no diagrama de casos de uso da UML \cite{booch2006uml}. A arquitetura foi organizada em três unidades no mesmo repositório: o núcleo de tradução e execução, a IDE web e o serviço de \textit{back-end}. Os contratos entre essas unidades foram definidos nesta mesma etapa, entre eles as rotas da API.
+
+Para a modelagem do banco de dados, adotou-se o sistema gerenciador PostgreSQL. As tabelas, as chaves e as referências entre elas foram definidas no DataGrip\footnote{Disponível em: \url{https://www.jetbrains.com/datagrip/}.}, ferramenta de banco de dados da JetBrains, e depois mapeadas para as classes do SQLAlchemy, com o versionamento do esquema feito pelo Alembic. O modelo resultante foi revisado com o auxílio de uma ferramenta de inteligência artificial, conforme a Seção~\ref{sec:uso-ia}. Os resultados desta etapa estão no Capítulo~\ref{cap:proposta}: os casos de uso e os requisitos na Seção~\ref{sec:casos-uso-requisitos}, a arquitetura na Seção~\ref{sec:modelagem-arquitetura}, o banco de dados na Seção~\ref{subsec:modelagem-banco} e as rotas da API na Seção~\ref{subsec:rotas-api}.
+
+\subsection{Etapa 3: desenvolvimento do produto de \textit{software}}
+\label{subsec:etapa-desenvolvimento}
+
+A Etapa~3 corresponde à construção do \textit{software} e foi desdobrada em seis subetapas, cujos resultados estão no Capítulo~\ref{cap:proposta}:
+
+\begin{itemize}
+    \item \textbf{Etapa 3.1}, especificação da linguagem e dos elementos configuráveis: definição das construções suportadas, das variantes de escrita e das regras de validação da configuração (Seção~\ref{sec:especificacao-linguagem});
+    \item \textbf{Etapa 3.2}, análises léxica e sintática: implementação do analisador léxico com vocabulário configurável e do analisador sintático descendente recursivo (Subseções~\ref{subsec:analise-lexica} e~\ref{subsec:analise-sintatica});
+    \item \textbf{Etapa 3.3}, análise semântica e geração do código intermediário: verificações de contexto e emissão das instruções de três endereços durante a análise sintática (Subseções~\ref{subsec:analise-semantica} e~\ref{subsec:geracao-codigo-intermediario});
+    \item \textbf{Etapa 3.4}, interpretação: execução do código intermediário e tratamento dos erros de execução (Subseção~\ref{subsec:interpretacao});
+    \item \textbf{Etapa 3.5}, serviço de \textit{back-end}: implementação das rotas da API, da persistência e dos controles de acesso (Seção~\ref{sec:contratos-seguranca-backend});
+    \item \textbf{Etapa 3.6}, integração: ligação do núcleo de tradução à IDE web e à rota de correção de exercícios (Seção~\ref{sec:integracao-plataforma}).
+\end{itemize}
+
+O núcleo de tradução e execução foi escrito em TypeScript, e o serviço de \textit{back-end}, em Python, com o \textit{framework} FastAPI e o SQLAlchemy assíncrono. O código foi editado no Visual Studio Code, com o GitHub Copilot como recurso de autocompletar, e versionado com Git no GitHub.
+
+A construção foi incremental e iterativa, orientada pelas práticas técnicas do \textit{Extreme Programming} discutidas na Subseção~\ref{subsec:xp}, adotadas apenas nesta etapa e de forma parcial, ajustadas a uma equipe de dois integrantes. Não se estabeleceram ciclos de duração fixa: o trabalho partiu de um conjunto mínimo de requisitos e avançou por acréscimos funcionais, e as melhorias identificadas durante a implementação eram incorporadas naquele momento, sem esperar um planejamento posterior \cite{beck2004,wildt2015}. Também foram adotados o \textit{design} simples e a refatoração contínua, que orientaram a organização descrita na Seção~\ref{sec:modelagem-arquitetura}, e o desenvolvimento guiado por testes. No ciclo do TDD, o comportamento esperado é especificado primeiro em um teste que falha; depois se implementa o código necessário para fazê-lo passar e, por fim, refatora-se preservando a aprovação da suíte \cite{aniche2012,martin_coder}. Os testes do núcleo foram escritos com o Vitest e permitiram verificar regressões a cada mudança nas configurações da linguagem.
+
+O trabalho foi desenvolvido em dupla, conforme a pré-proposta aprovada, que distribui o projeto em funções complementares (Apêndice~\ref{ap:plano}). Ambos os autores atuaram no levantamento de requisitos, no projeto, na implementação, no teste e na revisão, em regime de propriedade coletiva do código, no qual qualquer integrante podia alterar qualquer parte do sistema e as alterações ficavam registradas no histórico do repositório \cite{wildt2015}. A revisão bibliográfica, a arquitetura geral, os contratos entre os módulos e a integração do núcleo à plataforma foram conduzidos em conjunto. Sobre essa base comum, este texto aprofunda o núcleo de tradução e execução e o serviço de \textit{back-end}, de responsabilidade do autor, enquanto o texto de Igor Lamoia Queiroz aprofunda a IDE web, a interface de personalização da linguagem e a experiência de uso. A divisão se justifica pela amplitude do projeto, que seria difícil de cobrir com profundidade suficiente por apenas um autor.
+
+\subsection{Etapa 4: planejamento e realização de testes}
+\label{subsec:etapa-testes}
+
+A Etapa~4 compreendeu os testes automatizados e as avaliações com participantes. Os testes do núcleo de tradução foram escritos com o Vitest, e os do serviço de \textit{back-end}, com o pytest; ambos rodam no GitHub Actions a cada envio ao repositório. As avaliações foram feitas com dois formulários, cujo planejamento e cujos resultados estão no Capítulo~\ref{cap:testes}. As amostras que responderam a cada um deles são descritas a seguir.
+
+O primeiro formulário, um teste de usabilidade, foi respondido por um painel de especialistas, entendidos aqui como professores e profissionais que atuam ou já atuaram com programação, seja como docentes de disciplinas da área, seja no desenvolvimento de \textit{software}. Os oito participantes foram convidados diretamente pelos autores e formam, portanto, uma amostra de conveniência, cujo tamanho resultou da disponibilidade dos convidados, e não de um cálculo amostral. Optou-se por não identificar os participantes, de modo que a caracterização do painel se apoia nas informações que eles próprios declararam no formulário: maior titulação, área de atuação, ferramentas de ensino de programação já conhecidas e tempo de experiência com programação. De acordo com essas declarações, três participantes têm doutorado, dois têm graduação e três têm ensino médio. Cinco atuam no desenvolvimento de \textit{software} e três são professores do ensino superior, e quatro deles lecionam ou já lecionaram disciplina que envolve programação. As respostas foram recebidas entre 1º e 9 de novembro de 2026.
+
+O segundo formulário, que compara duas versões de um mesmo programa, foi respondido por dezoito estudantes de uma turma do 1º ano do ensino médio técnico em Informática da UFCI-MG, Campus Leopoldina, também escolhida por conveniência. A aplicação ocorreu em 3 de novembro de 2026, depois de uma demonstração da plataforma feita pelos autores e de um período em que os próprios alunos a usaram. Para não identificar os estudantes, o formulário pedia a idade em faixas, e não em anos: nove marcaram a faixa de até 15 anos e nove a de 16 ou 17 anos, o que significa que todos eram menores de idade. Quanto à experiência anterior, nove declararam já ter programado um pouco, oito declararam programar com frequência e um declarou nunca ter programado.
+
+Como os especialistas são adultos, o formulário deles apresenta um termo de consentimento livre e esclarecido (TCLE). Já os estudantes, por serem menores de idade, receberam um termo de assentimento livre e esclarecido (TALE), redigido em linguagem adequada à idade. O assentimento registra a concordância do próprio estudante, mas não substitui o consentimento dos responsáveis legais, que não foi colhido. Os dois formulários foram aplicados como pesquisa de opinião, com participantes não identificados, e não passaram pelo comitê de ética da instituição. Os textos dos dois termos estão reproduzidos nos Anexos~\ref{an:tcle} e~\ref{an:tale}, a forma como cada um foi apresentado é descrita na Subseção~\ref{subsec:participantes-etica}, e as lacunas no registro do consentimento são tratadas como limitação no Capítulo~\ref{cap:consideracoes}.
+
+\subsection{Etapa 5: manutenções de acordo com os erros reportados}
+
+Na Etapa~5, os erros apontados pelos testes foram corrigidos. As falhas da suíte automatizada eram tratadas antes da integração à \textit{branch} principal, pois a implantação só ocorre quando todos os testes passam (Subseção~\ref{subsec:ci-backend}). Cada correção voltava a passar pela suíte, o que corresponde à seta de retorno da Figura~\ref{fig:etapas-metodologia}. Os problemas e as sugestões registrados pelos especialistas e pelos estudantes que não foram tratados dentro do prazo deste trabalho estão listados como encaminhamentos no Capítulo~\ref{cap:consideracoes}.
+
+\subsection{Etapa 6: disponibilização \textit{online}}
+
+Na Etapa~6, a plataforma foi implantada em um servidor virtual privado. O fluxo de integração contínua no GitHub Actions executa os testes e, quando todos são aprovados em um envio à \textit{branch} principal, publica a nova versão no servidor por SSH (Subseção~\ref{subsec:ci-backend}). A documentação das rotas da API fica disponível no endereço \url{https://api.dynamicinterpreter.com.br/docs}.
 
 \section{Uso de Ferramentas de Inteligência Artificial}
 \label{sec:uso-ia}
 
-Durante a programação, o autor usou o GitHub Copilot, integrado ao Visual Studio Code, como recurso de autocompletar. O autor digitava o código, e a ferramenta sugeria a continuação da linha ou do bloco; cada sugestão era aceita, alterada ou descartada pelo autor. Os testes do serviço de \textit{back-end}, escritos com pytest, e os testes de ponta a ponta, escritos com Playwright, foram desenvolvidos com o auxílio do Claude Code, assistente de programação da Anthropic, a partir das orientações dos autores, que revisaram e executaram esses testes. O autor modelou as tabelas do banco de dados no DataGrip e depois usou uma ferramenta de inteligência artificial para revisar essa modelagem. A arquitetura do núcleo de tradução e do serviço de \textit{back-end} foi definida pelos autores.
-
-Na redação, os autores escreveram a versão inicial dos capítulos e usaram um assistente de inteligência artificial (Claude, da Anthropic) para revisar o português. Na fase final, o mesmo assistente também reescreveu trechos e redigiu parágrafos a partir das correções indicadas pelo orientador e pelo revisor. Os autores revisaram todo o texto produzido ou alterado dessa forma e respondem pelo seu conteúdo.
-
-\section{Modelagem da Arquitetura do Projeto}
-\label{sec:modelagem-arquitetura}
-
-O sistema está organizado em três unidades de implementação no mesmo repositório: \texttt{packages/compiler}, que contém o núcleo de tradução e execução em TypeScript; \texttt{packages/ide}, que contém a aplicação Next.js e a interface React; e \texttt{backend}, que contém a API de persistência em Python, com FastAPI, SQLAlchemy assíncrono e PostgreSQL. A distinção entre regras de tradução, apresentação e persistência segue o princípio de separação de responsabilidades discutido por \citeonline{martin_clean}. O pacote do núcleo é consumido pela IDE como dependência local e pode ser exercitado diretamente pelos testes, sem depender de uma conexão com o banco de dados.
-
-Cabe explicitar quais padrões de projeto sustentam essa organização. O reconhecimento léxico emprega o padrão \textit{Factory Method}: a classe \texttt{LexerScannerFactory} examina o caractere corrente e devolve o analisador especializado capaz de tratá-lo (\textit{string}, número, comentário, identificador, terminador de instrução ou símbolo), sem que o \texttt{Lexer} precise conhecer as classes concretas. Esses analisadores, por sua vez, materializam o padrão \textit{Strategy}: todos derivam da classe abstrata \texttt{LexerScanner} e implementam a mesma operação \texttt{run}, o que permite acrescentar novas categorias de \textit{token} sem alterar o laço principal da varredura. Já a travessia da sequência de \textit{tokens} pelo analisador sintático segue o padrão \textit{Iterator}, encapsulado na classe \texttt{TokenIterator}, que oferece as operações de avanço, inspeção antecipada e consumo condicional sem expor a estrutura interna da coleção \cite{martin_clean}.
-
-A Figura~\ref{fig:arquitetura-geral-interpretador} distingue os locais de execução. No navegador, os \textit{hooks} \texttt{useLexerAnalyse} e \texttt{useIntermediatorCode} instanciam diretamente o \texttt{Lexer} e o \texttt{TokenIterator}. O primeiro produz os \textit{tokens}; o segundo coordena análise sintática, verificações semânticas e emissão de instruções de três endereços. O componente de terminal instancia o \texttt{Interpreter}, conectando suas funções de entrada e saída à interface. A depuração também reutiliza o núcleo no navegador, por meio de \texttt{useDebugSession}.
-
-\begin{figure}[p]
-    \centering
-    \caption{Arquitetura e locais de execução do núcleo na plataforma.}
-    \label{fig:arquitetura-geral-interpretador}
-    \input{Figuras/arquitetura-atual.tex}
-    \legend{Fonte: elaborado pelo autor a partir do código-fonte do projeto.}
-\end{figure}
-
-O servidor Next.js reutiliza as mesmas classes na rota \texttt{POST /api/submissions/}\allowbreak\texttt{validate}, destinada à avaliação automática de exercícios. A rota traduz o código recebido, consulta os casos de teste no serviço FastAPI e executa as instruções com entradas simuladas, comparando a saída com o resultado esperado. Os fluxos interativos de análise e de execução da IDE não dependem dessa rota: utilizam o pacote diretamente no navegador. A API FastAPI cuida de autenticação, linguagens, turmas, exercícios e submissões; ela não implementa as fases de tradução do código do estudante.
-
-\subsection{Modelagem do Banco de Dados}
-\label{subsec:modelagem-banco}
-
-Na literatura de banco de dados, o projeto costuma passar por três níveis: o modelo conceitual, que descreve as entidades e os relacionamentos do domínio sem depender do sistema gerenciador; o modelo lógico, que traduz esse modelo em tabelas, chaves e restrições; e o modelo físico, que define como o esquema é implementado em um sistema gerenciador específico \cite{elmasri2016,heuser2009}. Neste trabalho, a modelagem partiu do nível lógico, prática comum no desenvolvimento de sistemas: o autor definiu as tabelas, as chaves e as referências entre elas no DataGrip, ferramenta de banco de dados da JetBrains, que gera o \textit{script} SQL correspondente. A Figura~\ref{fig:esquema-banco} apresenta esse modelo lógico, e o Apêndice~\ref{ap:dicionario-dados} detalha os atributos.
-
-A persistência utiliza PostgreSQL e um esquema relacional mapeado pelas classes de \texttt{backend/app/models}. A Figura~\ref{fig:esquema-banco} apresenta as onze tabelas de domínio em notação de pé de galinha: cada tabela lista suas colunas de chave, e cada linha liga uma chave estrangeira à tabela referenciada, com a cardinalidade marcada nas extremidades. O Apêndice~\ref{ap:dicionario-dados} completa a figura com os 82 atributos, seus tipos, nulabilidade, chaves, restrições e índices extraídos dos metadados SQLAlchemy. Essa documentação descreve a versão do código-fonte examinada em 19 de outubro de 2026.
-
-\begin{figure}[p]
-    \centering
-    \caption{Tabelas e referências do esquema lógico da plataforma.}
-    \label{fig:esquema-banco}
-    \input{Figuras/esquema-banco-atual.tex}
-    \legend{Fonte: elaborado pelo autor a partir dos modelos SQLAlchemy; atributos no Apêndice~\ref{ap:dicionario-dados}.}
-\end{figure}
-\FloatBarrier
-
-O eixo de acesso reúne \texttt{organizations}, \texttt{users}, \texttt{classes} e \texttt{class\_members}. Os usuários compartilham uma tabela e são diferenciados pelo campo \texttt{role}, cujos valores no modelo são \texttt{ADMIN}, \texttt{TEACHER}, \texttt{STUDENT}, \texttt{COMMUNITY} e \texttt{SYSTEM}. O vínculo de um usuário com uma organização é opcional no esquema atual. A turma referencia uma organização e um professor; a associação entre aluno e turma é registrada por uma chave primária composta em \texttt{class\_members}.
-
-A tabela \texttt{languages} registra as linguagens configuradas: proprietário, nome, descrição, configuração em JSONB, dados de imagem, identificador de predefinição e informações de publicação. O campo \texttt{cloned\_from\_id} referencia uma linguagem de origem quando há clonagem, e \texttt{users.active\_language\_id} indica a linguagem ativa do usuário. O par proprietário e nome é único. Esses vínculos permitem documentar a persistência da personalização, ausente no esquema apresentado na qualificação.
-
-O conteúdo pedagógico é distribuído entre \texttt{exercises}, \texttt{test\_cases}, \texttt{exercise\_lists} e \texttt{exercise\_list\_items}. Exercícios e listas possuem política de linguagem \texttt{OPEN} ou \texttt{LOCKED} e uma referência opcional em \texttt{locked\_language\_id}. Uma restrição de verificação exige que essa referência esteja preenchida exatamente quando a política é \texttt{LOCKED}. Os casos de teste pertencem a exercícios e armazenam entrada e saída esperada; os itens de lista associam exercícios a listas, com peso e ordem. O relacionamento de exercícios com casos de teste ordena os resultados por \texttt{order\_index}. A remoção de casos de teste dependentes está configurada no relacionamento do ORM por \texttt{cascade="all, delete-orphan"}, o que deve ser distinguido de uma cláusula SQL \texttt{ON DELETE CASCADE}.
-
-A publicação de uma lista para uma turma é registrada em \texttt{class\_exercise\_lists}, cuja chave primária combina os identificadores da lista e da turma. A tabela armazena prazo, nota total, quantidade mínima de exercícios e instantes de publicação e atualização. Já \texttt{submissions} referencia exercício, lista, turma e estudante e conserva o código e a configuração de linguagem da tentativa nos campos \texttt{code\_snapshot} e \texttt{language\_snapshot}. Seus demais atributos registram o estado da submissão, a pontuação, o comentário do professor e a data de envio. Os valores de estado representam o ciclo de submissão e avaliação. O resultado de cada caso de teste fica no campo \texttt{test\_case\_results}, uma lista em JSON acrescentada pela migração \texttt{0a1b2c3d4e5f}, com valor padrão vazio. Cada item guarda o rótulo do caso, a entrada, a saída esperada, a saída obtida e a indicação de aprovação, conforme o tipo \texttt{TTestCaseResult} da rota de validação. O serviço Python armazena essa lista sem validar sua estrutura.
-
-A separação entre entidades e tabelas associativas segue os conceitos de modelagem relacional discutidos por \citeonline{elmasri2015}. Os instantâneos preservam o contexto de cada tentativa mesmo quando o código ou a linguagem ativa são modificados posteriormente. O relacionamento ORM entre submissão e publicação utiliza os identificadores de lista e turma; o modelo não declara uma chave estrangeira composta de \texttt{submissions} para \texttt{class\_exercise\_lists}. Essa distinção está registrada no dicionário para não atribuir ao banco uma restrição que existe apenas na navegação do ORM. O Alembic gerencia as migrações e mantém a tabela técnica \texttt{alembic\_version}, separada das onze tabelas de domínio.
-
-\subsection{Especificação das Rotas da API}
-\label{subsec:rotas-api}
-
-A interface de comunicação entre os clientes e os serviços da plataforma envolve dois modelos distintos de invocação do compilador, combinados com um conjunto de rotas HTTP expostas pelo serviço de persistência. Uma decisão central de arquitetura foi a de que as fases de análise léxica e de geração de código intermediário, cujo resultado é exibido interativamente na IDE, são executadas inteiramente no navegador do usuário, sem qualquer requisição HTTP. Os \textit{hooks} \texttt{useLexerAnalyse} e \texttt{useIntermediatorCode} importam e instanciam diretamente as classes \texttt{Lexer} e \texttt{TokenIterator} do pacote \texttt{compiler}, o que é viável porque esse pacote é escrito em TypeScript puro, sem dependências exclusivas de Node.js para essas operações. Essa abordagem elimina a latência de rede nas interações pedagógicas mais frequentes e mantém o servidor da IDE desonerado das requisições de análise.
-
-A única rota HTTP do pacote \texttt{ide} diretamente relacionada ao compilador é \texttt{POST /api/}\allowbreak\texttt{submissions/}\allowbreak\texttt{validate}. Essa rota, executada no processo do servidor Next.js, recebe o código-fonte e a configuração corrente da linguagem, executa o ciclo completo de análise léxica, geração de código intermediário e interpretação, e avalia o resultado contra os casos de teste do exercício recuperados do serviço de persistência. A rota centraliza a consulta aos casos de teste e o envio da submissão ao serviço de persistência, propagando a credencial recebida nas chamadas HTTP. A implementação inclui um temporizador de cinco segundos por caso, combinado à promessa de execução por \texttt{Promise.race}; esse mecanismo não deve ser confundido com isolamento da execução em um processo separado. Ao término da execução, a rota envia os resultados consolidados ao serviço FastAPI e devolve ao \textit{front-end} a estrutura \texttt{TValidationResult}, contendo o status de cada caso de teste, a pontuação obtida e eventuais avisos de compilação.
-
-As demais rotas HTTP da plataforma pertencem ao serviço de persistência, implementado em Python com o \textit{framework} FastAPI e o ORM SQLAlchemy assíncrono. A documentação completa e interativa dessas rotas é gerada automaticamente pelo próprio \textit{framework}, conforme descrito por \citeonline{fastapi2026}, e está disponível nos endereços \url{https://api.dynamicinterpreter.com.br/docs} (interface Swagger UI) e \url{https://api.dynamicinterpreter.com.br/redoc} (interface ReDoc). Essas rotas organizam-se nos seguintes grupos de recursos:
+Declaram-se a seguir as ferramentas de inteligência artificial generativa utilizadas no trabalho e as partes em que foram empregadas.
 
 \begin{itemize}
-    \item \textbf{Autenticação} (\texttt{/auth}): gerencia o registro e o \textit{login} de usuários, emitindo tokens JWT utilizados nas demais requisições protegidas;
-    \item \textbf{Linguagens} (\texttt{/languages}): gerencia configurações nomeadas, publicação no catálogo e importação de linguagens;
-    \item \textbf{Organizações} (\texttt{/organizations}): gerencia as instituições de ensino cadastradas na plataforma, às quais professores e alunos são vinculados;
-    \item \textbf{Usuários} (\texttt{/users}): expõe operações de consulta e atualização de perfil, com controle de acesso baseado no atributo \texttt{role};
-    \item \textbf{Turmas} (\texttt{/classes}): permite ao professor criar, editar, encerrar e arquivar turmas; a matrícula de estudantes é realizada por meio do código de acesso único da turma, gerenciado pela sub-rota \texttt{/classes/join};
-    \item \textbf{Exercícios} (\texttt{/exercises}): centraliza a criação e a manutenção dos enunciados de exercícios, incluindo seus casos de teste, com restrição de escrita ao professor responsável;
-    \item \textbf{Listas de exercícios} (\texttt{/exercise-lists}): gerencia a composição e a ordenação dos exercícios em uma lista, com controle de pesos de nota por item;
-    \item \textbf{Publicação de listas} (\texttt{/class-exercise-lists}): controla a associação de uma lista a uma turma, registrando prazo, nota total e mínimo de exercícios exigidos;
-    \item \textbf{Submissões} (\texttt{/submissions}): armazena e recupera os registros de submissão dos estudantes, incluindo o instantâneo do código, a pontuação e a retroalimentação do professor.
+    \item \textbf{Código-fonte:} o GitHub Copilot, integrado ao Visual Studio Code, foi usado como recurso de autocompletar. O autor digitava o código, e a ferramenta sugeria a continuação da linha ou do bloco; cada sugestão era aceita, alterada ou descartada pelo autor. A arquitetura do núcleo de tradução e do serviço de \textit{back-end} foi definida pelos autores.
+    \item \textbf{Testes automatizados:} os testes do serviço de \textit{back-end}, escritos com pytest, e os testes de ponta a ponta, escritos com Playwright, foram desenvolvidos com o auxílio do Claude Code, assistente de programação da Anthropic, a partir das orientações dos autores, que revisaram e executaram esses testes.
+    \item \textbf{Banco de dados:} após a definição das tabelas no DataGrip, uma ferramenta de inteligência artificial foi usada para revisar a modelagem.
+    \item \textbf{Texto:} o assistente Claude, da Anthropic, foi usado na revisão da redação, quanto a ortografia, concordância, regência, pontuação e adequação ao registro formal, e na reescrita e na complementação de trechos e tabelas do texto, para incorporar as correções indicadas pelo orientador e pelo revisor.
 \end{itemize}
 
-Na versão examinada, \texttt{POST /exercises} recebe também os casos de teste, e \texttt{PUT /exercises/}\allowbreak\texttt{\{id\}} substitui os dados do exercício e sua coleção ordenada de testes. A atualização parcial por \texttt{PATCH} permanece distinta da substituição completa. A listagem \texttt{GET /classes} retorna dados resumidos do professor e contagens de membros e listas. Esses contratos apoiam os fluxos da IDE sem alterar o número de tabelas e atributos do esquema.
-
-Essa organização reflete diretamente a divisão arquitetural do projeto: o compilador opera localmente no navegador para as interações pedagógicas de baixa latência, em uma rota de servidor para a avaliação controlada de submissões, e o serviço FastAPI permanece inteiramente agnóstico em relação ao compilador, concentrando-se exclusivamente na gestão das entidades de domínio pedagógico. A relação completa dos grupos de recursos da API está reproduzida no Apêndice~\ref{ap:api}.
-
-\section{Especificação da Linguagem e de seus Elementos Configuráveis}
-\label{sec:especificacao-linguagem}
-
-A linguagem suportada pelo interpretador foi projetada como uma linguagem imperativa didática, com variantes de tipagem configuráveis, suficientemente expressiva para abranger os conteúdos típicos das disciplinas introdutórias de programação, e simultaneamente flexível para que professores e alunos possam customizar suas regras superficiais. O conjunto base de funcionalidades contempla declarações com ou sem tipo explícito, atribuições, incremento e decremento de variáveis (\texttt{++} e \texttt{--}), expressões aritméticas, lógicas, relacionais e condicionais ternárias, estruturas condicionais (\texttt{if}/\texttt{else} e \texttt{switch}), estruturas de repetição (\texttt{for} e \texttt{while}), arranjos uni e multidimensionais com modos de alocação fixos e dinâmicos, e operações de entrada e saída padrão (\texttt{print} e \texttt{scan}).
-
-A configuração foi motivada pela investigação de escolhas sintáticas no ensino de programação \cite{stefik2013}. No núcleo implementado, \texttt{LexerConfig} reúne os mapeamentos de palavras-chave, operadores, literais booleanos, delimitadores e terminador, além da opção de indentação. Essas escolhas alteram a forma de reconhecer elementos cuja interpretação interna já está definida. A Tabela~\ref{tab:elementos-configuraveis} apresenta as possibilidades de redefinição lexical e suas restrições.
-
-O tipo \texttt{GrammarConfig}, recebido por \texttt{TokenIterator}, reúne quatro seleções: terminadores obrigatórios ou opcionais no fim da linha; blocos delimitados ou por indentação; modo com declaração explícita de tipo ou modo sem essa declaração; e arranjos fixos ou dinâmicos. Essas opções selecionam alternativas já codificadas no analisador e nos descritores semânticos. A palavra dinâmico no título não equivale especificamente ao modo de tipagem: refere-se ao recebimento dessa configuração para um novo processamento, sem a geração de um analisador arbitrário pelo usuário.
-
-No modo sem declaração explícita de tipo, as palavras canônicas são \texttt{variable} e \texttt{function}; \texttt{variavel} e \texttt{funcao} passam a ser exemplos de personalização. A IDE migra as chaves antigas das configurações armazenadas para os nomes atuais. O léxico admite \texttt{ç} e \texttt{Ç} em identificadores e nomes configuráveis, além das letras latinas sem acento e do sublinhado, com dígitos permitidos após o primeiro caractere.
-
-A IDE disponibiliza quatro configurações prontas: Portugol, Python-like, C-like e Ruby-like. Portugol, a opção inicial na ausência de configuração salva aplicável, utiliza tipos explícitos, arranjos fixos, blocos \texttt{inicio}/\texttt{fim} e ponto e vírgula obrigatório. C-like combina os mesmos modos com chaves; Python-like combina indentação, declarações sem tipo explícito, arranjos dinâmicos e terminador opcional no fim da linha; Ruby-like utiliza os três últimos modos com blocos \texttt{do}/\texttt{end}. Esses nomes indicam combinações suportadas pelo núcleo, sem compatibilidade integral com Python, C ou Ruby. Os padrões da IDE também não devem ser confundidos com os valores padrão de \texttt{GrammarConfig} quando o núcleo é instanciado diretamente.
-
-O pacote \texttt{compiler} passou a incluir, em \texttt{language-rules.ts}, um resumo das regras da linguagem dividido em três grupos: regras comuns aos dois modos, regras do modo tipado e regras do modo sem tipo. O resumo cobre, por exemplo, o início da execução pela função \texttt{main}, as estruturas de controle aceitas e o comportamento do \texttt{switch}, em que um \texttt{case} continua no seguinte até encontrar \texttt{break}. Na versão examinada, esse arquivo é usado apenas pelo próprio teste. O diálogo de regras exibido na IDE mantém seus textos nos arquivos de idioma da interface, de modo que as duas descrições precisam ser atualizadas em separado.
-
-\begin{table}[htbp]
-    \centering
-    \caption{Elementos da linguagem passíveis de redefinição pelo usuário.}
-    \label{tab:elementos-configuraveis}
-    \footnotesize
-    \setlength{\tabcolsep}{4pt}
-    \renewcommand{\arraystretch}{1.25}
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{5.2cm}|}
-        \hline
-        \textbf{Elemento} & \textbf{Forma canônica} & \textbf{Exemplo de personalização} & \textbf{Restrições verificadas} \\
-        \hline
-        Palavras-chave de tipo & \texttt{int}, \texttt{float}, \texttt{bool}, \texttt{string} & \texttt{inteiro}, \texttt{real}, \texttt{logico}, \texttt{texto} & Devem ter forma de identificador e não colidir entre si nem com os demais elementos configurados \\
-        \hline
-        Controle de fluxo & \texttt{if}, \texttt{else}, \texttt{for}, \texttt{while}, \texttt{break}, \texttt{continue}, \texttt{return} & \texttt{se}, \texttt{senao}, \texttt{para}, \texttt{enquanto}, \texttt{pare}, \texttt{siga}, \texttt{retorne} & Mesmas restrições das palavras-chave de tipo \\
-        \hline
-        Entrada e saída & \texttt{print}, \texttt{scan} & \texttt{escreva}, \texttt{leia} & Mesmas restrições das palavras-chave de tipo \\
-        \hline
-        Operadores lógicos & \texttt{\&\&}, \texttt{||}, \texttt{!} & \texttt{e}, \texttt{ou}, \texttt{nao} & Forma de identificador; sem duplicatas; não podem reusar palavra reservada nem colidir com delimitadores de bloco \\
-        \hline
-        Operadores relacionais & \texttt{==}, \texttt{!=}, \texttt{>}, \texttt{>=}, \texttt{<}, \texttt{<=} & \texttt{igual}, \texttt{diferente}, \texttt{maior}, \texttt{maiorIgual}, \texttt{menor}, \texttt{menorIgual} & Mesmas restrições dos operadores lógicos \\
-        \hline
-        Literais booleanos & \texttt{true}, \texttt{false} & \texttt{verdadeiro}, \texttt{falso} & Forma de identificador; sem duplicatas; não podem conflitar com operadores em forma de palavra nem com delimitadores \\
-        \hline
-        Delimitadores de bloco & \texttt{\{} e \texttt{\}} & \texttt{inicio} e \texttt{fim}, ou indentação & Ambos preenchidos, sem espaços, distintos entre si e sem reusar palavra reservada \\
-        \hline
-        Terminador de instrução & \texttt{;} & \texttt{ponto} ou ausência de terminador & Não pode ser vazio, conter espaços, reusar o ponto e vírgula ou caracteres de operadores fixos, nem colidir com palavras já definidas na linguagem \\
-        \hline
-    \end{tabular}
-    \legend{Fonte: elaborado pelo autor, a partir das funções de validação do módulo \texttt{config.ts} do pacote \texttt{compiler}.}
-\end{table}
-
-
-A validação prévia da configuração é tratada por funções utilitárias dedicadas, como \texttt{validateOperator}\allowbreak\texttt{WordMap}, \texttt{validateBoolean}\allowbreak\texttt{LiteralMap}, \texttt{validateBlock}\allowbreak\texttt{Delimiters} e \texttt{validateStatement}\allowbreak\texttt{TerminatorLexeme}. Cada uma dessas funções verifica restrições léxicas elementares antes do início da análise, impedindo, por exemplo, que palavras-chave personalizadas colidam com identificadores válidos ou que delimitadores de bloco contenham caracteres inválidos. Essa estratégia preventiva atende aos princípios de detecção precoce de erros discutidos por \citeonline{cooper2012}, transformando inconsistências de configuração em mensagens claras antes mesmo da leitura do código-fonte. As Figuras~\ref{fig:validate-operator-word-map} a~\ref{fig:validate-statement-terminator} apresentam a implementação das quatro funções de validação.
-
-Depois da revisão de setembro, \texttt{validateBlockDelimiters} deixou de exigir que os delimitadores tenham forma de identificador. A função recusa agora apenas delimitadores com espaços, iguais entre si ou coincidentes com palavras reservadas. A mudança foi necessária para a predefinição livre do assistente, que informa as próprias chaves como delimitadores, e a Figura~\ref{fig:validate-block-delimiter} mostra a versão anterior da função. A validação, porém, passou a aceitar mais do que o analisador léxico reconhece. Em um teste manual com \texttt{<:} e \texttt{:>}, a configuração foi aceita, mas o \textit{scanner} de símbolos separou cada delimitador em dois \textit{tokens}, \texttt{<} e \texttt{:}, e o bloco não foi identificado. Na versão examinada, funcionam as chaves e os delimitadores com forma de identificador, como \texttt{inicio} e \texttt{fim}.
-
-\begin{figure}[htbp]
-    \centering
-    \caption{Função \texttt{validateOperatorWordMap}, que valida a configuração dos operadores escritos como palavras.}
-    \label{fig:validate-operator-word-map}
-    \includegraphics[width=0.75\textwidth,height=0.38\textheight,keepaspectratio]{Figuras/validateOperatorWordMap.png}
-    \legend{Fonte: elaborado pelo autor.}
-\end{figure}
-
-\begin{figure}[htbp]
-    \centering
-    \caption{Função \texttt{validateBooleanLiteralMap}, que valida a configuração dos literais booleanos.}
-    \label{fig:validate-boolean-literal-map}
-    \includegraphics[width=0.75\textwidth,height=0.38\textheight,keepaspectratio]{Figuras/validateBooleanLiteralMap.png}
-    \legend{Fonte: elaborado pelo autor.}
-\end{figure}
-
-\begin{figure}[htbp]
-    \centering
-    \caption{Função \texttt{validateBlockDelimiters}, que valida a configuração dos delimitadores de bloco.}
-    \label{fig:validate-block-delimiter}
-    \includegraphics[width=0.75\textwidth,height=0.38\textheight,keepaspectratio]{Figuras/validateBlockDelimiter.png}
-    \legend{Fonte: elaborado pelo autor.}
-\end{figure}
-
-\begin{figure}[htbp]
-    \centering
-    \caption{Função \texttt{validateStatementTerminatorLexeme}, que valida a configuração do terminador de instrução.}
-    \label{fig:validate-statement-terminator}
-    \includegraphics[width=0.75\textwidth,height=0.38\textheight,keepaspectratio]{Figuras/validateStatementTerminatorLexeme.png}
-    \legend{Fonte: elaborado pelo autor.}
-\end{figure}
-
-\clearpage
-\section{Interpretador}
-\label{sec:metodologia-interpretador}
-
-O desenvolvimento do interpretador descrito nesta seção, que abrange as fases de análise léxica, sintática e semântica, a geração de código intermediário e a execução do código, constitui o núcleo comum do projeto e foi conduzido de forma colaborativa pelos dois autores, Victor de Souza Vilela da Silva e Igor Lamoia Queiroz, conforme detalhado no Apêndice~\ref{ap:plano}. O núcleo de tradução foi implementado em TypeScript, reutilizado no servidor Next.js para avaliar exercícios e no navegador para análise, geração de instruções, execução no terminal e depuração, conforme a Figura~\ref{fig:arquitetura-geral-interpretador}. A escolha pela linguagem TypeScript permitiu o uso intensivo do sistema de tipos durante o desenvolvimento, aproximando o processo de implementação dos benefícios de verificação estática descritos por \citeonline{aho1995} e \citeonline{martin_clean_code}, e contribuindo para a robustez das estruturas de dados que atravessam todas as fases do compilador.
-
-\subsection{Análise Léxica}
-\label{subsec:analise-lexica}
-
-A análise léxica foi implementada na classe \texttt{Lexer}, que percorre o código-fonte caractere por caractere e produz uma lista ordenada de instâncias da classe \texttt{Token}. Cada \textit{token} carrega quatro atributos essenciais à fase seguinte e à emissão de erros: um identificador numérico (\texttt{type}), associado a uma das categorias léxicas suportadas pela linguagem, o lexema literalmente lido do código-fonte, a linha e a coluna em que o lexema iniciou-se. Essa estrutura está alinhada à distinção teórica entre lexema e \textit{token} discutida por \citeonline{nystrom2021} e foi mantida estável ao longo de todo o desenvolvimento, pois constitui a interface entre o \textit{front-end} e o restante do compilador. A decomposição de uma instrução em sua sequência de \textit{tokens} segue o conceito ilustrado na Figura~\ref{fig:lexemas_nystrom}, apresentada no referencial teórico.
-
-Os \textit{tokens} foram organizados em sete grupos temáticos, a saber: aritméticos, lógicos, relacionais, atribuições, palavras reservadas, símbolos e literais, cada um deles definido em um módulo próprio sob o diretório \texttt{token/constants}. Essa segregação favorece a manutenção da tabela de \textit{tokens} e habilita o uso de estilos visuais distintos por categoria na IDE, alinhados aos campos \texttt{TOKENS\_STYLE} associados a cada grupo. A tabela completa de tipos é exportada também na forma invertida (\texttt{BY\_ID}), o que viabiliza a tradução reversa de identificadores numéricos em descrições legíveis, fundamental para fins de depuração e visualização pedagógica.
-
-A escolha por uma análise léxica determinística orientada por caracteres em vez de geradores automáticos como \textit{Lex} foi motivada pela natureza dinâmica das palavras-chave da linguagem proposta. Como o vocabulário não é fixo em tempo de compilação, autômatos finitos pré-gerados perderiam a flexibilidade exigida pelo projeto. Em substituição, adotou-se o padrão \textit{Factory} no diretório \texttt{lexer/scanners}, no qual a função \texttt{LexerScannerFactory.}\allowbreak\texttt{getInstance()} despacha o caractere corrente para o \textit{scanner} apropriado: \texttt{comment.ts} para comentários de linha e de bloco, \texttt{identifier.ts} para identificadores e palavras-chave, \texttt{number.ts} para literais inteiros e em ponto flutuante, \texttt{string.ts} para literais de cadeia com sequências de escape, e \texttt{symbol-and-}\allowbreak\texttt{operator.ts} para os demais símbolos. Um \textit{scanner} adicional, \texttt{statement-}\allowbreak\texttt{terminator.ts}, é instanciado dinamicamente conforme o terminador de instrução configurado pelo usuário, podendo assumir caracteres distintos do ponto e vírgula tradicional ou mesmo ser desativado. A Tabela~\ref{tab:scanners} sintetiza os analisadores especializados e suas respectivas responsabilidades.
-
-\begin{table}[H]
-    \centering
-    \caption{Analisadores especializados (\textit{scanners}) despachados pela \texttt{LexerScannerFactory}.}
-    \label{tab:scanners}
-    \begin{tabular}{|l|p{9.2cm}|}
-        \hline
-        \textbf{\textit{Scanner}} & \textbf{Responsabilidade} \\
-        \hline
-        \texttt{comment.ts} & Comentários de linha (\texttt{//}) e de bloco (\texttt{/* */}). \\
-        \hline
-        \texttt{identifier.ts} & Identificadores e palavras-chave, classificados conforme o vocabulário ativo na configuração corrente. \\
-        \hline
-        \texttt{number.ts} & Literais inteiros e em ponto flutuante. \\
-        \hline
-        \texttt{string.ts} & Literais de cadeia, incluindo o tratamento de sequências de escape. \\
-        \hline
-        \texttt{symbol-and-operator.ts} & Operadores e demais símbolos da linguagem. \\
-        \hline
-        \texttt{statement-terminator.ts} & Terminador de instrução configurável, instanciado dinamicamente conforme a configuração do usuário. \\
-        \hline
-    \end{tabular}
-    \legend{Fonte: elaborado pelo autor.}
-\end{table}
-
-A função \texttt{buildEffective}\allowbreak\texttt{KeywordMap}, alimentada pela configuração de personalização proveniente da IDE, constrói em tempo de execução o mapeamento entre os lexemas das palavras-chave correntes e os identificadores numéricos canônicos dos \textit{tokens}. Dessa forma, ao reconhecer um identificador no código-fonte, o analisador léxico verifica primeiro se o lexema corresponde a alguma palavra-chave ativa naquela configuração, classificando-o como \texttt{reserved} quando aplicável e como identificador comum caso contrário. Esse mecanismo concentra toda a flexibilidade linguística no analisador léxico, mantendo os estágios subsequentes inalterados ainda que o vocabulário superficial mude entre execuções.
-
-A análise léxica também é responsável pelo modo de delimitação de blocos. Quando a IDE indica que o usuário optou por blocos baseados em indentação, em substituição às chaves, o \textit{lexer} emite \textit{tokens} sintéticos de \texttt{indent}, \texttt{dedent} e \texttt{newline} em pontos apropriados, aproveitando o registro contínuo de coluna e o tamanho de tabulação configurado pelo usuário. Esse comportamento foi inspirado nas linguagens estruturadas por indentação e permite que a etapa de análise sintática mantenha uma única gramática base, alternando entre blocos delimitados por chaves ou por indentação a partir do conjunto de \textit{tokens} efetivamente gerado.
-
-\subsection{Análise Sintática}
-\label{subsec:analise-sintatica}
-
-A análise sintática foi implementada por meio de um analisador descendente recursivo, materializado no diretório \texttt{grammar/syntax}. A escolha por esta estratégia, em detrimento das famílias \textit{bottom-up} discutidas por \citeonline{aho1995}, decorreu de três fatores: a clareza pedagógica da correspondência direta entre regras de produção e funções TypeScript, a facilidade de emissão de mensagens de erro contextualizadas, e a aderência natural ao requisito de visualização passo a passo do processo de compilação dentro da IDE. Cada não-terminal da gramática foi materializado em um arquivo dedicado, como \texttt{stmt.ts}, \texttt{ifStmt.ts}, \texttt{forStmt.ts}, \texttt{whileStmt.ts}, \texttt{switchStmt.ts}, \texttt{declarationStmt.ts}, \texttt{ioStmt.ts} e \texttt{functionCallExpr.ts}, contendo, em comentários, a derivação formal correspondente.
-
-A navegação sobre a sequência de \textit{tokens} produzida pelo analisador léxico foi encapsulada na classe \texttt{TokenIterator}, que oferece operações de \texttt{peek}, \texttt{next}, \texttt{consume} e \texttt{match}, além de mecanismos de consulta ao modo de bloco e ao modo de tipagem corrente. O isolamento dessas operações em um único componente padroniza a forma como cada produção avança sobre o fluxo de \textit{tokens} e protege o restante do analisador de possíveis erros de manipulação direta, como leituras fora dos limites ou consumos indevidos. Esta organização materializa o princípio do Padrão Iterador discutido por \citeonline{silveira2012}.
-
-A gramática base foi cuidadosamente fatorada à esquerda e mantida livre de recursão à esquerda, conforme as restrições necessárias à análise preditiva discutidas por \citeonline{aho1995}. Para acomodar as variações configuráveis pelo usuário, a função \texttt{consumeStmt}\allowbreak\texttt{Terminator} centraliza a verificação do terminador de instrução, podendo aceitar ponto e vírgula, lexemas alternativos definidos pelo usuário ou mesmo nenhum terminador, conforme a configuração ativa. O mesmo princípio governa o tratamento dos delimitadores de bloco: quando a IDE comunica ao analisador o modo indentado, o reconhecimento de \texttt{left\_brace} e \texttt{right\_brace} é substituído pelo casamento dos \textit{tokens} sintéticos \texttt{indent} e \texttt{dedent} gerados pelo \textit{lexer}, mantendo o restante da gramática inalterado.
-
-A função \texttt{exprStmt} reconhece a expressão condicional \texttt{condicao ? valorA : valorB} após as expressões lógicas de disjunção, conferindo-lhe menor precedência. As chamadas recursivas permitem condicionais aninhadas. A tradução emite rótulos, um salto condicional e atribuições a uma variável temporária, de modo que apenas o ramo selecionado seja executado. Ramos de mesmo tipo preservam esse tipo; a combinação de inteiro e real resulta em real, a presença de tipo dinâmico resulta em dinâmico e as demais combinações são classificadas como desconhecidas.
-
-Os operadores \texttt{++} e \texttt{--} ficam no módulo \texttt{updateOperator.ts}. O analisador aceita as formas prefixada e pós-fixada, tanto em uma instrução isolada, como \texttt{i++;}, quanto dentro de expressões, o que inclui a atualização de laços como \texttt{for (i = 0; i < 3; i++)}. Os dois operadores valem apenas para variáveis escalares: aplicá-los a um elemento de arranjo gera o erro \texttt{grammar.\allowbreak{}invalid\_\allowbreak{}assignment\_\allowbreak{}operator}. No modo tipado, a variável precisa ter sido declarada antes do uso.
-
-\subsection{Análise Semântica}
-\label{subsec:analise-semantica}
-
-A análise semântica foi entrelaçada com a fase sintática, na forma de tradução dirigida pela sintaxe descrita por \citeonline{cooper2012}. À medida que o analisador descendente reconhece uma construção válida, ele realiza imediatamente as verificações contextuais correspondentes, antes de prosseguir para a próxima produção. Essa estratégia evita a construção explícita e completa de uma árvore sintática intermediária, reduzindo o uso de memória e simplificando a integração com o gerador de código intermediário descrito na Subseção \ref{subsec:geracao-codigo-intermediario}.
-
-Foram contemplados três grupos principais de verificações semânticas. O primeiro refere-se à resolução de nomes e à validação de escopo: cada identificador citado em uma expressão é confrontado com a tabela de símbolos corrente, e referências a variáveis não declaradas são reportadas como erros semânticos. O segundo grupo trata da consistência de tipos em expressões, atribuições, índices de \textit{arrays} e parâmetros de \texttt{scan}; nesse último caso, optou-se pelo registro de um ``hint'' explícito de tipo (\texttt{int} ou \texttt{float}) na instrução de entrada, transferindo a coerção final para o interpretador. O terceiro grupo refere-se à aridade e à estrutura: chamadas de funções com número incompatível de argumentos, acessos a \textit{arrays} com número de dimensões diferente do declarado e usos de \texttt{break} ou \texttt{continue} fora de contextos de repetição são todos sinalizados como erros semânticos contextualizados.
-
-A verificação de conversão diferencia avisos de erros de execução. Converter \texttt{float} para \texttt{int} gera um aviso de possível perda; promover \texttt{int} para \texttt{float} é permitido. Outras incompatibilidades conhecidas geram o aviso \texttt{grammar.\allowbreak{}incompatible\_\allowbreak{}type\_\allowbreak{}conversion}; os tipos dinâmico e desconhecido adiam essa verificação. Na execução, \texttt{coerceCheckedValue} rejeita, por exemplo, atribuir uma cadeia a uma variável inteira ou retornar um booleano de uma função inteira, emitindo os códigos \texttt{interpreter.\allowbreak{}incompatible\_\allowbreak{}assignment} ou \texttt{interpreter.\allowbreak{}incompatible\_\allowbreak{}return}. Assim, nem toda incompatibilidade interrompe a tradução: alguns casos são avisados antes e rejeitados ao executar a instrução.
-
-\subsection{Geração de Código Intermediário}
-\label{subsec:geracao-codigo-intermediario}
-
-A representação intermediária adotada é uma variante de código de três endereços, conforme caracterizado por \citeonline{aho1995} e \citeonline{cooper2012}, materializada pela interface \texttt{Instruction}, contendo um operador \texttt{op}, um destino \texttt{result} e dois operandos \texttt{operand1} e \texttt{operand2}. O conjunto de operadores suportados é definido como uma união de tipos em \texttt{interpreter/constants.ts} e inclui as seis operações aritméticas (\texttt{+}, \texttt{-}, \texttt{*}, \texttt{/}, \texttt{\%} e \texttt{//}), as três operações lógicas (\texttt{||}, \texttt{\&\&} e \texttt{!}), as sete operações relacionais, incluindo a igualdade estrita (\texttt{===}), atribuições, declarações simples e de \textit{arrays}, instruções de acesso e atualização de \textit{arrays} (\texttt{ARRAY\_GET} e \texttt{ARRAY\_SET}), saltos condicionais e incondicionais (\texttt{IF}, \texttt{JUMP} e \texttt{RETURN}), rótulos (\texttt{LABEL}) e chamadas de sistema (\texttt{CALL}).
-
-A geração dessas instruções é realizada pela classe \texttt{Emitter}, instanciada por cada análise sintática. O \textit{emitter} mantém dois contadores monotônicos responsáveis pela criação de variáveis temporárias (\texttt{\_\_temp0}, \texttt{\_\_temp1}, $\ldots$) e de rótulos (\texttt{\_\_label0}, \texttt{\_\_label1}, $\ldots$), ambos garantidos como únicos no escopo do programa traduzido. As expressões são decompostas em operações binárias elementares, no formato de três endereços descrito no referencial teórico, e o controle de fluxo das estruturas \texttt{if}, \texttt{while}, \texttt{for} e \texttt{switch} é traduzido em sequências de rótulos e saltos condicionais, eliminando a hierarquia das construções de alto nível em favor da representação linear esperada pelo interpretador.
-
-A opção por gerar três endereços, em detrimento de representações mais abstratas como árvores sintáticas anotadas, foi motivada pelo propósito didático da plataforma. A linearidade das instruções emitidas permite que a IDE apresente, na interface, exatamente o fluxo de operações que será executado, tornando visível para o estudante o vínculo entre construções de alto nível e suas decomposições elementares. Essa exposição direta da representação intermediária é uma característica diferencial da plataforma em relação às ferramentas analisadas nos trabalhos relacionados.
-
-A inclusão do ternário reutiliza essas instruções de controle de fluxo, sem criar uma instrução intermediária exclusiva para a construção. Já a igualdade estrita possui seu próprio operador \texttt{===} e o identificador de \textit{token} 64; o ponto de interrogação usa o identificador 65. Os identificadores anteriores de palavras-chave foram preservados durante a mudança de \texttt{variavel}/\texttt{funcao} para \texttt{variable}/\texttt{function}.
-
-O incremento e o decremento também não têm instrução própria. Na forma prefixada, o \textit{emitter} soma ou subtrai o literal 1 em uma temporária e copia o resultado para a variável; o valor da expressão é o novo valor. Na forma pós-fixada, o valor original é copiado antes para outra temporária, que passa a ser o valor da expressão. Assim, depois de \texttt{int i = 3; int antes = i--;}, \texttt{antes} vale 3 e \texttt{i} vale 2, comportamento verificado em \texttt{type-semantics.spec.ts}.
-
-A declaração de várias variáveis escalares em uma só instrução também mudou. Um inicializador passa a valer para as variáveis anteriores da mesma lista que ainda não receberam valor, e o \textit{emitter} gera uma atribuição para cada uma delas. Em \texttt{bool a, b, c = true;}, as três variáveis recebem \texttt{true}. Em C e em Java, apenas \texttt{c} seria inicializada, de modo que essa regra é própria da linguagem do projeto. Quando cada variável tem seu próprio inicializador, como em \texttt{bool a = true, b = false;}, cada uma recebe o seu valor.
-
-\subsection{Interpretação e Tratamento de Erros em Tempo de Execução}
-\label{subsec:interpretacao}
-
-A execução das instruções de três endereços foi implementada na classe \texttt{Interpreter}, projetada para operar sem pilha explícita de execução em sua versão base, com substituição direta de identificadores por seus valores correntes em uma tabela de símbolos. O ponteiro de instruções avança linearmente sobre a lista de \texttt{Instruction}, com exceção dos saltos, que reposicionam o ponteiro para o índice do rótulo associado. Para suportar funções, foi adicionada uma estrutura auxiliar de quadros de chamada (\texttt{CallFrame}), que armazena o endereço de retorno, o nome da variável destino e o escopo local da função invocada, permitindo a execução de chamadas e retornos sem comprometer a simplicidade da máquina virtual.
-
-As operações de entrada e saída foram abstraídas por meio de funções de retorno (\texttt{stdout} e \texttt{stdin}) passadas ao construtor do interpretador. Essa decisão de projeto isola o motor de execução de qualquer detalhe de apresentação, permitindo que, na IDE, as saídas sejam direcionadas ao componente de terminal embutido, enquanto, nos testes automatizados, as mesmas operações sejam capturadas em \textit{buffers} de \textit{string}. Em conformidade com os princípios de baixo acoplamento e alta coesão discutidos por \citeonline{martin_clean}, essa abstração permitiu reutilizar o mesmo interpretador tanto em modo interativo quanto em modo de validação automatizada.
-
-A leitura de valores via \texttt{scan} concentra um dos pontos mais delicados do tratamento de erros em tempo de execução. Como a entrada do usuário pode divergir do tipo esperado pela variável de destino (por exemplo, um valor textual digitado em uma leitura de inteiro), foi implementada uma rotina de coerção, \texttt{coerceValue}\allowbreak\texttt{ForType}, complementada pela função \texttt{parseScanInput}, que inspeciona o ``hint'' semântico anotado na instrução e tenta converter a cadeia lida para o tipo declarado. Quando a conversão é impossível, em vez de propagar uma exceção genérica de \textit{runtime}, o interpretador lança uma instância de \texttt{RuntimeError} contendo a posição original do comando no código-fonte e uma mensagem traduzida via o módulo \texttt{i18n}, permitindo que a IDE destaque visualmente a linha responsável e exiba o erro no idioma corrente do usuário.
-
-A igualdade comum (\texttt{==}) compara valores com coerção, enquanto \texttt{===} exige também compatibilidade dos tipos identificados em execução. A implementação consulta o tipo declarado quando disponível e classifica o valor nos demais casos. Nos testes, uma cadeia \texttt{"1"} e um inteiro \texttt{1} são iguais por \texttt{==}, mas diferentes por \texttt{===}; uma variável \texttt{float} com valor \texttt{1.0} também difere estritamente de uma variável \texttt{int} com valor \texttt{1}. O operador \texttt{!=}, traduzido internamente como \texttt{<>}, mantém a comparação de desigualdade estrita entre valores do hospedeiro; portanto, não é sempre o complemento de \texttt{==} quando os tipos diferem. A igualdade estrita e os símbolos do ternário não possuem campos de substituição por palavras em \texttt{OperatorWordMap}.
-
-Duas regras de execução foram acrescentadas depois da revisão de setembro. A primeira trata nomes não declarados. Quando um operando não era número, literal nem variável conhecida, o interpretador devolvia o próprio nome como cadeia. Em \texttt{if (pronto)}, sem declaração de \texttt{pronto}, a condição era avaliada como verdadeira e o bloco executava. Agora a busca falha com o erro \texttt{interpreter.\allowbreak{}variable\_\allowbreak{}not\_\allowbreak{}found}. No modo tipado o problema aparece antes, na análise, porque \texttt{assertTypedReadableIdentifier} passou a conferir também as leituras de variáveis; antes, só as atribuições eram verificadas.
-
-A segunda regra é um limite de passos. Cada instrução executada é contada e, ao passar de 100.000, a execução é interrompida com \texttt{interpreter.\allowbreak{}max\_\allowbreak{}instruction\_\allowbreak{}steps\_\allowbreak{}exceeded}, cuja mensagem avisa que o programa pode conter um laço infinito. O valor pode ser alterado pela opção \texttt{maxInstructionSteps} do construtor, mas o terminal da IDE, a depuração e a rota de validação usam o padrão. O limite protege a aba do navegador e o servidor de validação contra laços que não terminam, e também interrompe um programa correto que precise de mais passos.
-
-Os erros estáticos detectados durante a compilação foram modelados pelo módulo \texttt{issue}, com três categorias distintas: \texttt{IssueError} representa falhas que interrompem a tradução, \texttt{IssueWarning} representa alertas não fatais coletados durante a análise, e \texttt{Issue}\allowbreak\texttt{Info} acumula mensagens informativas relevantes ao usuário. Toda ocorrência registra obrigatoriamente um código identificador, uma mensagem, a linha e a coluna do problema, permitindo que a IDE marque o trecho exato no editor e ofereça orientações pedagógicas associadas ao código do erro.
-
-\section{Integração entre a Plataforma e o Interpretador}
-\label{sec:integracao-plataforma}
-
-A integração entre a plataforma web e o núcleo do interpretador foi materializada por meio do consumo direto do pacote \texttt{compiler} como dependência local do pacote \texttt{ide}, sem qualquer empacotamento intermediário em formato binário ou em servidor remoto separado. As importações realizadas na rota \texttt{/api/submissions/}\allowbreak\texttt{validate} acessam diretamente as classes \texttt{Lexer}, \texttt{TokenIterator} e \texttt{Interpreter}, bem como os tipos de configuração léxica, garantindo que qualquer alteração no compilador se propague à IDE sem etapas adicionais de implantação.
-
-O ciclo de submissão compreende quatro passos. Primeiro, \texttt{normalizeCompilerConfig} normaliza a configuração recebida da IDE. Em seguida, a rota instancia o analisador léxico e o iterador de \textit{tokens} e gera as instruções intermediárias uma única vez para o código submetido. Depois, consulta os casos de teste do exercício no serviço FastAPI e, para cada caso, cria um interpretador com entrada e saída ligadas a \textit{buffers} controlados. A comparação normaliza as quebras de linha e remove espaços ao final da saída; o resultado de cada caso compõe um \texttt{TTestCaseResult}. Por fim, a rota devolve um \texttt{TValidationResult} e, quando não se trata de uma simulação com \texttt{dryRun}, solicita o registro da submissão no serviço de persistência.
-
-A persistência de exercícios, turmas e submissões foi mantida em um serviço externo, implementado em Python sobre o \textit{framework} FastAPI e o ORM SQLAlchemy assíncrono, com versionamento de \textit{schema} via Alembic, em conformidade com os princípios de abstração de persistência discutidos por \citeonline{martin_clean}. Essa separação garante que o núcleo de compilação e interpretação permaneça agnóstico em relação à camada de armazenamento, podendo ser executado, inclusive, sem qualquer dependência de banco de dados nas execuções locais e nos testes automatizados.
-
-Nos exercícios com linguagem obrigatória, a interface aplica temporariamente a configuração efetiva resolvida pela API, com precedência do exercício sobre a lista e sobre a seleção livre. A sobreposição bloqueia a seleção de outra linguagem e preserva a configuração pessoal para restauração. O servidor de validação continua recebendo o código e a configuração pelo contrato de submissão; o bloqueio do seletor é um comportamento da interface, não uma demonstração de validação de todas as restrições no servidor.
-
-\input{texto/contratos-seguranca-backend}
+Os autores conferiram todo o conteúdo produzido ou alterado com essas ferramentas e respondem integralmente por ele.

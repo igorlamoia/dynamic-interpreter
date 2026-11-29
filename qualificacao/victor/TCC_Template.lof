@@ -1,13 +1,15 @@
 \babel@toc {brazil}{}\relax 
 \contentsline {figure}{\numberline {2.1}{\ignorespaces Arquitetura de um compilador moderno.\relax }}{18}{figure.caption.16}%
 \contentsline {figure}{\numberline {2.2}{\ignorespaces Exemplificação de agrupamento de caracteres em lexemas.\relax }}{20}{figure.caption.19}%
-\contentsline {figure}{\numberline {2.3}{\ignorespaces Ciclo de Desenvolvimento Guiado por Testes (TDD).\relax }}{31}{figure.caption.33}%
-\contentsline {figure}{\numberline {3.1}{\ignorespaces Diagrama de casos de uso da plataforma.\relax }}{46}{figure.caption.48}%
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Arquitetura e locais de execução do núcleo na plataforma.\relax }}{54}{figure.caption.55}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces Tabelas e referências do esquema lógico da plataforma.\relax }}{55}{figure.caption.57}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces Função \texttt {validateOperatorWordMap}, que valida a configuração dos operadores escritos como palavras.\relax }}{62}{figure.caption.61}%
-\contentsline {figure}{\numberline {4.4}{\ignorespaces Função \texttt {validateBooleanLiteralMap}, que valida a configuração dos literais booleanos.\relax }}{63}{figure.caption.62}%
-\contentsline {figure}{\numberline {4.5}{\ignorespaces Função \texttt {validateBlockDelimiters}, que valida a configuração dos delimitadores de bloco.\relax }}{63}{figure.caption.63}%
-\contentsline {figure}{\numberline {4.6}{\ignorespaces Função \texttt {validateStatementTerminatorLexeme}, que valida a configuração do terminador de instrução.\relax }}{64}{figure.caption.64}%
-\contentsline {figure}{\numberline {5.1}{\ignorespaces Caso de teste da equivalência entre operadores simbólicos e operadores em forma de palavra (\texttt {operator-word-aliases.spec.ts}).\relax }}{78}{figure.caption.80}%
-\contentsline {figure}{\numberline {5.2}{\ignorespaces Recorte do teste que verifica a ausência de código no histórico resumido do exercício.\relax }}{79}{figure.caption.103}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Ciclo de Desenvolvimento Guiado por Testes (TDD).\relax }}{31}{figure.caption.31}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Etapas do trabalho.\relax }}{46}{figure.caption.48}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Diagrama de casos de uso da plataforma.\relax }}{54}{figure.caption.59}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Arquitetura e locais de execução do núcleo na plataforma.\relax }}{74}{figure.caption.63}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Tabelas e referências do esquema lógico da plataforma.\relax }}{75}{figure.caption.65}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Função \texttt {validateOperatorWordMap}, que valida a configuração dos operadores escritos como palavras.\relax }}{76}{figure.caption.69}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Função \texttt {validateBooleanLiteralMap}, que valida a configuração dos literais booleanos.\relax }}{76}{figure.caption.70}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Função \texttt {validateBlockDelimiters}, que valida a configuração dos delimitadores de bloco.\relax }}{77}{figure.caption.71}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Função \texttt {validateStatementTerminatorLexeme}, que valida a configuração do terminador de instrução.\relax }}{77}{figure.caption.72}%
+\contentsline {figure}{\numberline {4.8}{\ignorespaces Gramática da linguagem na forma canônica.\relax }}{78}{figure.caption.77}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Caso de teste da equivalência entre operadores simbólicos e operadores em forma de palavra (\texttt {operator-word-aliases.spec.ts}).\relax }}{83}{figure.caption.89}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Recorte do teste que verifica a ausência de código no histórico resumido do exercício.\relax }}{84}{figure.caption.112}%

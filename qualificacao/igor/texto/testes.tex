@@ -32,7 +32,7 @@ A preparação do ambiente de testes passou a incluir uma implementação de arm
 
 Para tornar concreta essa estratégia, a Figura~\ref{lst:teste-storage} apresenta um recorte de dois casos que verificam a persistência da customização, construção sobre a qual repousa a continuidade da linguagem escolhida pelo usuário entre recarregamentos da página. Os auxiliares e algumas asserções foram omitidos para abreviar a listagem; o arquivo original contém a verificação completa. O primeiro caso verifica a normalização do nome da linguagem em uma chave de armazenamento; o segundo, que a gravação permite recuperar a linguagem pelo identificador.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \caption{Casos de teste da persistência da linguagem personalizada (\texttt{keyword-language-storage.spec.ts}).}
 \label{lst:teste-storage}
@@ -57,7 +57,7 @@ describe("keyword-language-storage", () => {
   });
 });
 \end{lstlisting}
-\legend{Fonte: elaborado pelo autor.}
+\legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 

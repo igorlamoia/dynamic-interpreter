@@ -185,7 +185,7 @@
 \orientador[Orientador]{Luís Augusto Mattos Mendes} %%Colocar o nome completo do orientador(a) dentro das chaves {}. Entre os colchetes [], use [Orientador] ou [Orientadora] para identificação
 \coorientador[Coorientador]{Eduardo Gabriel Reis Miranda} %%Colocar o nome completo do co-orientador(a) dentro das chaves {}. Entre os colchetes [], use [Orientador] ou [Orientadora] para identificação
 \orientadorTitulo{Prof. Me.} %%Colocar a titulação do(a) orientador(a) dentro de chaves {}. Ex: Me., Dr., Dra., etc.
-\coorientadorTitulo{Prof. Dsc.} %%Colocar a titulação do(a) co-orientador(a) dentro de chaves {}. Ex: Me., Dr., Dra., etc.
+\coorientadorTitulo{Prof. Me.} %%Colocar a titulação do(a) co-orientador(a) dentro de chaves {}. Ex: Me., Dr., Dra., etc.
 \siglaInstituicaoCoorientador{UFCI-MG} %% Alterar caso o coorientado não seja da UFCI-MG
 
 \instituicao{Universidade Federal de Ciência e Inovação de Minas Gerais} %% Não alterar
@@ -203,13 +203,13 @@
 \aprovacaoAno{2026} %%  Colocar dentro das chaves {} o NÚMERO do ano da Data de aprovação. Ex: 2021
 
 % Dados do Avaliador 1
-\avaliadorUm{Matheus Ávila Moreira de Paula} % Nome e sobrenome
-\titulacaoAvaliadorUm{Prof. Me.} % Titulação
+\avaliadorUm{Gabriella Castro Barbosa Costa} % Nome e sobrenome
+\titulacaoAvaliadorUm{Prof. Dsc.} % Titulação
 \siglaInstituicaoAvaliadorUm{UFCI-MG} % Sigla da institução de ensino vinculado
 
 % Dados do Avaliador 2
-\avaliadorDois{Gabriella Castro Barbosa Costa} % Nome e sobrenome
-\titulacaoAvaliadorDois{Prof. Dsc.} % Titulação
+\avaliadorDois{Matheus Ávila Moreira de Paula} % Nome e sobrenome
+\titulacaoAvaliadorDois{Prof. Me.} % Titulação
 \siglaInstituicaoAvaliadorDois{UFCI-MG} % Sigla da institução de ensino vinculado
 
 % Dados da ficha catalográfica
@@ -398,6 +398,9 @@ This work aims to design, implement, and integrate a web Integrated Development 
 \bibliography{referencias.bib}
 
 \appendix
+% Os títulos já trazem "APÊNDICE X": a letra solta à esquerda do título não é impressa.
+\makeatletter\renewcommand{\printchapternum}{\tocprintchapternonum\setboolean{innonumchapter}{false}}\makeatother
+\addtocontents{toc}{\protect\renewcommand{\protect\chapternumberline}[1]{}}
 %% Ordem dos apêndices: a da primeira menção no texto. As letras estão escritas
 %% no título de cada arquivo e precisam acompanhar esta ordem.
 \input{texto/apendice}                        % A: plano de trabalho (ap:plano)
@@ -407,6 +410,7 @@ This work aims to design, implement, and integrate a web Integrated Development 
 \input{texto/apendice-formulario-especialistas} % E: formulário dos especialistas
 \input{texto/apendice-formulario-estudantes}  % F: formulário dos estudantes
 \input{texto/apendice-respostas}              % G: resumo das respostas (ap:respostas)
+\input{texto/anexos-termos}                   % Anexos A e B: TCLE e TALE
 
 %%% ---
 \end{document}

@@ -72,7 +72,7 @@ Os atores correspondem aos papéis gravados no banco de dados (Seção~\ref{sec:
   \draw[liga] (19.55,{-7.3+\o}) -- (\d);
 \end{scope}
 \end{tikzpicture}}
-\legend{Fonte: elaborado pelo autor.}
+\legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 \FloatBarrier
 
@@ -92,7 +92,7 @@ O fluxo geral da Figura~\ref{fig:arquitetura-plataforma} distingue dois ambiente
     \caption[Arquitetura da plataforma.]{Arquitetura da plataforma: camadas, módulos internos e fluxos de comunicação.}
     \label{fig:arquitetura-plataforma}
     \resizebox{\linewidth}{!}{\input{Figuras/arquitetura-atual.tex}}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 A organização interna do código da IDE seguiu a topologia clássica de aplicações Next.js, com diretórios dedicados para páginas (\texttt{pages}), componentes reutilizáveis (\texttt{components}), \textit{contexts} de estado global (\texttt{contexts}), \textit{hooks} personalizados (\texttt{hooks}), entidades de domínio (\texttt{entities}), bibliotecas de apoio (\texttt{lib}) e composições de tela (\texttt{views}). Essa segmentação é um primeiro passo na direção da coesão funcional discutida por \citeonline{silveira2012}: a organização em diretórios, isoladamente, não a garante, mas torna explícita a responsabilidade atribuída a cada módulo e facilita que ela seja preservada ao longo da evolução do código, favorecendo a legibilidade e a testabilidade do sistema.
@@ -109,7 +109,7 @@ As atividades, os dados dos alunos e as linguagens personalizadas ficam em um ba
     \caption{Tabelas e referências do esquema lógico da plataforma.}
     \label{fig:esquema-banco}
     \input{Figuras/esquema-banco-atual.tex}
-    \legend{Fonte: elaborado pelo autor a partir dos modelos SQLAlchemy do \textit{back-end}.}
+    \legend{Fonte: Elaborado pelo autor a partir dos modelos SQLAlchemy do \textit{back-end}.}
 \end{figure}
 \FloatBarrier
 

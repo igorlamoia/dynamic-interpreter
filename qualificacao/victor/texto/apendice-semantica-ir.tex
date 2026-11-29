@@ -1,0 +1,102 @@
+\chapter[APÊNDICE E -- ERROS SEMÂNTICOS E INSTRUÇÕES DO CÓDIGO INTERMEDIÁRIO]{\parbox{0.9\textwidth}{\centering APÊNDICE E \textendash{} ERROS SEMÂNTICOS E INSTRUÇÕES DO CÓDIGO INTERMEDIÁRIO}} \label{ap:semantica-ir}
+
+Este apêndice reúne as verificações semânticas feitas pelo núcleo e as instruções do código intermediário que ele gera e executa. As tabelas foram montadas a partir do código-fonte do pacote \texttt{compiler}, nos diretórios \texttt{grammar/syntax}, \texttt{token} e \texttt{interpreter}, e das mensagens em português de \texttt{i18n/locales/pt-BR}. A coluna Código traz o identificador da mensagem exibida ao usuário, que é traduzida para o idioma escolhido na IDE.
+
+\section*{Verificações semânticas durante a tradução}
+
+A Tabela~\ref{tab:ap-erros-traducao} lista as verificações feitas durante a análise sintática, na tradução dirigida pela sintaxe descrita na Subseção~\ref{subsec:analise-semantica}. Quando uma delas falha, a tradução é interrompida e nenhuma instrução é executada.
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{7.0cm}|>{\raggedright\arraybackslash}p{5.0cm}|}
+\caption{Verificações semânticas feitas durante a tradução.}\label{tab:ap-erros-traducao}\\
+\hline
+\textbf{Grupo} & \textbf{Situação detectada} & \textbf{Código} \\ \hline
+\endfirsthead
+\hline
+\textbf{Grupo} & \textbf{Situação detectada} & \textbf{Código} \\ \hline
+\endhead
+Nomes e escopo & Leitura, atribuição ou incremento de identificador não declarado, no modo com declaração explícita de tipo & \texttt{grammar.\allowbreak unexpected\_\allowbreak statement} \\ \hline
+Tipos & Índice de arranjo cujo tipo não é inteiro & \texttt{grammar.\allowbreak unexpected\_\allowbreak type} \\ \hline
+Tipos & Atribuição a elemento de arranjo com valor de tipo incompatível; a troca entre \texttt{int} e \texttt{float} é aceita & \texttt{grammar.\allowbreak unexpected\_\allowbreak type} \\ \hline
+Tipos & Argumento incompatível com o parâmetro declarado: escalar no lugar de arranjo, ou o contrário, tipo base, número de dimensões ou tamanhos fixos diferentes & \texttt{grammar.\allowbreak unexpected\_\allowbreak type} \\ \hline
+Tipos & Tipo de leitura do comando \texttt{scan} diferente de \texttt{int}, \texttt{float}, \texttt{string}, \texttt{bool}, \texttt{"\%d"} ou \texttt{"\%f"} & \texttt{grammar.\allowbreak unexpected\_\allowbreak type} \\ \hline
+Estrutura & Acesso por índice a uma variável que não é arranjo & \texttt{grammar.\allowbreak unexpected\_\allowbreak statement} ou \texttt{grammar.\allowbreak invalid\_\allowbreak assignment\_\allowbreak operator} \\ \hline
+Estrutura & Número de índices diferente do número de dimensões declarado & \texttt{grammar.\allowbreak unexpected\_\allowbreak statement} ou \texttt{grammar.\allowbreak invalid\_\allowbreak assignment\_\allowbreak operator} \\ \hline
+Estrutura & Incremento (\texttt{++} ou \texttt{-{}-}) aplicado a elemento de arranjo & \texttt{grammar.\allowbreak invalid\_\allowbreak assignment\_\allowbreak operator} \\ \hline
+Estrutura & Tamanho de arranjo fixo que não é literal inteiro positivo, ou tamanho informado em arranjo dinâmico & \texttt{iterator.\allowbreak unexpected\_\allowbreak token} ou \texttt{grammar.\allowbreak unexpected\_\allowbreak statement} \\ \hline
+Estrutura & Literal de arranjo com profundidade ou quantidade de elementos diferente da declaração & \texttt{grammar.\allowbreak unexpected\_\allowbreak statement} \\ \hline
+Contexto & \texttt{break} fora de laço ou de \texttt{switch} & \texttt{grammar.\allowbreak break\_\allowbreak outside\_\allowbreak loop} \\ \hline
+Contexto & \texttt{continue} fora de laço & \texttt{grammar.\allowbreak continue\_\allowbreak outside\_\allowbreak loop} \\ \hline
+Contexto & \texttt{case} ou \texttt{default} fora de \texttt{switch} & \texttt{grammar.\allowbreak case\_\allowbreak outside\_\allowbreak switch} e \texttt{grammar.\allowbreak default\_\allowbreak outside\_\allowbreak switch} \\ \hline
+Contexto & Rótulo de \texttt{case} repetido ou mais de um \texttt{default} no mesmo \texttt{switch} & \texttt{grammar.\allowbreak duplicate\_\allowbreak case\_\allowbreak label} \\ \hline
+Contexto & Rótulo de \texttt{case} que não é literal inteiro (decimal, hexadecimal ou octal) nem cadeia & \texttt{grammar.\allowbreak invalid\_\allowbreak case\_\allowbreak literal} \\ \hline
+\end{longtable}
+\legend{Fonte: Elaborado pelo autor a partir do pacote \texttt{compiler}.}
+\endgroup
+
+Duas verificações de tipo geram apenas aviso e não interrompem a tradução: \texttt{grammar.\allowbreak lossy\_\allowbreak int\_\allowbreak conversion}, emitido quando um valor \texttt{float} é gravado em destino \texttt{int}, e \texttt{grammar.\allowbreak incompatible\_\allowbreak type\_\allowbreak conversion}, emitido para as demais conversões conhecidas como incompatíveis. Os tipos dinâmico e desconhecido adiam a verificação para a execução. O número de argumentos de uma chamada não é comparado ao número de parâmetros: argumentos excedentes não são verificados.
+
+\section*{Erros detectados durante a execução}
+
+A Tabela~\ref{tab:ap-erros-execucao} lista os erros que o interpretador detecta ao executar as instruções. Eles interrompem a execução na instrução em que ocorrem, e a IDE indica a linha do código-fonte correspondente.
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{9.4cm}|>{\raggedright\arraybackslash}p{5.4cm}|}
+\caption{Erros detectados pelo interpretador durante a execução.}\label{tab:ap-erros-execucao}\\
+\hline
+\textbf{Situação detectada} & \textbf{Código} \\ \hline
+\endfirsthead
+\hline
+\textbf{Situação detectada} & \textbf{Código} \\ \hline
+\endhead
+Uso de nome que não corresponde a variável conhecida, no modo sem declaração explícita de tipo & \texttt{interpreter.\allowbreak variable\_\allowbreak not\_\allowbreak found} \\ \hline
+Leitura de variável que ainda não recebeu valor & \texttt{interpreter.\allowbreak variable\_\allowbreak not\_\allowbreak defined} \\ \hline
+Atribuição de valor de tipo incompatível com a variável, como uma cadeia em variável inteira & \texttt{interpreter.\allowbreak incompatible\_\allowbreak assignment} \\ \hline
+Retorno de valor de tipo incompatível com o tipo declarado da função & \texttt{interpreter.\allowbreak incompatible\_\allowbreak return} \\ \hline
+Operação aritmética com operando não numérico & \texttt{interpreter.\allowbreak arithmetic\_\allowbreak requires\_\allowbreak numeric} \\ \hline
+Operação unária com operando não numérico & \texttt{interpreter.\allowbreak unary\_\allowbreak arithmetic\_\allowbreak requires\_\allowbreak numeric} \\ \hline
+Leitura ou escrita fora dos limites de um arranjo & \texttt{interpreter.\allowbreak array\_\allowbreak read\_\allowbreak out\_\allowbreak of\_\allowbreak bounds} e \texttt{interpreter.\allowbreak array\_\allowbreak write\_\allowbreak out\_\allowbreak of\_\allowbreak bounds} \\ \hline
+Leitura de posição sem valor em arranjo dinâmico & \texttt{interpreter.\allowbreak array\_\allowbreak missing\_\allowbreak value} \\ \hline
+Programa sem a função \texttt{main} & \texttt{interpreter.\allowbreak no\_\allowbreak main\_\allowbreak function} \\ \hline
+Execução que ultrapassa o limite de 100\,000 instruções, como em um laço infinito & \texttt{interpreter.\allowbreak max\_\allowbreak instruction\_\allowbreak steps\_\allowbreak exceeded} \\ \hline
+Rótulo inexistente ou definido mais de uma vez no código intermediário & \texttt{interpreter.\allowbreak label\_\allowbreak not\_\allowbreak found} e \texttt{interpreter.\allowbreak label\_\allowbreak defined\_\allowbreak multiple\_\allowbreak times} \\ \hline
+\end{longtable}
+\legend{Fonte: Elaborado pelo autor a partir do pacote \texttt{compiler}.}
+\endgroup
+
+\section*{Instruções do código intermediário}
+
+Cada instrução gerada pela classe \texttt{Emitter} tem um operador e até três campos: \texttt{result}, \texttt{operand1} e \texttt{operand2}. A Tabela~\ref{tab:ap-instrucoes} descreve cada operador e o uso desses campos. Os temporários recebem os nomes \texttt{\_\_temp0}, \texttt{\_\_temp1} e assim por diante, e os rótulos, \texttt{\_\_label0}, \texttt{\_\_label1} e assim por diante.
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{5.0cm}|>{\raggedright\arraybackslash}p{6.6cm}|}
+\caption{Instruções do código intermediário.}\label{tab:ap-instrucoes}\\
+\hline
+\textbf{Operador} & \textbf{Campos} & \textbf{Efeito} \\ \hline
+\endfirsthead
+\hline
+\textbf{Operador} & \textbf{Campos} & \textbf{Efeito} \\ \hline
+\endhead
+\texttt{+}, \texttt{-}, \texttt{*}, \texttt{/}, \texttt{\%} & \texttt{result}, \texttt{operand1}, \texttt{operand2} & Aplica a operação aritmética aos dois operandos e grava o valor em \texttt{result} \\ \hline
+\texttt{unary+}, \texttt{unary-} & \texttt{result}, \texttt{operand1} & Aplica o sinal ao operando \\ \hline
+\texttt{==}, \texttt{===}, \texttt{<>}, \texttt{>}, \texttt{\ensuremath{\geq}}, \texttt{<}, \texttt{\ensuremath{\leq}} & \texttt{result}, \texttt{operand1}, \texttt{operand2} & Compara os operandos e grava o valor lógico; \texttt{<>} corresponde a \texttt{!=} no código-fonte \\ \hline
+\texttt{\&\&}, \texttt{||} & \texttt{result}, \texttt{operand1}, \texttt{operand2} & Conjunção e disjunção lógicas \\ \hline
+\texttt{!} & \texttt{result}, \texttt{operand1} & Negação lógica \\ \hline
+\texttt{=} & \texttt{result}, \texttt{operand1} & Copia o valor de \texttt{operand1} para a variável \texttt{result} \\ \hline
+\texttt{DECLARE} & \texttt{result} (nome), \texttt{operand1} (tipo) & Cria a variável no escopo corrente \\ \hline
+\texttt{DECLARE\_ARRAY} & \texttt{result} (nome), \texttt{operand1} (tipo base), \texttt{operand2} (modo, dimensões e tamanhos) & Cria um arranjo fixo ou dinâmico \\ \hline
+\texttt{ARRAY\_GET} & \texttt{result}, \texttt{operand1} (arranjo), \texttt{operand2} (índices) & Lê um elemento do arranjo \\ \hline
+\texttt{ARRAY\_SET} & \texttt{result} (arranjo), \texttt{operand1} (índices), \texttt{operand2} (valor) & Grava um elemento do arranjo \\ \hline
+\texttt{LABEL} & \texttt{result} (rótulo) & Marca uma posição de destino de salto; também marca o início de cada função \\ \hline
+\texttt{JUMP} & \texttt{result} (rótulo) & Salto incondicional \\ \hline
+\texttt{IF} & \texttt{result} (condição), \texttt{operand1} e \texttt{operand2} (rótulos) & Salta para \texttt{operand1} se a condição for verdadeira e para \texttt{operand2} caso contrário \\ \hline
+\texttt{CALL} com \texttt{PRINT} & \texttt{result} = \texttt{PRINT}, valor em \texttt{operand1} (literal) ou \texttt{operand2} (variável) & Escreve o valor no terminal \\ \hline
+\texttt{CALL} com \texttt{SCAN} & \texttt{result} = \texttt{SCAN}, \texttt{operand1} (tipo esperado), \texttt{operand2} (variável de destino) & Lê uma linha do terminal e converte para o tipo indicado \\ \hline
+\texttt{CALL} de função & \texttt{result} (nome da função), \texttt{operand1} (argumentos), \texttt{operand2} (temporário do retorno) & Desvia para o rótulo da função, guardando o endereço de retorno \\ \hline
+\texttt{RETURN} & \texttt{result} (valor), \texttt{operand1} (tipo declarado) & Encerra a função e devolve o valor a quem a chamou \\ \hline
+\end{longtable}
+\legend{Fonte: Elaborado pelo autor a partir de \texttt{interpreter/constants.ts} e dos analisadores do pacote \texttt{compiler}.}
+\endgroup

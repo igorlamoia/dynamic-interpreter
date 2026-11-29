@@ -5,7 +5,7 @@ O teste de usabilidade foi feito com um formulário respondido por um painel de 
 
 \subsection{Quem responde e o que é possível concluir}
 
-O formulário dos especialistas foi respondido por um painel formado por professores e profissionais de computação. Neste trabalho, considera-se especialista quem atua ou já atuou com programação, como docente de disciplinas da área ou como profissional de desenvolvimento de software. Não é um estudo com os alunos, que são o público-alvo da plataforma. Pediu-se ao respondente que avaliasse se a ferramenta é adequada para um aluno em primeiro contato com programação, e não que relatasse a própria experiência de aprendizagem.
+O formulário dos especialistas foi respondido por um painel de especialistas, no sentido definido na Seção~\ref{sec:planejamento-testes}: pessoas que atuam ou já atuaram com programação, como docentes de disciplinas da área ou como profissionais de desenvolvimento de \textit{software}. Não é um estudo com os alunos, que são o público-alvo da plataforma. Pediu-se ao respondente que avaliasse se a ferramenta é adequada para um aluno em primeiro contato com programação, e não que relatasse a própria experiência de aprendizagem.
 
 Essa escolha limita o que o trabalho pode afirmar. Com um painel de especialistas é possível dizer que profissionais da área acham plausível que a personalização da sintaxe reduza a barreira enfrentada pelo iniciante. Não é possível dizer que ela reduz. Verificar isso exige medir o desempenho de estudantes, o que está registrado na Seção~\ref{subsec:limites-interpretacao} como etapa seguinte. O formulário dos estudantes não muda esse limite, porque também colhe opinião e não mede desempenho.
 
@@ -14,6 +14,11 @@ Para o tema deste trabalho, porém, o painel dá o que um aluno iniciante não t
 \subsection{Composição do instrumento}
 
 O formulário foi respondido pelo próprio participante e distribuído pela internet. Ele tem doze blocos, sete deles com grades de itens em escala, como mostra a Tabela~\ref{tab:blocos-pa01}. Três blocos vêm de instrumentos já consolidados na literatura de avaliação de interfaces. O primeiro é a \textit{System Usability Scale} (SUS), de \citeonline{brooke1996}, que mede a facilidade de uso percebida com dez afirmações e resume as respostas em um escore de 0 a 100. O segundo é a versão curta do \textit{User Experience Questionnaire} (UEQ-S), de \citeonline{schrepp2017}, que avalia a impressão geral sobre o produto por meio de pares de adjetivos opostos. O terceiro vem do \textit{Technology Acceptance Model} (TAM), de \citeonline{davis1989}, cujas afirmações tratam da utilidade percebida e da intenção de uso. Os outros nove blocos foram escritos para este projeto, porque nenhum instrumento pronto pergunta sobre o que se investiga aqui. Os formatos de resposta e o cálculo de cada escala estão na Subseção~\ref{subsec:escalas-escores}.
+
+
+A versão aplicada difere em dois pontos da que foi descrita na revisão anterior deste texto. A afirmação sobre a suficiência do subconjunto da linguagem saiu do bloco de qualidade técnica, e a afirmação sobre alunos da mesma turma usarem sintaxes diferentes saiu do bloco de riscos. As duas foram para o bloco de uso em sala de aula, que só aparece para quem declara lecionar ou já ter lecionado. Esse bloco ficou com nove afirmações em escala e uma pergunta sobre o momento da disciplina em que a plataforma seria mais útil. A consequência é que os dois itens deslocados foram respondidos por no máximo quatro pessoas, e não pelo painel inteiro.
+
+O SUS, o UEQ-S e o TAM foram usados porque têm valores de referência publicados. Com eles é possível comparar o escore obtido com o de outros produtos avaliados, em vez de apenas descrever a opinião dos respondentes. Antes do bloco de avaliação dos recursos, o formulário mostra o mesmo programa em duas versões: uma na configuração padrão, com \texttt{int}, \texttt{for}, \texttt{if} e delimitadores simbólicos, e outra personalizada, com \texttt{numero\_inteiro}, \texttt{para}, \texttt{se}, operadores escritos por extenso e os delimitadores \texttt{inicio} e \texttt{fim}. O par mostra, em um caso concreto, a equivalência entre vocabulários diferentes que o núcleo de tradução garante.
 
 \begin{table}[htbp]
 \centering
@@ -24,9 +29,9 @@ O formulário foi respondido pelo próprio participante e distribuído pela inte
 \begin{tabular}{|p{5.2cm}|p{4.6cm}|c|}
 \hline
 \textbf{Bloco} & \textbf{Procedência} & \textbf{Itens} \\\hline
-Termo de consentimento (texto de leitura, sem item de marcação) & Elaborado para o projeto & -- \\\hline
+TCLE (texto de leitura, sem item de marcação) & Elaborado para o projeto & -- \\\hline
 Perfil profissional & Elaborado para o projeto & 4 \\\hline
-Uso em sala (condicional) & Elaborado para o projeto & 10 \\\hline
+Uso em sala de aula (condicional) & Elaborado para o projeto & 10 \\\hline
 Como a plataforma foi usada & Elaborado para o projeto & 4 \\\hline
 Avaliação dos recursos & Elaborado para o projeto & 10 \\\hline
 Facilidade de uso & SUS \cite{brooke1996} & 10 \\\hline
@@ -37,12 +42,8 @@ Qualidade técnica & Elaborado para o projeto & 6 \\\hline
 Utilidade e intenção de uso & TAM \cite{davis1989} & 6 \\\hline
 Comentários abertos & Elaborado para o projeto & 5 \\\hline
 \end{tabular}
-\legend{Fonte: elaborado pelo autor.}
+\legend{Fonte: Elaborado pelo autor.}
 \end{table}
-
-A versão aplicada difere em dois pontos da que foi descrita na revisão anterior deste texto. A afirmação sobre a suficiência do subconjunto da linguagem saiu do bloco de qualidade técnica, e a afirmação sobre alunos da mesma turma usarem sintaxes diferentes saiu do bloco de riscos. As duas foram para o bloco de uso em sala, que só aparece para quem declara lecionar ou já ter lecionado. Esse bloco ficou com nove afirmações em escala e uma pergunta sobre o momento da disciplina em que a plataforma seria mais útil. A consequência é que os dois itens deslocados foram respondidos por no máximo quatro pessoas, e não pelo painel inteiro.
-
-O SUS, o UEQ-S e o TAM foram usados porque têm valores de referência publicados. Com eles é possível comparar o escore obtido com o de outros produtos avaliados, em vez de apenas descrever a opinião dos respondentes. Antes do bloco de avaliação dos recursos, o formulário mostra o mesmo programa em duas versões: uma na configuração padrão, com \texttt{int}, \texttt{for}, \texttt{if} e delimitadores simbólicos, e outra personalizada, com \texttt{numero\_inteiro}, \texttt{para}, \texttt{se}, operadores escritos por extenso e os delimitadores \texttt{inicio} e \texttt{fim}. O par mostra, em um caso concreto, a equivalência entre vocabulários diferentes que o núcleo de tradução garante.
 
 \subsection{Itens sobre o núcleo de tradução}
 
@@ -59,14 +60,14 @@ O bloco de qualidade técnica é o que trata mais de perto do tema deste trabalh
 
 Esse último item merece atenção. Ele coloca em avaliação externa uma propriedade que o texto sustenta pela forma como o sistema foi construído: a representação intermediária mostrada ao usuário é a mesma que o interpretador consome, e não uma ilustração feita à parte. Uma avaliação negativa nesse item indicaria diferença entre o que a interface exibe e o que a máquina executa, o que comprometeria a premissa central do trabalho.
 
-O bloco termina com uma questão de múltipla escolha sobre construções que faltam na linguagem, com alternativas para registros, orientação a objetos, tratamento de exceções, manipulação de cadeias mais completa, bibliotecas gráficas e divisão do programa em vários arquivos, além da alternativa que diz não ter faltado nada relevante para o ensino introdutório. Essa questão delimita, com base nas respostas, até onde vai o subconjunto implementado e ajuda a priorizar os trabalhos futuros no núcleo. A afirmação de que o subconjunto, com tipos, condicionais, repetição, arranjos, funções e entrada e saída, é suficiente para uma disciplina introdutória ficou no bloco de uso em sala, com a opção ``não se aplica''.
+O bloco termina com uma questão de múltipla escolha sobre construções que faltam na linguagem, com alternativas para registros, orientação a objetos, tratamento de exceções, manipulação de cadeias mais completa, bibliotecas gráficas e divisão do programa em vários arquivos, além da alternativa que diz não ter faltado nada relevante para o ensino introdutório. Essa questão delimita, com base nas respostas, até onde vai o subconjunto implementado e ajuda a priorizar os trabalhos futuros no núcleo. A afirmação de que o subconjunto, com tipos, condicionais, repetição, arranjos, funções e entrada e saída, é suficiente para uma disciplina introdutória ficou no bloco de uso em sala de aula, com a opção ``não se aplica''.
 
 Do bloco de avaliação dos recursos, que traz a opção ``não usei'', interessam três itens, todos sobre a exibição das fases intermediárias da tradução: se a tabela de \textit{tokens} ajuda a entender como a plataforma lê o código, se o código intermediário ajuda a entender o que o programa faz e se a execução passo a passo ajuda a acompanhá-lo. Soma-se o item sobre as mensagens de erro ajudarem a identificar o que corrigir, que mede o resultado prático de adaptar essas mensagens ao vocabulário em uso. O bloco de potencial pedagógico repete os três primeiros sob outro ângulo, perguntando pelo valor didático deles para quem está aprendendo, e acrescenta que mostrar os erros no vocabulário escolhido pelo próprio aluno facilita a correção. Essa repetição é proposital: separa o que o especialista achou útil para si, usando a ferramenta, do que ele considera útil para um iniciante.
 
 \subsection{Escalas usadas e cálculo dos escores}
 \label{subsec:escalas-escores}
 
-Os blocos em escala usam dois formatos de resposta. O SUS e os blocos de uso em sala, avaliação dos recursos, potencial pedagógico, riscos, qualidade técnica e utilidade e intenção de uso pedem o grau de concordância com cada afirmação em cinco pontos, em que 1 corresponde a ``discordo totalmente'', 3 ao ponto neutro e 5 a ``concordo totalmente''. Nos blocos elaborados para o projeto há também uma opção fora da escala, que não entra nas médias: ``não se aplica'' no uso em sala, ``não usei'' na avaliação dos recursos e ``não sei'' nos blocos de potencial pedagógico, de riscos e de qualidade técnica. O UEQ-S usa sete pontos entre dois adjetivos opostos. As perguntas de perfil, as de uso da plataforma, a do momento da disciplina e a das construções que fizeram falta são de múltipla escolha. O último bloco tem quatro questões abertas e um item de múltipla escolha em que o respondente diz se autoriza a citação das suas respostas sem identificação.
+Os blocos em escala usam dois formatos de resposta. O SUS e os blocos de uso em sala de aula, avaliação dos recursos, potencial pedagógico, riscos, qualidade técnica e utilidade e intenção de uso pedem o grau de concordância com cada afirmação em uma escala do tipo Likert de cinco pontos \cite{likert1932}, em que 1 corresponde a ``discordo totalmente'', 3 ao ponto neutro e 5 a ``concordo totalmente''. Nos blocos elaborados para o projeto há também uma opção fora da escala, que não entra nas médias: ``não se aplica'' no uso em sala de aula, ``não usei'' na avaliação dos recursos e ``não sei'' nos blocos de potencial pedagógico, de riscos e de qualidade técnica. O UEQ-S usa sete pontos entre dois adjetivos opostos. As perguntas de perfil, as de uso da plataforma, a do momento da disciplina e a das construções que fizeram falta são de múltipla escolha. O último bloco tem quatro questões abertas e um item de múltipla escolha em que o respondente diz se autoriza a citação das suas respostas sem identificação.
 
 A facilidade de uso usa a escala de \citeonline{brooke1996}, com dez afirmações que alternam entre positivas e negativas. Essa alternância faz parte do instrumento e não deve ser corrigida. Para calcular o escore, subtrai-se 1 do valor marcado nos itens ímpares, subtrai-se de 5 o valor marcado nos itens pares, somam-se os resultados e multiplica-se o total por 2,5. O resultado vai de 0 a 100 e não é uma porcentagem. Nos estudos reunidos por \citeonline{sauro2012}, a média dos escores fica perto de 68 pontos. Para interpretar o escore, \citeonline{bangor2009} propõem faixas de aceitabilidade: abaixo de 50 pontos o resultado é considerado inaceitável, de 50 a 70 fica na faixa marginal e acima de 70 é considerado aceitável. A impressão geral usa a versão curta do questionário de \citeonline{schrepp2017}, com oito pares de adjetivos opostos em sete pontos; subtrai-se 4 do valor bruto e separam-se a dimensão pragmática e a hedônica. Como no instrumento original, o termo negativo de cada par fica sempre à esquerda e o positivo à direita, e os quatro itens pragmáticos vêm antes dos quatro hedônicos \cite{schrepp2023handbook}. A orientação fixa é própria da versão curta: na versão completa, de 26 itens, metade dos pares começa pelo termo positivo. A utilidade e a intenção de uso vêm do modelo de \citeonline{davis1989}.
 
@@ -77,15 +78,16 @@ O bloco de riscos funciona ao contrário dos outros: nele, concordar significa a
     \item a liberdade de personalizar pode desviar a atenção do aluno do raciocínio algorítmico;
     \item o tempo gasto configurando a linguagem não compensa o ganho obtido.
 \end{itemize}
- A afirmação sobre alunos da mesma turma usando sintaxes diferentes, deslocada para o bloco de uso em sala, tem o mesmo sentido e é lida junto com essas três. Os escores desses itens são relatados separadamente e não podem ser somados aos do bloco de potencial pedagógico, porque as duas medidas apontam em sentidos opostos e uma anularia a outra. O bloco foi incluído de propósito: se o instrumento trouxesse apenas afirmações favoráveis, a aprovação obtida diria muito pouco.
+ A afirmação sobre alunos da mesma turma usando sintaxes diferentes, deslocada para o bloco de uso em sala de aula, tem o mesmo sentido e é lida junto com essas três. Os escores desses itens são relatados separadamente e não podem ser somados aos do bloco de potencial pedagógico, porque as duas medidas apontam em sentidos opostos e uma anularia a outra. O bloco foi incluído de propósito: se o instrumento trouxesse apenas afirmações favoráveis, a aprovação obtida diria muito pouco.
 
 \subsection{Participantes, procedimento e questões éticas}
+\label{subsec:participantes-etica}
 
-Os participantes do painel foram convidados diretamente e não são identificados. O formulário registra titulação, área de atuação, ferramentas de ensino que a pessoa já conhece e tempo de experiência com programação. Em uma avaliação feita por especialistas, esses dados fazem parte do resultado e são apresentados junto com os escores. Um item pede que o respondente marque o que fez na plataforma e o que chegou a personalizar, o que permite separar a avaliação de quem usou a ferramenta da de quem não experimentou o recurso avaliado.
+A amostra de especialistas e a forma como ela foi caracterizada estão descritas na Subseção~\ref{subsec:etapa-testes}. Em uma avaliação feita por especialistas, os dados de perfil também fazem parte do resultado e, por isso, são retomados com mais detalhe na Subseção~\ref{sec:resultado-painel}, junto com os escores. Além do perfil, um item pede que o respondente marque o que fez na plataforma e o que chegou a personalizar. Com isso, é possível separar a avaliação de quem usou a ferramenta da avaliação de quem não experimentou o recurso avaliado.
 
-Sobre o número de participantes: no modelo de \citeonline{nielsen1993}, cada novo participante revela uma parte menor de problemas ainda não encontrados, e por isso um grupo pequeno, de cinco a oito pessoas, já revela a maior parte dos problemas de usabilidade e basta para analisar as respostas abertas. Para apresentar o escore SUS com intervalo de confiança são necessários vinte respondentes ou mais. Responderam oito pessoas. Por isso o escore é apresentado como indicativo, sem intervalo de confiança e sem afirmar que existe diferença entre subgrupos.
+O número de participantes exige uma ressalva. No modelo de \citeonline{nielsen1993}, cada novo participante revela uma parte menor dos problemas ainda não encontrados, e um grupo pequeno, de cinco a oito pessoas, chega a revelar a maior parte dos problemas de usabilidade. Esse modelo, porém, pressupõe que os problemas sejam identificados por avaliadores, seja na inspeção da interface, seja na observação de usuários durante o teste. Neste trabalho, o formulário foi respondido sem a presença de um avaliador de usabilidade que acompanhasse o uso. Por essa razão, o modelo não é usado aqui para afirmar que o painel encontrou a maior parte dos problemas, e as respostas abertas são tratadas como indícios. Do mesmo modo, para apresentar o escore SUS com intervalo de confiança seriam necessários vinte respondentes ou mais, e responderam oito pessoas. O escore é, portanto, apresentado como indicativo, sem intervalo de confiança e sem afirmar que existe diferença entre subgrupos.
 
-Os dois formulários foram aplicados como pesquisa de opinião com participantes não identificados e não passaram pelo comitê de ética da instituição. O formulário dos especialistas abre com um termo de consentimento, apresentado como texto de leitura, sem item de marcação, e por isso as respostas desse formulário não trazem registro individual de consentimento. No formulário dos estudantes, o termo de assentimento é um item de resposta obrigatória, e as dezoito respostas trazem a opção ``Li e quero participar''. A sessão com estudantes envolveu menores de idade: nove tinham até 15 anos e nove tinham 16 ou 17. O formulário registra o assentimento de cada aluno, mas não a autorização de um responsável. Essas lacunas no registro do consentimento entram como limitação do estudo no Capítulo~\ref{cap:consideracoes}.
+Quanto ao registro do consentimento, o formulário dos especialistas abre com o TCLE, apresentado como texto de leitura, sem item de marcação, e por isso as respostas desse formulário não trazem registro individual de consentimento. No formulário dos estudantes, o TALE é um item de resposta obrigatória, e as dezoito respostas trazem a opção ``Li e quero participar''. Esse formulário registra, assim, o assentimento de cada estudante, mas não o consentimento dos responsáveis legais. Essas lacunas entram como limitação do estudo no Capítulo~\ref{cap:consideracoes}.
 
 \subsection{Leitura dos resultados}
 \label{subsec:leitura-resultados}
@@ -97,13 +99,16 @@ As convenções de leitura valem para todas as subseções de resultados. Com oi
 \subsection{Composição do painel}
 \label{sec:resultado-painel}
 
-Esta subseção usa as questões de perfil (\ref{qE:perfil-ini} a \ref{qE:perfil-fim}) e de uso da plataforma (\ref{qE:uso-ini} a \ref{qE:uso-fim}) do Apêndice~\ref{ap:formulario-especialistas}. Os oito respondentes foram convidados diretamente e formam uma amostra de conveniência. Não são identificados. Pela maior titulação declarada, três têm doutorado (a alternativa do formulário era ``doutorado ou superior''), dois têm graduação e três têm ensino médio, sem curso superior concluído. Cinco atuam como profissionais de desenvolvimento de software e três são professores do ensino superior, dois dos quais também lecionam no ensino técnico. Quatro lecionam ou já lecionaram disciplina que envolva programação: os três professores e um dos profissionais de desenvolvimento. Dois trabalham com programação há menos de 2 anos, três de 2 a 5 anos, dois de 6 a 10 anos e um há mais de 10 anos.
+Esta subseção usa as questões de perfil (\ref{qE:perfil-ini} a \ref{qE:perfil-fim}) e de uso da plataforma (\ref{qE:uso-ini} a \ref{qE:uso-fim}) do Apêndice~\ref{ap:formulario-especialistas}. Como os oito respondentes, convidados diretamente pelos autores, formam uma amostra de conveniência e não foram identificados, o painel é descrito a partir das informações que eles próprios declararam. Quanto à maior titulação, três têm doutorado (a alternativa do formulário era ``doutorado ou superior''), dois têm graduação e três têm ensino médio, sem curso superior concluído. Cinco atuam como profissionais de desenvolvimento de software e três são professores do ensino superior, dois dos quais também lecionam no ensino técnico. Quatro lecionam ou já lecionaram disciplina que envolva programação: os três professores e um dos profissionais de desenvolvimento. Dois trabalham com programação há menos de 2 anos, três de 2 a 5 anos, dois de 6 a 10 anos e um há mais de 10 anos.
 
 Sobre as ferramentas de ensino já conhecidas, cinco citaram o Portugol Studio ou o Portugol Webstudio, quatro citaram Scratch, Blockly ou similar, três citaram Beecrowd, URI ou outro juiz \textit{online}, dois citaram o VisuAlg, dois citaram Thonny, Python Tutor ou outro visualizador de execução, e um não conhecia nenhuma delas.
 
 O tempo de uso declarado foi curto para metade do painel: quatro usaram a plataforma por menos de 15 minutos, um de 15 a 30 minutos, um de 30 a 60 minutos e dois por mais de 1 hora. A Tabela~\ref{tab:resultado-atividades} mostra o que os respondentes disseram ter feito e o que personalizaram.
 
-\begin{table}[htbp]
+
+Para este trabalho importa quem chegou às fases intermediárias da tradução. Quatro respondentes declararam ter visto o código intermediário (R1, R2, R4 e R5), quatro declararam ter usado a execução passo a passo (R1, R3, R4 e R5) e só dois declararam ter visto a tabela de \textit{tokens} (R4 e R5). A tabela de \textit{tokens} foi, portanto, a fase menos visitada. Do lado da personalização, as palavras dos tipos e o modo de tipagem foram os elementos mais alterados, e o terminador de instrução foi alterado por um respondente.
+
+\begin{table}[H]
 \centering
 \caption{Atividades declaradas pelos respondentes do painel e elementos da linguagem que personalizaram (respostas múltiplas, oito respondentes).}
 \label{tab:resultado-atividades}
@@ -132,14 +137,12 @@ Terminador de instrução & 1 \\\hline
 Usou uma linguagem predefinida, sem alterar & 2 \\\hline
 Não personalizou nada & 2 \\\hline
 \end{tabular}
-\legend{Fonte: dados da pesquisa (2026).}
+\legend{Fonte: Elaborado pelo autor a partir dos dados da pesquisa (2026).}
 \end{table}
-
-Para este trabalho importa quem chegou às fases intermediárias da tradução. Quatro respondentes declararam ter visto o código intermediário (R1, R2, R4 e R5), quatro declararam ter usado a execução passo a passo (R1, R3, R4 e R5) e só dois declararam ter visto a tabela de \textit{tokens} (R4 e R5). A tabela de \textit{tokens} foi, portanto, a fase menos visitada. Do lado da personalização, as palavras dos tipos e o modo de tipagem foram os elementos mais alterados, e o terminador de instrução foi alterado por um respondente.
 
 Três características das respostas condicionam a leitura das subseções seguintes. A primeira é o pouco contato de parte do painel. R7 não marcou nenhuma atividade nem elemento personalizado, declarou menos de 15 minutos de uso e deu as notas mais baixas em vários blocos. R8 marcou apenas os recursos de turma e de exercício e escreveu, nas questões abertas, que não conseguiu explorar a plataforma. Os dois lecionam. Isso não desqualifica a opinião deles, mas indica que parte das notas reflete uma primeira impressão.
 
-A segunda é o padrão de R2, que marcou o mesmo valor em todos os itens de cada bloco em escala: 3 no bloco de uso em sala, no bloco de recursos e no SUS, 6 nos oito pares do UEQ-S e 4 nos blocos de potencial pedagógico, de riscos, de qualidade técnica e de utilidade. As respostas de R2 foram mantidas, e o efeito delas é indicado onde pesa.
+A segunda é o padrão de R2, que marcou o mesmo valor em todos os itens de cada bloco em escala: 3 no bloco de uso em sala de aula, no bloco de recursos e no SUS, 6 nos oito pares do UEQ-S e 4 nos blocos de potencial pedagógico, de riscos, de qualidade técnica e de utilidade. As respostas de R2 foram mantidas, e o efeito delas é indicado onde pesa.
 
 A terceira é a relação entre o que foi avaliado e o que foi usado. Em vários itens o número de notas é maior que o número de pessoas que declararam ter usado o recurso. Um dos dois respondentes que marcaram não ter personalizado nada marcou também três elementos personalizados, e a resposta foi mantida como veio.
 
@@ -168,7 +171,7 @@ A tabela de \textit{tokens} é útil para entender como a plataforma lê o códi
 O código intermediário é útil para entender o que o programa faz & 7 & 4,14 & 4 & 3--5 & \centering\arraybackslash 1 \\\hline
 A execução passo a passo é útil para acompanhar o programa & 7 & 4,57 & 5 & 3--5 & \centering\arraybackslash 1 \\\hline
 \end{tabular}
-\legend{Fonte: dados da pesquisa (2026).}
+\legend{Fonte: Elaborado pelo autor a partir dos dados da pesquisa (2026).}
 \end{table}
 
 Nenhum item do bloco de qualidade técnica recebeu nota abaixo de 3, e quatro dos cinco não receberam nota abaixo de 4. O item mais bem avaliado foi a resposta rápida e estável da ferramenta, com média 4,88: sete respondentes marcaram 5 e R2 marcou 4. Todos tinham condição de julgar esse item, porque ele trata do uso em geral, e não de um recurso específico. A validação prévia da configuração teve média 4,67 entre seis respondentes, e o assistente teve média 4,38, com uma nota 3, dada por R8, que não abriu o assistente.
@@ -184,9 +187,9 @@ O bloco de potencial pedagógico faz a mesma pergunta sob outro ângulo, sobre o
 \subsection{Suficiência do subconjunto da linguagem}
 \label{sec:resultado-subconjunto}
 
-Esta subseção trata da afirmação sobre a suficiência do subconjunto (questão \ref{qE:subconjunto}) e da pergunta sobre as construções que fizeram falta (questão \ref{qE:qual-fim}) do Apêndice~\ref{ap:formulario-especialistas}. A afirmação de que o subconjunto da linguagem, com tipos, condicionais, repetição, arranjos, funções e entrada e saída, é suficiente para uma disciplina introdutória ficou no bloco de uso em sala, como registrado na Seção~\ref{sec:protocolo-avaliacao}. Dos quatro que lecionam, três deram nota e um marcou ``não se aplica''. As notas foram 5, 5 e 3, com média 4,33. O 3 é de R2. Com três notas, o resultado é um indício.
+Esta subseção trata da afirmação sobre a suficiência do subconjunto (questão \ref{qE:subconjunto}) e da pergunta sobre as construções que fizeram falta (questão \ref{qE:qual-fim}) do Apêndice~\ref{ap:formulario-especialistas}. A afirmação de que o subconjunto da linguagem, com tipos, condicionais, repetição, arranjos, funções e entrada e saída, é suficiente para uma disciplina introdutória ficou no bloco de uso em sala de aula, como registrado na Seção~\ref{sec:protocolo-avaliacao}. Dos quatro que lecionam, três deram nota e um marcou ``não se aplica''. As notas foram 5, 5 e 3, com média 4,33. O 3 é de R2. Com três notas, o resultado é um indício.
 
-A pergunta sobre construções que fizeram falta foi feita a todo o painel e teve sete respondentes; R4 a deixou em branco. Cinco marcaram não ter sentido falta de nada relevante para o ensino introdutório. Registros ou estruturas compostas foram marcados por dois respondentes, e modularização em vários arquivos, orientação a objetos e manipulação de cadeias mais rica por um cada. Tratamento de exceções e bibliotecas gráficas não foram marcados. Um respondente, R7, marcou ao mesmo tempo que não sentiu falta de nada relevante e que sentiu falta de registros e de orientação a objetos, e a resposta foi mantida como veio. Se for lida só pelas construções marcadas, quatro respondentes não apontaram falta alguma.
+A pergunta sobre construções que fizeram falta foi feita a todo o painel e teve sete respondentes; R4 a deixou em branco. Cinco marcaram não ter sentido falta de nada relevante para o ensino introdutório. Registros ou estruturas compostas foram marcados por dois respondentes, e modularização em vários arquivos, orientação a objetos e manipulação de cadeias mais rica, por um respondente cada. Tratamento de exceções e bibliotecas gráficas não foram marcados. Um respondente, R7, marcou ao mesmo tempo que não sentiu falta de nada relevante e que sentiu falta de registros e de orientação a objetos, e a resposta foi mantida como veio. Se for lida só pelas construções marcadas, quatro respondentes não apontaram falta alguma.
 
 O painel não convergiu para uma construção ausente. A mais citada, registros ou estruturas compostas, teve duas marcações, e nenhuma outra passou de uma. Orientação a objetos e modularização em vários arquivos já constam das limitações do Capítulo~\ref{cap:consideracoes}. Registros e manipulação de cadeias mais rica não constavam e passam a constar. A linguagem tem o tipo \texttt{string} e literais de cadeia, mas o formulário não detalha que operações o respondente esperava. Para priorizar os trabalhos futuros no núcleo, o resultado indica registros como o candidato mais citado, sem que duas marcações bastem para tratá-lo como demanda do painel.
 
@@ -217,7 +220,7 @@ Para o núcleo de tradução, o dado de usabilidade mais direto é o item de qua
 
 Esta subseção trata do bloco de potencial pedagógico (questões \ref{qE:ped-ini} a \ref{qE:ped-fim}) e do bloco de utilidade e intenção de uso, adaptado do TAM (questões \ref{qE:tam-ini} a \ref{qE:tam-fim}), do Apêndice~\ref{ap:formulario-especialistas}. A Tabela~\ref{tab:resultado-pedagogico} reúne o bloco de potencial pedagógico e o bloco de utilidade e intenção de uso. Os dois foram respondidos pelos oito participantes. O que eles registram é a opinião de professores e profissionais sobre o que tende a acontecer com um iniciante, e não uma medida feita com iniciantes.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Blocos de potencial pedagógico e de utilidade e intenção de uso (escala de 1 a 5; ``não sei'' contado à parte).}
 \label{tab:resultado-pedagogico}
@@ -243,7 +246,7 @@ Recomendaria esta plataforma a um colega da área & 8 & 4,25 & 4,5 & 3--5 & 0 \\
 Vejo a plataforma como complemento, e não como substituto, à linguagem oficial da disciplina & 8 & 4,38 & 5 & 2--5 & 0 \\\hline
 Indicaria esta plataforma a alguém que está começando a programar & 8 & 3,88 & 4,5 & 1--5 & 0 \\\hline
 \end{tabular}
-\legend{Fonte: dados da pesquisa (2026).}
+\legend{Fonte: Elaborado pelo autor a partir dos dados da pesquisa (2026).}
 \end{table}
 
 O protocolo pedia que se discutisse se a opinião do painel concorda com a premissa de concentrar a flexibilidade da linguagem na análise léxica. O formulário não pergunta sobre essa decisão de arquitetura, que fica invisível para quem usa a plataforma. Ele pergunta pelos efeitos que ela deveria produzir. A afirmação de que o conjunto de elementos configuráveis é adequado ao propósito da ferramenta teve média 4,57, com notas 4 e 5 entre os sete que responderam. Esse conjunto é exatamente o que a análise léxica consegue absorver: palavras, operadores em forma de palavra, literais e delimitadores, mais as variantes predefinidas descritas na Seção~\ref{sec:especificacao-linguagem}. Nenhuma resposta aberta pediu outros elementos configuráveis.
@@ -255,9 +258,9 @@ No bloco de utilidade, a afirmação mais aceita foi a de que a plataforma ofere
 \subsection{Riscos e limitações apontados pelo painel}
 \label{sec:resultado-riscos}
 
-Esta subseção trata do bloco de riscos (questões \ref{qE:riscos-ini} a \ref{qE:riscos-fim} do Apêndice~\ref{ap:formulario-especialistas}) e da afirmação de risco do bloco de uso em sala (questão \ref{qE:sala-risco}). Nos itens desta seção, concordar significa apontar um problema, e não aprovar. Eles são relatados separadamente e não entram em nenhuma média junto com o bloco de potencial pedagógico. A Tabela~\ref{tab:resultado-riscos} traz as três afirmações do bloco de riscos e a afirmação de risco do bloco de uso em sala, respondida só por quem leciona.
+Esta subseção trata do bloco de riscos (questões \ref{qE:riscos-ini} a \ref{qE:riscos-fim} do Apêndice~\ref{ap:formulario-especialistas}) e da afirmação de risco do bloco de uso em sala de aula (questão \ref{qE:sala-risco}). Nos itens desta seção, concordar significa apontar um problema, e não aprovar. Eles são relatados separadamente e não entram em nenhuma média junto com o bloco de potencial pedagógico. A Tabela~\ref{tab:resultado-riscos} traz as três afirmações do bloco de riscos e a afirmação de risco do bloco de uso em sala de aula, respondida só por quem leciona.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Itens de risco (escala de 1 a 5, em que concordar aponta um problema).}
 \label{tab:resultado-riscos}
@@ -271,12 +274,12 @@ A liberdade de personalizar pode desviar a atenção do aluno do raciocínio alg
 O tempo gasto configurando a linguagem não compensa o ganho obtido & 7 & 1,86 & 2 & 6 & 0 & 1 \\\hline
 Alunos de uma mesma turma usando sintaxes diferentes dificultaria o trabalho do professor (só quem leciona) & 3 & 4,00 & 4 & 0 & 1 & 2 \\\hline
 \end{tabular}
-\legend{Fonte: dados da pesquisa (2026).}
+\legend{Fonte: Elaborado pelo autor a partir dos dados da pesquisa (2026).}
 \end{table}
 
 O risco de migração dividiu o painel: quatro concordaram que aprender em uma sintaxe personalizada pode dificultar a passagem para uma linguagem de mercado, um ficou no ponto neutro e três discordaram. Do lado do núcleo, cada palavra personalizada é convertida no mesmo \textit{token} que a palavra canônica, como mostra a Figura~\ref{lst:teste-aliases}. Por isso todo programa escrito em um vocabulário personalizado tem um equivalente exato no vocabulário padrão. A plataforma, porém, não converte o programa de um vocabulário para outro, e não há nenhum dado sobre a migração, de modo que o risco continua em aberto.
 
-O risco de a personalização desviar a atenção do raciocínio algorítmico teve média 2,57, abaixo do ponto médio da escala, mas três dos sete que responderam concordaram, um deles totalmente. O risco de o tempo de configuração não compensar foi o menos aceito: seis discordaram e só R2 concordou, com média 1,86. Esses dois riscos tratam do uso da personalização em sala, que o núcleo não controla. O que o núcleo oferece é que a linguagem pode vir pronta: as linguagens predefinidas e a configuração travada por exercício chegam ao núcleo como uma configuração a mais, aplicada a cada análise.
+O risco de que a personalização desvie a atenção do raciocínio algorítmico teve média 2,57, abaixo do ponto médio da escala, mas três dos sete que responderam concordaram, um deles totalmente. O risco de o tempo de configuração não compensar foi o menos aceito: seis discordaram e só R2 concordou, com média 1,86. Esses dois riscos tratam do uso da personalização em sala de aula, que o núcleo não controla. O que o núcleo oferece é que a linguagem pode vir pronta: as linguagens predefinidas e a configuração travada por exercício chegam ao núcleo como uma configuração a mais, aplicada a cada análise.
 
 A afirmação sobre alunos da mesma turma com sintaxes diferentes foi respondida por três professores, com notas 3, 4 e 5, e nenhum discordou. Essa é a objeção a que a implementação responde de forma mais direta. A rota de validação recebe o código junto com a configuração de linguagem do aluno e executa os casos de teste com ela, como descrito na Seção~\ref{sec:integracao-plataforma}, e a submissão guarda essa configuração no campo \texttt{language\_snapshot}. A correção automática, portanto, não depende de todos usarem a mesma sintaxe. Quando o exercício tem linguagem obrigatória, a interface ainda bloqueia a troca de linguagem. O que a implementação não resolve é a leitura humana: o professor que abre submissões em modo livre continua diante de várias sintaxes.
 

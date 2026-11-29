@@ -1,5 +1,4 @@
-
-Este capítulo classifica a pesquisa, apresenta os materiais e as ferramentas utilizados e descreve as etapas em que o trabalho foi organizado. Cada etapa é detalhada em um capítulo posterior, indicado na Seção~\ref{sec:etapas-pesquisa}. A Seção~\ref{sec:conducao-desenvolvimento} descreve como o desenvolvimento foi conduzido pela dupla.
+Este capítulo classifica a pesquisa, apresenta os materiais e as ferramentas utilizados e descreve as etapas em que o trabalho foi conduzido, segundo o Método de Engenharia na adaptação de \citeonline{soares2025} (Seção~\ref{sec:etapas-pesquisa}). Ao fim da descrição de cada etapa, indica-se o capítulo que apresenta os seus resultados.
 
 \section{Classificação da Pesquisa}
 \label{sec:classificacao-pesquisa}
@@ -43,7 +42,7 @@ A Tabela~\ref{tab:materiais-ferramentas} reúne os materiais e as ferramentas us
         Avaliação & Google Forms; \textit{script} em Python & Aplicação dos formulários aos especialistas e aos estudantes; cálculo do resumo agregado das respostas \\
         \hline
     \end{tabular}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{table}
 
 \subsection{Uso de ferramentas de inteligência artificial}
@@ -53,26 +52,63 @@ Durante a programação, o autor usou o GitHub Copilot, integrado ao Visual Stud
 
 Na redação, os autores escreveram a versão inicial dos capítulos e usaram um assistente de inteligência artificial (Claude, da Anthropic) para revisar o português. Na fase final, o mesmo assistente também reescreveu trechos e redigiu parágrafos a partir das correções indicadas pelo orientador e pelo revisor. Os autores revisaram todo o texto produzido ou alterado dessa forma e respondem pelo seu conteúdo.
 
-\section{Etapas da Pesquisa}
+\section{Etapas do Trabalho}
 \label{sec:etapas-pesquisa}
 
-Conforme definido na pré-proposta, o trabalho foi organizado em seis macroetapas complementares. Elas não formaram blocos isolados, pois o desenvolvimento de uma plataforma interativa exigiu revisões sucessivas entre interface, interpretador e experiência de uso. A lista a seguir descreve cada etapa e indica onde ela é detalhada:
+% Orientador: outras referências já publicadas que adotam as mesmas etapas serão acrescentadas aqui.
+O artefato produzido neste trabalho é uma plataforma de \textit{software}, e por isso a sua condução se apoiou no Método de Engenharia. Na formulação da \citeonline{febrace2021}, esse método tem dez etapas: reconhecer as necessidades, definir o problema, propor alternativas de solução, avaliá-las, escolher a preferida, especificar a solução e comunicar o projeto, implementar, testar, analisar e concluir. Ao aplicar o método a projetos de \textit{software}, \citeonline{soares2025} reagruparam essas dez etapas em seis, e foi essa versão a adotada aqui. A primeira etapa é o levantamento de referências e de sistemas correlatos; a segunda, a elicitação de requisitos e a modelagem do \textit{software} com técnicas de Engenharia de \textit{Software} e de Banco de Dados; a terceira, o desenvolvimento do produto; a quarta, o planejamento e a realização dos testes; a quinta, as manutenções motivadas pelos erros que os testes revelam; e a sexta, a disponibilização \textit{online} do \textit{software}. A sequência entre elas aparece na Figura~\ref{fig:etapas-metodologia}.
+
+\begin{figure}[htbp]
+\centering
+\caption{Etapas do trabalho.}
+\label{fig:etapas-metodologia}
+\begin{tikzpicture}[
+    etapa/.style={draw=black!60,rounded corners=12pt,align=center,font=\footnotesize,text width=4.3cm,minimum height=1.45cm,inner sep=4pt},
+    seta/.style={-{Stealth[length=7pt]},thick}]
+\node[etapa,fill=green!12]  (e1) at (-4.6, 0.9)  {\textbf{ETAPA 1:}\\Levantamento de referências\\e sistemas correlatos};
+\node[etapa,fill=blue!10]   (e2) at ( 0.0, 3.1)  {\textbf{ETAPA 2:}\\Elicitação de requisitos e modelagem do \textit{software} com técnicas de Engenharia de \textit{Software} e de Banco de Dados};
+\node[etapa,fill=blue!10]   (e3) at ( 4.6, 0.9)  {\textbf{ETAPA 3:}\\Desenvolvimento do\\produto de \textit{software}};
+\node[etapa,fill=blue!10]   (e4) at ( 4.6,-2.3)  {\textbf{ETAPA 4:}\\Planejamento e realização de testes do \textit{software}};
+\node[etapa,fill=blue!10]   (e5) at ( 0.0,-4.5)  {\textbf{ETAPA 5:}\\Manutenções de acordo com os erros reportados nos testes};
+\node[etapa,fill=yellow!20] (e6) at (-4.6,-2.3)  {\textbf{ETAPA 6:}\\Disponibilização \textit{online}\\do \textit{software}};
+\draw[seta] (e1.north) to[bend left=18] (e2.west);
+\draw[seta] (e2.east) to[bend left=18] (e3.north);
+\draw[seta] (e3) -- (e4);
+\draw[seta] (e4.south) to[bend left=18] (e5.east);
+\draw[seta] (e5.west) to[bend left=18] (e6.south);
+\draw[seta] (e5.north) to[bend left=25] node[midway,left,font=\scriptsize,align=right,xshift=-2pt] {novo ciclo de\\desenvolvimento} (e3.south west);
+\end{tikzpicture}
+\legend{Fonte: Adaptado de \citeonline{soares2025}.}
+\end{figure}
+
+A seta que sai da Etapa~5 e volta à Etapa~3 representa o ciclo que se repetiu durante todo o trabalho: um erro ou ajuste apontado nos testes era corrigido, a correção gerava um novo incremento da plataforma, e esse incremento voltava a ser testado. Em termos de calendário, a primeira metade do período concentrou a revisão bibliográfica, a arquitetura e a integração inicial entre a IDE e o núcleo de tradução, e a segunda metade, a conclusão da implementação, os testes e as avaliações com participantes. O cronograma do Apêndice~\ref{ap:cronograma} distribui as atividades previstas ao longo dos doze meses. As subseções a seguir tratam de cada etapa, das ferramentas empregadas nela e do capítulo em que estão os resultados.
+
+\subsection{Etapa 1: levantamento de referências e sistemas correlatos}
+
+Nesta etapa, foram reunidos livros, artigos e documentações técnicas sobre compiladores e interpretadores, engenharia de \textit{software}, desenvolvimento de aplicações web, experiência do usuário e acessibilidade, e \textit{softwares} educativos. Ao mesmo tempo, foram examinadas ferramentas usadas no ensino de programação com propósito próximo ao da plataforma, observando-se a forma de interação, o apoio oferecido ao estudante e a possibilidade de alterar a sintaxe da linguagem. A fundamentação teórica está no Capítulo~\ref{cap:referencial}, e a comparação com essas ferramentas, no Capítulo~\ref{cap:trabalhos-relacionados}.
+
+\subsection{Etapa 2: elicitação de requisitos e modelagem do \textit{software}}
+
+A segunda etapa definiu o que a plataforma deveria oferecer e como as suas partes se organizariam. Os elementos configuráveis da linguagem e os requisitos funcionais e não funcionais foram consolidados no Capítulo~\ref{cap:proposta}. A modelagem, apresentada no Capítulo~\ref{cap:modelagem}, compreende o diagrama de casos de uso, construído com a notação da UML \cite{booch2006uml} (Seção~\ref{sec:casos-de-uso}), a organização da plataforma em camadas (Seção~\ref{sec:arquitetura-plataforma}) e o modelo de dados persistido no PostgreSQL (Seção~\ref{sec:modelo-dados}). Também nesta etapa foram acertados os contratos de comunicação entre a IDE, o núcleo do interpretador e o serviço de \textit{back-end}.
+
+\subsection{Etapa 3: desenvolvimento do produto de \textit{software}}
+\label{subsec:etapa-desenvolvimento}\label{sec:conducao-desenvolvimento}
+
+A construção da plataforma está relatada no Capítulo~\ref{cap:desenvolvimento} e foi dividida em seis subetapas:
 
 \begin{itemize}
-    \item \textbf{Revisão bibliográfica:} levantamento das bases conceituais sobre compiladores, interpretadores, desenvolvimento web e ferramentas educacionais, para sustentar as decisões de projeto e a comparação com iniciativas semelhantes. Os resultados estão no Capítulo~\ref{cap:referencial} e no Capítulo~\ref{cap:trabalhos-relacionados};
-    \item \textbf{Definição de requisitos e arquitetura:} consolidação dos elementos configuráveis da linguagem e dos requisitos, apresentados no Capítulo~\ref{cap:proposta}, e dos casos de uso, das camadas da plataforma, do modelo de dados e dos contratos de comunicação entre o núcleo do interpretador e a IDE, apresentados no Capítulo~\ref{cap:modelagem};
-    \item \textbf{Desenvolvimento da plataforma:} implementação da aplicação web, com os fluxos de edição, navegação, personalização, autenticação e uso educacional da IDE, descrita no Capítulo~\ref{cap:desenvolvimento};
-    \item \textbf{Implementação da análise dinâmica léxica e sintática:} integração entre o código escrito na IDE e as fases de reconhecimento de \textit{tokens} e validação sintática com as regras configuradas pelo usuário, descrita nas Seções~\ref{sec:customizacao-dinamica} e~\ref{sec:execucao-analises};
-    \item \textbf{Geração e interpretação do código intermediário:} execução do código intermediário no ambiente da IDE, com retorno de avisos, erros e resultados ao usuário, descrita na Seção~\ref{sec:terminal-feedback};
-    \item \textbf{Integração, testes e avaliação:} execução dos testes automatizados, elaboração dos instrumentos de avaliação e aplicação deles a um painel de especialistas e a uma turma de estudantes, descritas no Capítulo~\ref{cap:testes} junto com os resultados. A documentação acompanhou as etapas técnicas e terminou na redação dos resultados e das limitações, no Capítulo~\ref{cap:consideracoes}.
+    \item \textbf{Etapa 3.1}, customização dinâmica da linguagem: assistente em que o usuário redefine palavras-chave, operadores e delimitadores, com a validação da configuração e as linguagens predefinidas (Seção~\ref{sec:customizacao-dinamica});
+    \item \textbf{Etapa 3.2}, edição do código e análises a partir da IDE: editor com sistema de arquivos virtual e envio do código às análises léxica e sintática com as regras configuradas (Seções~\ref{sec:edicao-codigo} e~\ref{sec:execucao-analises});
+    \item \textbf{Etapa 3.3}, execução e retorno ao usuário: interpretação do código intermediário no terminal integrado, com a exibição de avisos, erros e resultados (Seção~\ref{sec:terminal-feedback});
+    \item \textbf{Etapa 3.4}, correção automatizada: autoria de exercícios, acompanhamento de turmas, resolução e correção de submissões (Seção~\ref{sec:sistema-correcao});
+    \item \textbf{Etapa 3.5}, acessibilidade, responsividade e internacionalização da interface (Seção~\ref{sec:acessibilidade-responsividade});
+    \item \textbf{Etapa 3.6}, orientação ao usuário: tutoriais guiados, exemplo da linguagem com as regras do compilador e página Sobre (Seção~\ref{sec:orientacao-usuario}).
 \end{itemize}
 
-O TCC~I concentrou a revisão bibliográfica, a arquitetura e a integração inicial entre a IDE e o núcleo de tradução. O TCC~II concluiu a implementação e realizou os testes e a avaliação com especialistas e com uma turma de estudantes. A distribuição das atividades ao longo dos doze meses está no cronograma do Apêndice~\ref{ap:cronograma}.
+A IDE foi escrita em TypeScript, com o Next.js e o React, e o serviço de \textit{back-end}, em Python, com o FastAPI; as demais bibliotecas estão na Tabela~\ref{tab:materiais-ferramentas}.
 
-\section{Condução do Desenvolvimento}
-\label{sec:conducao-desenvolvimento}
 
-O desenvolvimento foi incremental e iterativo, orientado pelas práticas técnicas do \textit{Extreme Programming} apresentadas na Seção~\ref{subsec:xp}. O método foi adotado de forma parcial e ajustado a uma equipe de dois integrantes. Não se estabeleceram ciclos de duração fixa: o trabalho partiu de um conjunto mínimo de requisitos e avançou por acréscimos funcionais, e as melhorias identificadas durante a implementação eram incorporadas quando apareciam, sem esperar um planejamento posterior \cite{beck2004,wildt2015}.
+O desenvolvimento foi incremental e iterativo, orientado pelas práticas técnicas do \textit{Extreme Programming} apresentadas na Subseção~\ref{subsec:xp}. O método foi adotado de forma parcial e ajustado a uma equipe de dois integrantes. Não se estabeleceram ciclos de duração fixa: o trabalho partiu de um conjunto mínimo de requisitos e avançou por acréscimos funcionais, e as melhorias identificadas durante a implementação eram incorporadas quando apareciam, sem esperar um planejamento posterior \cite{beck2004,wildt2015}.
 
 O regime de trabalho em dupla, já apresentado na introdução (Capítulo~\ref{cap:introducao_modelo}), segue a pré-proposta aprovada, que prevê a participação conjunta dos dois autores em todas as etapas, com funções complementares (Apêndice~\ref{ap:plano}). As decisões de arquitetura, a revisão de código e a integração foram conduzidas em conjunto. Como a equipe era pequena, não houve especialização de papéis: os dois autores atuaram no levantamento de requisitos, no projeto, na implementação, no teste e na revisão, em regime de propriedade coletiva do código, no qual qualquer integrante podia alterar qualquer parte do sistema e as alterações ficavam registradas no histórico do repositório \cite{wildt2015}. Outras práticas do método também foram adotadas: os testes automatizados, descritos no Capítulo~\ref{cap:testes}; o versionamento com configuração de implantação; e o \textit{design} simples com refatoração contínua, que orientou a organização em camadas descrita na Seção~\ref{sec:arquitetura-plataforma}.
 
@@ -83,3 +119,22 @@ Como uma IDE web tem muitas telas, componentes interativos e estados compartilha
 A descrição da implementação apresentada nos capítulos seguintes foi conferida no código do repositório do projeto (Apêndice~\ref{ap:repositorio}), em revisões identificadas. A primeira conferência ocorreu em 16 de setembro de 2026, na revisão \texttt{b4372bf}. Em 19 de setembro, a análise foi atualizada para a revisão \texttt{3ffae01}, que incorporou os testes de ponta a ponta do front-end e o fluxo de integração contínua; os resultados dessa execução de testes estão no Capítulo~\ref{cap:testes}. As verificações de interface e as capturas anteriores conservam suas datas e seu escopo original. Em 19 de outubro, a descrição foi conferida de novo na revisão \texttt{04adff2}, que trouxe os tutoriais guiados, a página Sobre, o diálogo de regras do compilador e a correção de submissões dentro da IDE (Apêndice~\ref{ap:verificacao}).
 
 
+
+\subsection{Etapa 4: planejamento e realização de testes}
+\label{subsec:etapa-testes}\label{sec:participantes-avaliacoes}
+
+A quarta etapa reuniu dois tipos de verificação, ambos descritos com os seus resultados no Capítulo~\ref{cap:testes}. O primeiro são os testes automatizados: unitários e de integração com o Vitest, no compilador e na IDE; testes do serviço de \textit{back-end} com o pytest; e testes de ponta a ponta com o Playwright Test, executados no navegador com todos os serviços em funcionamento. O segundo são as avaliações com participantes, feitas por meio de dois formulários, cujas amostras são descritas a seguir.
+
+O teste de usabilidade foi respondido por um painel de especialistas, aqui entendidos como pessoas com atuação, atual ou passada, em programação, seja no ensino de disciplinas da área, seja no desenvolvimento de \textit{software}. Os autores convidaram diretamente os oito participantes, o que caracteriza uma amostra de conveniência: o número de respondentes reflete quem aceitou o convite, sem cálculo amostral prévio. Como os especialistas não foram identificados, o perfil do painel foi traçado com base no que cada um informou no próprio formulário, ou seja, maior titulação, área de atuação, ferramentas de ensino de programação conhecidas e tempo de experiência com programação. Segundo essas respostas, o painel reúne três doutores, dois graduados e três pessoas com ensino médio; cinco trabalham com desenvolvimento de \textit{software}, três são professores do ensino superior, e quatro lecionam ou já lecionaram disciplina de programação. O formulário recebeu respostas de 1º a 9 de novembro de 2026.
+
+A comparação entre duas versões de um mesmo programa foi aplicada em 3 de novembro de 2026 a dezoito estudantes de uma turma do 1º ano do ensino médio técnico em Informática da UFCI-MG, Campus Leopoldina, turma também escolhida por conveniência. Antes de responder, os alunos assistiram a uma demonstração da plataforma conduzida pelos autores e a utilizaram por algum tempo. Para evitar a identificação, a idade foi perguntada por faixas: nove estudantes marcaram até 15 anos e nove, 16 ou 17 anos, de modo que nenhum participante era maior de idade. Sobre a experiência prévia, nove disseram já ter programado um pouco, oito afirmaram programar com frequência e um nunca havia programado.
+
+Por serem adultos, os especialistas encontraram no início do formulário um termo de consentimento livre e esclarecido (TCLE). Aos estudantes, todos menores, foi apresentado um termo de assentimento livre e esclarecido (TALE), escrito em linguagem acessível à faixa etária. Esse termo registra que o próprio aluno concordou em participar, mas não dispensa o consentimento dos responsáveis legais, que não foi obtido. As duas coletas foram conduzidas como pesquisas de opinião com participantes não identificados e não foram submetidas ao comitê de ética da instituição. Os Anexos~\ref{an:tcle} e~\ref{an:tale} reproduzem os dois termos, a Subseção~\ref{subsec:participantes-etica} descreve como cada um foi apresentado, e o Capítulo~\ref{cap:consideracoes} discute, entre as limitações, as lacunas no registro do consentimento.
+
+\subsection{Etapa 5: manutenções de acordo com os erros reportados}
+
+Os problemas encontrados na Etapa~4 deram origem às correções desta etapa. Uma falha na suíte automatizada bloqueava a implantação, já que o fluxo de integração contínua só publica uma nova versão quando todos os testes são aprovados (Subseção~\ref{subsec:ci-plataforma}); o erro era então corrigido e a suíte, executada novamente. As integrações que trouxeram os testes de ponta a ponta, por exemplo, incluíram correções na resolução do endereço interno do serviço pelo Next.js e na transferência dos atributos de acessibilidade aos controles de formulário. As sugestões dos especialistas e dos estudantes que não puderam ser atendidas no prazo do trabalho estão registradas no Capítulo~\ref{cap:consideracoes}, entre as limitações e os trabalhos futuros.
+
+\subsection{Etapa 6: disponibilização \textit{online}}
+
+Por fim, a plataforma foi publicada em um servidor virtual privado e está acessível no endereço \url{https://dynamicinterpreter.com.br}. A publicação é feita pelo mesmo fluxo do GitHub Actions: o \textit{job} de implantação só é executado em envios à \textit{branch} principal e depende da aprovação dos testes unitários e de ponta a ponta (Subseção~\ref{subsec:ci-plataforma}). Com isso, cada versão corrigida na Etapa~5 só chega aos usuários depois de passar pela suíte.

@@ -50,7 +50,7 @@ export type LexerConfig = {
   tabWidth?: number;
 };
 \end{lstlisting}
-\legend{Fonte: elaborado pelo autor.}
+\legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 A definição de quais elementos da linguagem seriam exibidos como configuráveis foi guiada pelos achados empíricos de \citeonline{stefik2013}, segundo os quais a sintaxe tradicional derivada da família C atua como uma barreira significativa para estudantes iniciantes. Foram disponibilizadas para customização as palavras-chave de declarações de tipo (\texttt{int}, \texttt{float}, \texttt{bool}, \texttt{string}), de controle de fluxo (\texttt{if}, \texttt{else}, \texttt{for}, \texttt{while}, \texttt{break}, \texttt{continue}, \texttt{return}, \texttt{switch}, \texttt{case}), as operações de entrada e saída (\texttt{print}, \texttt{scan}), os operadores lógicos (\texttt{\&\&}, \texttt{||}, \texttt{!}) e relacionais (\texttt{==}, \texttt{!=}, \texttt{>}, \texttt{>=}, \texttt{<}, \texttt{<=}), os literais booleanos (\texttt{true}, \texttt{false}), os delimitadores de bloco (chaves ou indentação) e o terminador de instrução. Essas opções abrangem precisamente os elementos que oneram a carga cognitiva inicial discutidos por \citeonline{stefik2013}, mantendo intactos os aspectos estruturais responsáveis pela consistência das demais fases do compilador.
@@ -74,7 +74,7 @@ const buildLexerConfig = useCallback((): IDECompilerConfigPayload => {
   return buildLexerConfigFromCustomization(customization);
 }, [customization]);
 \end{lstlisting}
-\legend{Fonte: elaborado pelo autor.}
+\legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 A interface de customização foi implementada como um assistente progressivo no formato \textit{wizard}, materializado no componente \texttt{keyword-customizer}, que conduz o usuário por etapas independentes, cada uma responsável por um aspecto específico da personalização. O fluxo é controlado pelo \texttt{wizard-model}, que mantém o estado de navegação e valida cada passo antes de permitir o avanço. A declaração formal das etapas do assistente é apresentada na Figura~\ref{lst:wizard-steps}, na qual cada elemento do arranjo \texttt{WIZARD\_STEPS} associa um identificador, um título exibido na barra de progresso, uma descrição textual e um ícone semântico, oferecendo ao usuário um mapa visual contínuo do fluxo de personalização.
@@ -108,12 +108,12 @@ export const WIZARD_STEPS = [
     icon: "clipboard-check" },
 ] as const;
 \end{lstlisting}
-\legend{Fonte: elaborado pelo autor.}
+\legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 A cada alteração proposta pelo usuário, o componente \texttt{preview-builder} produz, em tempo real, um trecho de código exemplificativo que reflete a customização corrente, oferecendo uma visualização imediata do impacto das mudanças sobre a aparência dos programas. A Figura~\ref{lst:preview-builder} ilustra a função \texttt{buildDelimiterSnippet}, responsável por interpolar, em um molde fixo, as palavras-chave e os delimitadores efetivamente escolhidos pelo usuário, produzindo um trecho ilustrativo com a configuração corrente.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \caption{Função \texttt{buildDelimiterSnippet}, que gera o \textit{preview} dinâmico exibido durante a personalização.}
 \label{lst:preview-builder}
@@ -134,7 +134,7 @@ export function buildDelimiterSnippet(
   ${scan}(nome)${lineEnding}\n\t${print}("Me chamo:", nome)\n${close}`;
 }
 \end{lstlisting}
-\legend{Fonte: elaborado pelo autor.}
+\legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 A pré-visualização permite inspecionar a escrita resultante antes de salvar a configuração. A avaliação desse recurso pelo painel de especialistas é apresentada na Seção~\ref{sec:resultado-assistente}.
@@ -177,14 +177,14 @@ export function validateBlockDelimiters(
   return null;
 }
 \end{lstlisting}
-\legend{Fonte: elaborado pelo autor.}
+\legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 \subsection{Linguagens predefinidas e identidade da configuração}
 
 A IDE oferece quatro linguagens prontas no seletor, definidas em \texttt{lib/default-languages.ts}: Portugol, Python-like, C-like e Ruby-like. Portugol é a configuração inicial quando não há uma configuração salva aplicável. Essas opções combinam vocabulário e modos já implementados no núcleo; seus nomes indicam inspiração sintática, sem equivalência com as linguagens de propósito geral. A Tabela~\ref{tab:linguagens-predefinidas} resume os modos escolhidos por cada opção.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Configurações predefinidas disponíveis no seletor da IDE.}
 \label{tab:linguagens-predefinidas}
@@ -198,7 +198,7 @@ Python-like & Indentação & Sem declaração explícita de tipo; arranjos dinâ
 C-like & Chaves & Tipos explícitos; arranjos fixos & Ponto e vírgula obrigatório \\\hline
 Ruby-like & \texttt{do}/\texttt{end} & Sem declaração explícita de tipo; arranjos dinâmicos & Opcional no fim da linha \\\hline
 \end{tabular}
-\legend{Fonte: elaborado pelo autor a partir de \texttt{default-languages.ts}.}
+\legend{Fonte: Elaborado pelo autor a partir de \texttt{default-languages.ts}.}
 \end{table}
 
 O \textit{hook} \texttt{useLanguageChoices} reúne essas quatro opções com as linguagens locais do visitante ou com o acervo remoto do usuário autenticado. Selecionar uma opção predefinida aplica sua configuração e grava a escolha no armazenamento local, sem criar uma linguagem no banco. Para uma linguagem remota, o \textit{hook} recupera o detalhe e solicita a atualização da linguagem ativa pela API. As predefinições do seletor são distintas dos pontos de partida do assistente, definidos em \texttt{wizard-model.ts}, que incluem também as opções livre e inspirada no vocabulário mineiro.
@@ -232,7 +232,7 @@ export function updateJavaMMKeywords(
   registerJavaMMLanguage(monaco, keywordMappings, options);
 }
 \end{lstlisting}
-\legend{Fonte: elaborado pelo autor.}
+\legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 \section{Edição de Código e Sistema de Arquivos Virtual}
@@ -253,7 +253,7 @@ A Figura~\ref{fig:ide-execucao} mostra a IDE na área de resolução de exercíc
     \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{IDE/execucao_terminal.png}
     \caption{IDE com a linguagem Didática em Português ativa e o terminal após uma execução.}
     \label{fig:ide-execucao}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 \section{Execução das Análises Léxica e Sintática a partir da IDE}
@@ -300,7 +300,7 @@ async function runLexerAnalyse(
   }
 }
 \end{lstlisting}
-\legend{Fonte: elaborado pelo autor.}
+\legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 Os \textit{tokens} obtidos por essa execução local são renderizados na IDE como cartões interativos pelo componente \texttt{token-card}, oferecendo ao usuário uma visualização direta do resultado da fase léxica, incluindo o lexema original, sua categoria e sua posição no código-fonte. Essa exposição direta atende ao propósito pedagógico de tornar visíveis as etapas internas do processo de tradução, característica diferencial da plataforma em relação às ferramentas analisadas no Capítulo~\ref{cap:trabalhos-relacionados}. Eventuais erros lançados pelo lexer, encapsulados pela classe \texttt{IssueError}, são interceptados pelo \textit{hook} e materializados tanto no terminal quanto no editor, por meio dos utilitários \texttt{showLineIssues} e do mecanismo de marcadores discutido na Seção~\ref{sec:terminal-feedback}.
@@ -318,7 +318,7 @@ A Figura~\ref{fig:ide-analise-lexica} mostra o início da sequência de \textit{
     \includegraphics[width=\textwidth,height=0.36\textheight,keepaspectratio]{IDE/analise_lexica.png}
     \caption{Sequência de \textit{tokens} gerada para um programa escrito em Didática em Português.}
     \label{fig:ide-analise-lexica}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 \section{Execução do Código Intermediário e \textit{Feedback} no Terminal}
@@ -369,7 +369,7 @@ A Figura~\ref{fig:aluno-resultado} mostra a área de resolução depois de um en
     \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{Aluno/resultado_submissao.png}
     \caption{Área de resolução após o envio, com linguagem obrigatória e resultado dos casos de teste.}
     \label{fig:aluno-resultado}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 \subsection{Correção de submissões pelo professor}
@@ -386,7 +386,7 @@ A Figura~\ref{fig:correcao-avaliacao} mostra a parte superior da mesma submissã
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Professor/Correcao/avaliacao.png}
     \caption{Correção de uma submissão pelo professor: enunciado, casos de teste, avaliação e resultado registrado no envio.}
     \label{fig:correcao-avaliacao}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 Abaixo desse painel, a IDE abre com o código do aluno e com o destaque da linguagem usada no envio. Acima dela fica o botão que restaura o código enviado, como mostra a Figura~\ref{fig:correcao-ide}.
@@ -396,7 +396,7 @@ Abaixo desse painel, a IDE abre com o código do aluno e com o destaque da lingu
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Professor/Correcao/ide.png}
     \caption{Correção de uma submissão pelo professor: IDE carregada com o código e a linguagem do envio.}
     \label{fig:correcao-ide}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 \section{Acessibilidade, Responsividade e Finalização de Fluxos}
@@ -443,7 +443,7 @@ O primeiro passo aponta para a lista das sete etapas do assistente, como mostra 
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Tutoriais/criacao_linguagem_1.png}
     \caption{Passo 1 do tutorial do assistente de criação de linguagem: etapas de criação.}
     \label{fig:tutorial-linguagem-1}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 O segundo passo aponta para o formulário da etapa corrente (Figura~\ref{fig:tutorial-linguagem-2}).
@@ -453,7 +453,7 @@ O segundo passo aponta para o formulário da etapa corrente (Figura~\ref{fig:tut
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Tutoriais/criacao_linguagem_2.png}
     \caption{Passo 2 do tutorial do assistente de criação de linguagem: etapa atual.}
     \label{fig:tutorial-linguagem-2}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 O terceiro passo aponta para a prévia do código, que muda a cada alteração feita no formulário (Figura~\ref{fig:tutorial-linguagem-3}).
@@ -463,7 +463,7 @@ O terceiro passo aponta para a prévia do código, que muda a cada alteração f
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Tutoriais/criacao_linguagem_3.png}
     \caption{Passo 3 do tutorial do assistente de criação de linguagem: prévia ao vivo.}
     \label{fig:tutorial-linguagem-3}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 O quarto e último passo aponta para o rodapé com os botões de navegação do assistente, por onde o usuário avança, volta e salva a linguagem (Figura~\ref{fig:tutorial-linguagem-4}).
@@ -473,7 +473,7 @@ O quarto e último passo aponta para o rodapé com os botões de navegação do 
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Tutoriais/criacao_linguagem_4.png}
     \caption{Passo 4 do tutorial do assistente de criação de linguagem: navegar e salvar.}
     \label{fig:tutorial-linguagem-4}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 Ao terminar ou pular um roteiro, a conclusão é gravada no armazenamento local do navegador, em uma chave com o prefixo \texttt{di:tutorial:}.
@@ -492,7 +492,7 @@ Os dois diálogos foram capturados na IDE de correção, com a Didática em Port
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{IDE/ajuda_exemplo.png}
     \caption{Diálogo de ajuda da IDE com o exemplo da linguagem Didática em Português.}
     \label{fig:dialogo-ajuda}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 O diálogo de regras, aberto na mesma tela, apresenta os trechos com \texttt{int}, \texttt{print}, \texttt{if} e chaves, e não com as palavras da linguagem ativa (Figura~\ref{fig:dialogo-regras}).
@@ -502,7 +502,7 @@ O diálogo de regras, aberto na mesma tela, apresenta os trechos com \texttt{int
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{IDE/regras_compilador.png}
     \caption{Diálogo de regras do compilador aberto com a linguagem Didática em Português ativa.}
     \label{fig:dialogo-regras}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 \subsection{Página Sobre}
@@ -519,7 +519,7 @@ A Figura~\ref{fig:pagina-sobre} mostra a parte inicial da página, com o título
     \includegraphics[width=\textwidth,height=0.36\textheight,keepaspectratio]{Sobre/pagina_sobre.png}
     \caption{Página Sobre.}
     \label{fig:pagina-sobre}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 \section{Apresentação das Telas da Plataforma}
@@ -536,7 +536,7 @@ A página inicial apresenta a identidade visual da plataforma e é a porta de en
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{home_page_light.png}
     \caption{Página inicial da plataforma no tema claro.}
     \label{fig:home-light}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 A Figura~\ref{fig:home-dark} mostra a mesma página no tema escuro.
@@ -546,7 +546,7 @@ A Figura~\ref{fig:home-dark} mostra a mesma página no tema escuro.
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{home_page_dark.png}
     \caption{Página inicial da plataforma no tema escuro.}
     \label{fig:home-dark}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 \subsection{Perfil do usuário (RF02)}
@@ -558,7 +558,7 @@ Depois da autenticação, o nome e o papel do usuário ficam no canto superior d
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Perfil/menu_perfil.png}
     \caption{Menu do usuário autenticado, com nome, papel e acesso ao painel.}
     \label{fig:menu-perfil}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 \subsection{Personalização da linguagem pelo estudante (RF03 a RF06)}
@@ -572,7 +572,7 @@ A primeira etapa define o nome da linguagem e a identidade da customização (Fi
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa1.png}
     \caption{Etapa 1 do assistente: definição do nome da linguagem e da identidade da customização.}
     \label{fig:etapa1}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 Na segunda etapa, o usuário configura as palavras-chave de entrada e saída, usadas para ler dados e exibir resultados (Figura~\ref{fig:etapa2}).
@@ -582,7 +582,7 @@ Na segunda etapa, o usuário configura as palavras-chave de entrada e saída, us
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa2.png}
     \caption{Etapa 2 do assistente: configuração das palavras-chave de entrada e saída.}
     \label{fig:etapa2}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 A terceira etapa define o modelo de tipagem da linguagem: tipado, com tipos específicos, ou não tipado, com uma palavra genérica para declarar variáveis (Figura~\ref{fig:etapa3-1}).
@@ -592,7 +592,7 @@ A terceira etapa define o modelo de tipagem da linguagem: tipado, com tipos espe
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa3_1.png}
     \caption{Etapa 3 do assistente: escolha entre os modelos tipado e não tipado.}
     \label{fig:etapa3-1}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 No modelo tipado, o usuário pode personalizar as palavras-chave dos tipos primitivos, como \texttt{int}, \texttt{float}, \texttt{bool} e \texttt{string} (Figura~\ref{fig:etapa3-2}).
@@ -602,7 +602,7 @@ No modelo tipado, o usuário pode personalizar as palavras-chave dos tipos primi
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa3_2.png}
     \caption{Etapa 3 do assistente: personalização das palavras-chave dos tipos primitivos.}
     \label{fig:etapa3-2}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 A quarta etapa define a estrutura da linguagem. O usuário escolhe se os blocos serão delimitados por símbolos ou palavras, ou organizados por indentação. No modo delimitado, também pode personalizar os marcadores de abertura e fechamento (Figura~\ref{fig:etapa4-1}).
@@ -612,7 +612,7 @@ A quarta etapa define a estrutura da linguagem. O usuário escolhe se os blocos 
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa4_1.png}
     \caption{Etapa 4 do assistente: escolha entre blocos delimitados e indentação.}
     \label{fig:etapa4-1}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 Na mesma etapa, escolhe se o terminador de instrução, como o ponto e vírgula, será obrigatório ou opcional e se vetores e matrizes terão tamanho fixo ou dinâmico (Figura~\ref{fig:etapa4-2}).
@@ -622,7 +622,7 @@ Na mesma etapa, escolhe se o terminador de instrução, como o ponto e vírgula,
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa4_2.png}
     \caption{Etapa 4 do assistente: terminador de instrução e tamanho de vetores e matrizes.}
     \label{fig:etapa4-2}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 A quinta etapa reúne a personalização dos literais booleanos e dos operadores lógicos e relacionais. É possível adotar, por exemplo, \texttt{verdadeiro} e \texttt{falso} no lugar de \texttt{true} e \texttt{false}, além de palavras para representar operadores. Essa possibilidade de escrita é motivada pela discussão de escolhas sintáticas de \citeonline{stefik2013} (Figura~\ref{fig:etapa5}).
@@ -632,7 +632,7 @@ A quinta etapa reúne a personalização dos literais booleanos e dos operadores
     \includegraphics[height=7cm,keepaspectratio]{Etapas/etapa5_1.png}
     \caption{Etapa 5 do assistente: personalização dos literais booleanos e dos operadores.}
     \label{fig:etapa5}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 A sexta etapa personaliza as palavras-chave de controle de fluxo. A primeira parte abrange condicionais como \texttt{if}, \texttt{else}, \texttt{switch}, \texttt{case} e \texttt{default} (Figura~\ref{fig:etapa6-1}).
@@ -642,7 +642,7 @@ A sexta etapa personaliza as palavras-chave de controle de fluxo. A primeira par
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa6_1.png}
     \caption{Etapa 6 do assistente: personalização das palavras-chave de decisão condicional.}
     \label{fig:etapa6-1}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 Em seguida, configura as palavras-chave dos laços \texttt{while} e \texttt{for} (Figura~\ref{fig:etapa6-2}).
@@ -652,7 +652,7 @@ Em seguida, configura as palavras-chave dos laços \texttt{while} e \texttt{for}
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa6_2.png}
     \caption{Etapa 6 do assistente: personalização das palavras-chave de repetição.}
     \label{fig:etapa6-2}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 Ainda na sexta etapa, o usuário configura \texttt{return}, \texttt{break} e \texttt{continue}, que controlam o retorno de funções e a execução dos laços (Figura~\ref{fig:etapa6-3}).
@@ -662,7 +662,7 @@ Ainda na sexta etapa, o usuário configura \texttt{return}, \texttt{break} e \te
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa6_3.png}
     \caption{Etapa 6 do assistente: personalização das palavras-chave de retorno e controle de laços.}
     \label{fig:etapa6-3}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 A sétima etapa reúne o nome da linguagem, o resumo das regras estruturais, o vocabulário personalizado e uma comparação do código antes e depois da customização. Nela, o usuário confere as escolhas feitas ao longo do assistente antes de salvar a linguagem (Figura~\ref{fig:etapa7}).
@@ -672,7 +672,7 @@ A sétima etapa reúne o nome da linguagem, o resumo das regras estruturais, o v
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa7.png}
     \caption{Etapa 7 do assistente: revisão das regras, do vocabulário e do código da linguagem personalizada.}
     \label{fig:etapa7}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 \subsection{Linguagens salvas e catálogo da comunidade (RF07 e RF08)}
@@ -684,7 +684,7 @@ As linguagens que o usuário cria ou importa ficam salvas na conta e aparecem na
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Linguagens/minhas_linguagens.png}
     \caption{Tela ``Minhas Linguagens'', com uma linguagem salva na conta do aluno.}
     \label{fig:minhas-linguagens}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 O catálogo da comunidade reúne as linguagens publicadas por outros usuários e as linguagens oficiais da plataforma. Ele permite buscar por nome ou descrição, filtrar pelo modelo de tipagem, pelos blocos, pelos arranjos e pelo terminador, ver o resumo de cada linguagem e importá-la. A importação cria uma cópia privada e editável no acervo de quem importou (Figura~\ref{fig:comunidade}).
@@ -694,7 +694,7 @@ O catálogo da comunidade reúne as linguagens publicadas por outros usuários e
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Linguagens/comunidade.png}
     \caption{Catálogo de linguagens da comunidade, com filtros e importação.}
     \label{fig:comunidade}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 \subsection{Depuração e mensagens de erro (RF13 e RF14)}
@@ -706,7 +706,7 @@ A depuração passo a passo fica no painel lateral da IDE. O usuário marca pont
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{IDE/depuracao.png}
     \caption{Depuração passo a passo, com a execução parada em um ponto de parada e as variáveis no painel lateral.}
     \label{fig:depuracao}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 Quando o programa tem um erro, a mensagem aparece no editor, sob a linha em que o problema foi encontrado, e também em uma notificação. Na Figura~\ref{fig:erro-sintaxe}, falta o ponto e vírgula depois de \texttt{total = 10}, e a mensagem indica a linha e a coluna, o que era esperado (``final de instrução'') e o que foi encontrado, com a classe do \textit{token} e o lexema escrito. A classe aparece pelo nome canônico (``palavra reservada print'') e o lexema, pela palavra digitada; com uma linguagem personalizada, a mensagem mostra a palavra do usuário apenas no lexema, de modo que o RF14 é atendido em parte.
@@ -716,7 +716,7 @@ Quando o programa tem um erro, a mensagem aparece no editor, sob a linha em que 
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{IDE/erro_sintaxe.png}
     \caption{Mensagem de erro sintático exibida no editor e em notificação.}
     \label{fig:erro-sintaxe}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 \subsection{Gestão e consulta de turmas (RF15)}
@@ -728,7 +728,7 @@ O painel do professor mostra as turmas sob sua responsabilidade, cada uma com a 
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Professor/painel_professor.png}
     \caption{Painel principal do professor.}
     \label{fig:painel-professor}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 Ao abrir uma turma, o professor vê, na aba ``Todos da Turma'', o professor responsável, os estudantes matriculados com o número de exercícios concluídos por cada um e um quadro com o total de estudantes, o total de exercícios e a média de conclusões (Figura~\ref{fig:professor-turma}).
@@ -738,7 +738,7 @@ Ao abrir uma turma, o professor vê, na aba ``Todos da Turma'', o professor resp
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Professor/detail_turma.png}
     \caption{Turma vista pelo professor: participantes e estatísticas.}
     \label{fig:professor-turma}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 A aba ``Listas'' da mesma tela mostra as listas publicadas para a turma, com o número de exercícios, o mínimo exigido e o prazo (Figura~\ref{fig:professor-listas-turma}).
@@ -748,7 +748,7 @@ A aba ``Listas'' da mesma tela mostra as listas publicadas para a turma, com o n
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Professor/listas_turma.png}
     \caption{Listas de exercícios vinculadas à turma, na visão do professor.}
     \label{fig:professor-listas-turma}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 Do lado do aluno, o painel ``Minhas Turmas'' mostra as turmas em que o estudante está matriculado e um cartão para entrar em uma nova turma com o código fornecido pelo professor (Figura~\ref{fig:painel-aluno}).
@@ -758,7 +758,7 @@ Do lado do aluno, o painel ``Minhas Turmas'' mostra as turmas em que o estudante
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Aluno/painel_aluno.png}
     \caption{Painel principal do aluno, com as turmas e a entrada em nova turma.}
     \label{fig:painel-aluno}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 Ao abrir uma turma, o aluno vê a mesma organização em abas da tela do professor. Na aba ``Todos da Turma'' aparecem o professor responsável, os colegas matriculados com o número de exercícios concluídos por cada um e os totais da turma (Figura~\ref{fig:aluno-turma}); a aba ``Listas'' mostra as listas publicadas, apresentadas mais adiante na Figura~\ref{fig:aluno-listas}.
@@ -768,7 +768,7 @@ Ao abrir uma turma, o aluno vê a mesma organização em abas da tela do profess
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Aluno/detail_turma.png}
     \caption{Detalhe de uma turma visto pelo aluno.}
     \label{fig:aluno-turma}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 \subsection{Gestão de exercícios, listas e submissões (RF16 a RF20)}
@@ -780,7 +780,7 @@ Os exercícios do professor ficam na tela ``Meus Exercícios'', que mostra os en
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Professor/Exercicios/list.png}
     \caption{Listagem dos exercícios do professor.}
     \label{fig:prof-exec-list}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 A tela de criação reúne em um formulário a descrição do problema, os casos de teste com entradas e saídas esperadas e a vinculação a uma configuração de linguagem que delimita o vocabulário disponível ao aluno (Figura~\ref{fig:prof-exec-create}).
@@ -790,7 +790,7 @@ A tela de criação reúne em um formulário a descrição do problema, os casos
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Professor/Exercicios/create.png}
     \caption{Criação de um novo exercício pelo professor.}
     \label{fig:prof-exec-create}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 Depois de criado, o exercício pode ser aberto em uma janela de detalhe, com o enunciado e os casos de teste cadastrados (Figura~\ref{fig:prof-exec-detail}).
@@ -800,7 +800,7 @@ Depois de criado, o exercício pode ser aberto em uma janela de detalhe, com o e
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Professor/Exercicios/detail.png}
     \caption{Detalhamento de um exercício.}
     \label{fig:prof-exec-detail}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 Os exercícios são organizados em listas, na tela ``Minhas Listas'', que mostra as listas existentes com o número de exercícios e a turma de cada uma (Figura~\ref{fig:prof-lista-list}).
@@ -810,7 +810,7 @@ Os exercícios são organizados em listas, na tela ``Minhas Listas'', que mostra
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Professor/Listas/list.png}
     \caption{Listagem das listas de exercícios do professor.}
     \label{fig:prof-lista-list}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 O detalhe de uma lista reúne a linguagem obrigatória, os exercícios vinculados e as submissões recebidas (Figura~\ref{fig:prof-lista-config}).
@@ -820,7 +820,7 @@ O detalhe de uma lista reúne a linguagem obrigatória, os exercícios vinculado
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Professor/Listas/detalhe_lista.png}
     \caption{Detalhe de uma lista, com a linguagem obrigatória, os exercícios e as submissões.}
     \label{fig:prof-lista-config}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 Os exercícios são vinculados à lista por um utilitário de busca e seleção (Figura~\ref{fig:prof-lista-add}).
@@ -830,7 +830,7 @@ Os exercícios são vinculados à lista por um utilitário de busca e seleção 
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Professor/Listas/add_exec.png}
     \caption{Vinculação de exercícios a uma lista.}
     \label{fig:prof-lista-add}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 Por fim, a lista é publicada para a turma escolhida (Figura~\ref{fig:prof-lista-publish}).
@@ -840,7 +840,7 @@ Por fim, a lista é publicada para a turma escolhida (Figura~\ref{fig:prof-lista
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Professor/Listas/publicar_lista.png}
     \caption{Publicação de uma lista para a turma.}
     \label{fig:prof-lista-publish}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 Depois de publicada, a lista aparece para o aluno na tela da turma. Cada lista mostra o estado (na captura, não iniciada), o número mínimo de exercícios, o prazo e o progresso em exercícios concluídos (Figura~\ref{fig:aluno-listas}).
@@ -850,7 +850,7 @@ Depois de publicada, a lista aparece para o aluno na tela da turma. Cada lista m
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Aluno/Listas/Listas.png}
     \caption{Listas de exercícios de uma turma, na visão do aluno.}
     \label{fig:aluno-listas}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 Ao abrir um exercício da lista, o aluno chega à área de resolução da Figura~\ref{fig:aluno-resultado}, onde envia o programa e recebe o resultado da avaliação automatizada descrita na Seção~\ref{sec:sistema-correcao}. As submissões recebidas aparecem para o professor no detalhe da lista, em uma tabela com o aluno, o exercício, a data de envio, a situação, a nota e o botão para corrigir (Figura~\ref{fig:prof-submissoes}). A correção é feita na tela das Figuras~\ref{fig:correcao-avaliacao} e~\ref{fig:correcao-ide}.
@@ -860,5 +860,5 @@ Ao abrir um exercício da lista, o aluno chega à área de resolução da Figura
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Professor/Listas/submissoes.png}
     \caption{Submissões recebidas no detalhe de uma lista, na visão do professor.}
     \label{fig:prof-submissoes}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{figure}

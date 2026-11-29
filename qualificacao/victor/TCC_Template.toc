@@ -17,110 +17,126 @@
 \contentsline {subsection}{\numberline {{2.1}.3}A Análise Léxica e o Reconhecimento de \textit {Tokens}}{20}{subsection.18}%
 \contentsline {subsection}{\numberline {{2.1}.4}Estratégias de Análise Sintática: \textit {Top-Down} e \textit {Bottom-Up}}{21}{subsection.20}%
 \contentsline {subsection}{\numberline {{2.1}.5}Análise Semântica e Verificação de Tipos}{23}{subsection.23}%
-\contentsline {subsection}{\numberline {{2.1}.6}Geração de Código Intermediário}{24}{subsection.25}%
-\contentsline {subsection}{\numberline {{2.1}.7}Otimização de Código e Eficiência Computacional}{25}{subsection.27}%
-\contentsline {subsection}{\numberline {{2.1}.8}Geração de Código Objeto e Mapeamento de Arquitetura}{27}{subsection.28}%
-\contentsline {subsection}{\numberline {{2.1}.9}Execução de Código de Máquina}{28}{subsection.29}%
-\contentsline {section}{\numberline {2.2}Engenharia de Software}{29}{section.30}%
-\contentsline {subsection}{\numberline {{2.2}.1}Desenvolvimento Iterativo e Incremental e \textit {Extreme Programming}}{29}{subsection.31}%
-\contentsline {subsection}{\numberline {{2.2}.2}Testes Automatizados e \textit {Test-Driven Development} (TDD)}{30}{subsection.32}%
-\contentsline {subsection}{\numberline {{2.2}.3}Arquitetura Limpa e Separação de Responsabilidades}{32}{subsection.34}%
-\contentsline {subsection}{\numberline {{2.2}.4}Qualidade de Código e \textit {Clean Code}}{33}{subsection.35}%
-\contentsline {subsection}{\numberline {{2.2}.5}FastAPI: Framework para APIs de Alto Desempenho}{34}{subsection.36}%
-\contentsline {subsection}{\numberline {{2.2}.6}Testes de integração de APIs assíncronas}{35}{subsection.37}%
-\contentsline {subsection}{\numberline {{2.2}.7}Contratos de resposta e minimização dos dados}{36}{subsection.38}%
-\contentsline {subsection}{\numberline {{2.2}.8}Autorização e proteção de recursos no back-end}{36}{subsection.39}%
-\contentsline {section}{\numberline {2.3}Softwares Educativos e Tecnologias de Apoio à Aprendizagem}{37}{section.40}%
-\contentsline {section}{\numberline {2.4}Trabalhos Relacionados}{38}{section.41}%
-\contentsline {subsection}{\numberline {{2.4}.1}Critérios de Seleção dos Trabalhos}{38}{subsection.42}%
-\contentsline {subsection}{\numberline {{2.4}.2}Ambientes Voltados à Iniciação em Programação}{39}{subsection.43}%
-\contentsline {subsection}{\numberline {{2.4}.3}Projetos Didáticos de Construção de Compiladores}{41}{subsection.44}%
-\contentsline {subsection}{\numberline {{2.4}.4}Análise Crítica e o Diferencial da Solução Proposta}{43}{subsection.45}%
+\contentsline {subsection}{\numberline {{2.1}.6}Geração de Código Intermediário}{24}{subsection.24}%
+\contentsline {subsection}{\numberline {{2.1}.7}Otimização de Código e Eficiência Computacional}{25}{subsection.25}%
+\contentsline {subsection}{\numberline {{2.1}.8}Geração de Código Objeto e Mapeamento de Arquitetura}{27}{subsection.26}%
+\contentsline {subsection}{\numberline {{2.1}.9}Execução de Código de Máquina}{28}{subsection.27}%
+\contentsline {section}{\numberline {2.2}Engenharia de Software}{29}{section.28}%
+\contentsline {subsection}{\numberline {{2.2}.1}Desenvolvimento Iterativo e Incremental e \textit {Extreme Programming}}{29}{subsection.29}%
+\contentsline {subsection}{\numberline {{2.2}.2}Testes Automatizados e \textit {Test-Driven Development} (TDD)}{30}{subsection.30}%
+\contentsline {subsection}{\numberline {{2.2}.3}Arquitetura Limpa e Separação de Responsabilidades}{32}{subsection.32}%
+\contentsline {subsection}{\numberline {{2.2}.4}Qualidade de Código e \textit {Clean Code}}{33}{subsection.33}%
+\contentsline {subsection}{\numberline {{2.2}.5}FastAPI: Framework para APIs de Alto Desempenho}{34}{subsection.34}%
+\contentsline {subsection}{\numberline {{2.2}.6}Testes de integração de APIs assíncronas}{35}{subsection.35}%
+\contentsline {subsection}{\numberline {{2.2}.7}Contratos de resposta e minimização dos dados}{35}{subsection.36}%
+\contentsline {subsection}{\numberline {{2.2}.8}Autorização e proteção de recursos no back-end}{36}{subsection.37}%
+\contentsline {section}{\numberline {2.3}Softwares Educativos e Tecnologias de Apoio à Aprendizagem}{37}{section.38}%
+\contentsline {section}{\numberline {2.4}Trabalhos Relacionados}{37}{section.39}%
+\contentsline {subsection}{\numberline {{2.4}.1}Critérios de Seleção dos Trabalhos}{38}{subsection.40}%
+\contentsline {subsection}{\numberline {{2.4}.2}Ambientes Voltados à Iniciação em Programação}{39}{subsection.41}%
+\contentsline {subsection}{\numberline {{2.4}.3}Projetos Didáticos de Construção de Compiladores}{41}{subsection.42}%
+\contentsline {subsection}{\numberline {{2.4}.4}Análise Crítica e o Diferencial da Solução Proposta}{42}{subsection.43}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {3}SOLUÇÃO PROPOSTA}{45}{chapter.47}%
+\contentsline {chapter}{\chapternumberline {3}METODOLOGIA}{45}{chapter.45}%
+\contentsline {section}{\numberline {3.1}Classificação da Pesquisa}{45}{section.46}%
+\contentsline {section}{\numberline {3.2}Etapas do Trabalho}{45}{section.47}%
+\contentsline {subsection}{\numberline {{3.2}.1}Etapa 1: levantamento de referências e sistemas correlatos}{46}{subsection.49}%
+\contentsline {subsection}{\numberline {{3.2}.2}Etapa 2: elicitação de requisitos e modelagem do \textit {software}}{47}{subsection.50}%
+\contentsline {subsection}{\numberline {{3.2}.3}Etapa 3: desenvolvimento do produto de \textit {software}}{47}{subsection.52}%
+\contentsline {subsection}{\numberline {{3.2}.4}Etapa 4: planejamento e realização de testes}{49}{subsection.53}%
+\contentsline {subsection}{\numberline {{3.2}.5}Etapa 5: manutenções de acordo com os erros reportados}{50}{subsection.54}%
+\contentsline {subsection}{\numberline {{3.2}.6}Etapa 6: disponibilização \textit {online}}{50}{subsection.55}%
+\contentsline {section}{\numberline {3.3}Uso de Ferramentas de Inteligência Artificial}{50}{section.56}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {4}METODOLOGIA}{50}{chapter.52}%
-\contentsline {section}{\numberline {4.1}Uso de Ferramentas de Inteligência Artificial}{51}{section.53}%
-\contentsline {section}{\numberline {4.2}Modelagem da Arquitetura do Projeto}{52}{section.54}%
-\contentsline {subsection}{\numberline {{4.2}.1}Modelagem do Banco de Dados}{53}{subsection.56}%
-\contentsline {subsection}{\numberline {{4.2}.2}Especificação das Rotas da API}{57}{subsection.58}%
-\contentsline {section}{\numberline {4.3}Especificação da Linguagem e de seus Elementos Configuráveis}{59}{section.59}%
-\contentsline {section}{\numberline {4.4}Interpretador}{65}{section.65}%
-\contentsline {subsection}{\numberline {{4.4}.1}Análise Léxica}{65}{subsection.66}%
-\contentsline {subsection}{\numberline {{4.4}.2}Análise Sintática}{67}{subsection.68}%
-\contentsline {subsection}{\numberline {{4.4}.3}Análise Semântica}{68}{subsection.69}%
-\contentsline {subsection}{\numberline {{4.4}.4}Geração de Código Intermediário}{69}{subsection.70}%
-\contentsline {subsection}{\numberline {{4.4}.5}Interpretação e Tratamento de Erros em Tempo de Execução}{70}{subsection.71}%
-\contentsline {section}{\numberline {4.5}Integração entre a Plataforma e o Interpretador}{72}{section.72}%
-\contentsline {section}{\numberline {4.6}Contratos de Resposta e Controles do Back-end}{73}{section.73}%
-\contentsline {subsection}{\numberline {{4.6}.1}Limites dos controles examinados}{74}{subsection.75}%
+\contentsline {chapter}{\chapternumberline {4}SOLUÇÃO PROPOSTA}{52}{chapter.57}%
+\contentsline {section}{\numberline {4.1}Casos de Uso e Requisitos}{52}{section.58}%
+\contentsline {section}{\numberline {4.2}Modelagem da Arquitetura do Projeto}{55}{section.62}%
+\contentsline {subsection}{\numberline {{4.2}.1}Modelagem do Banco de Dados}{56}{subsection.64}%
+\contentsline {subsection}{\numberline {{4.2}.2}Especificação das Rotas da API}{58}{subsection.66}%
+\contentsline {section}{\numberline {4.3}Especificação da Linguagem e de seus Elementos Configuráveis}{60}{section.67}%
+\contentsline {section}{\numberline {4.4}Núcleo de Tradução e Execução}{64}{section.73}%
+\contentsline {subsection}{\numberline {{4.4}.1}Análise Léxica}{64}{subsection.74}%
+\contentsline {subsection}{\numberline {{4.4}.2}Análise Sintática}{66}{subsection.76}%
+\contentsline {subsection}{\numberline {{4.4}.3}Análise Semântica}{67}{subsection.78}%
+\contentsline {subsection}{\numberline {{4.4}.4}Geração de Código Intermediário}{68}{subsection.79}%
+\contentsline {subsection}{\numberline {{4.4}.5}Interpretação e Tratamento de Erros em Tempo de Execução}{70}{subsection.80}%
+\contentsline {section}{\numberline {4.5}Integração entre a Plataforma e o Interpretador}{71}{section.81}%
+\contentsline {section}{\numberline {4.6}Contratos de Resposta e Controles do Back-end}{72}{section.82}%
+\contentsline {subsection}{\numberline {{4.6}.1}Limites dos controles examinados}{79}{subsection.84}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {5}PLANEJAMENTO E REALIZAÇÃO DOS TESTES}{76}{chapter.76}%
-\contentsline {section}{\numberline {5.1}Planejamento dos testes}{76}{section.77}%
-\contentsline {section}{\numberline {5.2}Testes automatizados}{77}{section.78}%
-\contentsline {subsection}{\numberline {{5.2}.1}Testes do núcleo de tradução}{77}{subsection.79}%
-\contentsline {subsection}{\numberline {{5.2}.2}Testes do serviço FastAPI}{78}{subsection.102}%
-\contentsline {subsection}{\numberline {{5.2}.3}Resultados e alcance da verificação}{80}{subsection.114}%
-\contentsline {subsection}{\numberline {{5.2}.4}Testes no fluxo de integração contínua}{80}{subsection.116}%
-\contentsline {section}{\numberline {5.3}Teste de usabilidade com especialistas}{81}{section.117}%
-\contentsline {subsection}{\numberline {{5.3}.1}Quem responde e o que é possível concluir}{81}{subsection.118}%
-\contentsline {subsection}{\numberline {{5.3}.2}Composição do instrumento}{82}{subsection.119}%
-\contentsline {subsection}{\numberline {{5.3}.3}Itens sobre o núcleo de tradução}{83}{subsection.121}%
-\contentsline {subsection}{\numberline {{5.3}.4}Escalas usadas e cálculo dos escores}{84}{subsection.122}%
-\contentsline {subsection}{\numberline {{5.3}.5}Participantes, procedimento e questões éticas}{86}{subsection.123}%
-\contentsline {subsection}{\numberline {{5.3}.6}Leitura dos resultados}{86}{subsection.124}%
-\contentsline {subsection}{\numberline {{5.3}.7}Composição do painel}{87}{subsection.125}%
-\contentsline {subsection}{\numberline {{5.3}.8}Avaliação do núcleo de tradução}{88}{subsection.127}%
-\contentsline {subsection}{\numberline {{5.3}.9}Suficiência do subconjunto da linguagem}{90}{subsection.129}%
-\contentsline {subsection}{\numberline {{5.3}.10}Mensagens de erro com vocabulário personalizado}{91}{subsection.130}%
-\contentsline {subsection}{\numberline {{5.3}.11}Usabilidade (SUS) e experiência de uso (UEQ-S)}{92}{subsection.131}%
-\contentsline {subsection}{\numberline {{5.3}.12}Potencial pedagógico e intenção de uso}{93}{subsection.132}%
-\contentsline {subsection}{\numberline {{5.3}.13}Riscos e limitações apontados pelo painel}{95}{subsection.134}%
-\contentsline {subsection}{\numberline {{5.3}.14}Respostas abertas}{96}{subsection.136}%
-\contentsline {section}{\numberline {5.4}Comparação A/B com estudantes}{97}{section.137}%
-\contentsline {subsection}{\numberline {{5.4}.1}Formulário e procedimento}{97}{subsection.138}%
-\contentsline {subsection}{\numberline {{5.4}.2}Resultados da sessão}{98}{subsection.139}%
-\contentsline {section}{\numberline {5.5}Relação com trabalhos anteriores}{100}{section.142}%
-\contentsline {section}{\numberline {5.6}Limites de interpretação e continuidade}{101}{section.143}%
-\contentsline {section}{\numberline {5.7}Síntese e confronto com os objetivos}{102}{section.144}%
+\contentsline {chapter}{\chapternumberline {5}PLANEJAMENTO E REALIZAÇÃO DOS TESTES}{81}{chapter.85}%
+\contentsline {section}{\numberline {5.1}Planejamento dos testes}{81}{section.86}%
+\contentsline {section}{\numberline {5.2}Testes automatizados}{82}{section.87}%
+\contentsline {subsection}{\numberline {{5.2}.1}Testes do núcleo de tradução}{82}{subsection.88}%
+\contentsline {subsection}{\numberline {{5.2}.2}Testes do serviço FastAPI}{83}{subsection.111}%
+\contentsline {subsection}{\numberline {{5.2}.3}Resultados e alcance da verificação}{85}{subsection.123}%
+\contentsline {subsection}{\numberline {{5.2}.4}Testes no fluxo de integração contínua}{85}{subsection.125}%
+\contentsline {section}{\numberline {5.3}Teste de usabilidade com especialistas}{86}{section.126}%
+\contentsline {subsection}{\numberline {{5.3}.1}Quem responde e o que é possível concluir}{86}{subsection.127}%
+\contentsline {subsection}{\numberline {{5.3}.2}Composição do instrumento}{87}{subsection.128}%
+\contentsline {subsection}{\numberline {{5.3}.3}Itens sobre o núcleo de tradução}{88}{subsection.130}%
+\contentsline {subsection}{\numberline {{5.3}.4}Escalas usadas e cálculo dos escores}{89}{subsection.131}%
+\contentsline {subsection}{\numberline {{5.3}.5}Participantes, procedimento e questões éticas}{91}{subsection.132}%
+\contentsline {subsection}{\numberline {{5.3}.6}Leitura dos resultados}{91}{subsection.133}%
+\contentsline {subsection}{\numberline {{5.3}.7}Composição do painel}{92}{subsection.134}%
+\contentsline {subsection}{\numberline {{5.3}.8}Avaliação do núcleo de tradução}{94}{subsection.136}%
+\contentsline {subsection}{\numberline {{5.3}.9}Suficiência do subconjunto da linguagem}{95}{subsection.138}%
+\contentsline {subsection}{\numberline {{5.3}.10}Mensagens de erro com vocabulário personalizado}{96}{subsection.139}%
+\contentsline {subsection}{\numberline {{5.3}.11}Usabilidade (SUS) e experiência de uso (UEQ-S)}{97}{subsection.140}%
+\contentsline {subsection}{\numberline {{5.3}.12}Potencial pedagógico e intenção de uso}{98}{subsection.141}%
+\contentsline {subsection}{\numberline {{5.3}.13}Riscos e limitações apontados pelo painel}{100}{subsection.143}%
+\contentsline {subsection}{\numberline {{5.3}.14}Respostas abertas}{102}{subsection.145}%
+\contentsline {section}{\numberline {5.4}Comparação A/B com estudantes}{102}{section.146}%
+\contentsline {subsection}{\numberline {{5.4}.1}Formulário e procedimento}{103}{subsection.147}%
+\contentsline {subsection}{\numberline {{5.4}.2}Resultados da sessão}{104}{subsection.148}%
+\contentsline {section}{\numberline {5.5}Relação com trabalhos anteriores}{106}{section.151}%
+\contentsline {section}{\numberline {5.6}Limites de interpretação e continuidade}{107}{section.152}%
+\contentsline {section}{\numberline {5.7}Síntese e confronto com os objetivos}{107}{section.153}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {6}CONSIDERAÇÕES FINAIS}{104}{chapter.145}%
+\contentsline {chapter}{\chapternumberline {6}CONSIDERAÇÕES FINAIS}{110}{chapter.154}%
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
-\contentsline {chapter}{REFERÊNCIAS}{109}{chapter*.147}%
-\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {appendix}{\chapternumberline {A}APÊNDICE A -- PLANO DE TRABALHO: DIVISÃO DE RESPONSABILIDADES}{113}{appendix.148}%
-\contentsline {section}{\numberline {A.1}Atividades Desenvolvidas em Regime Colaborativo}{113}{section.149}%
-\contentsline {section}{\numberline {A.2}Eixos de Aprofundamento Individual}{113}{section.150}%
-\contentsline {subsection}{\numberline {{A.2}.1}Victor de Souza Vilela da Silva (esta monografia)}{113}{subsection.151}%
-\contentsline {subsection}{\numberline {{A.2}.2}Igor Lamoia Queiroz (documento complementar)}{114}{subsection.152}%
-\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {appendix}{\chapternumberline {B}APÊNDICE B -- DOCUMENTAÇÃO DA API}{115}{appendix.153}%
-\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {appendix}{\chapternumberline {C}APÊNDICE C -- CASOS DE TESTE AUTOMATIZADOS}{116}{appendix.155}%
-\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {appendix}{\chapternumberline {D}APÊNDICE D -- DICIONÁRIO DE DADOS}{117}{appendix.157}%
-\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {appendix}{\chapternumberline {E}APÊNDICE E -- REPOSITÓRIO E REGISTROS DO PROJETO}{124}{appendix.180}%
-\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {appendix}{\chapternumberline {F}APÊNDICE F -- FORMULÁRIO DOS ESPECIALISTAS}{126}{appendix.183}%
-\contentsline {section}{\numberline {F.1}Termo de Consentimento}{126}{section.184}%
-\contentsline {section}{\numberline {F.2}Perfil Profissional}{126}{section.185}%
-\contentsline {section}{\numberline {F.3}Uso em Sala (Só para Quem Leciona)}{127}{section.190}%
-\contentsline {section}{\numberline {F.4}Como a Plataforma Foi Usada}{127}{section.201}%
-\contentsline {section}{\numberline {F.5}Avaliação dos Recursos}{128}{section.206}%
-\contentsline {section}{\numberline {F.6}Facilidade de Uso (SUS)}{130}{section.217}%
-\contentsline {section}{\numberline {F.7}Impressão Geral (UEQ-S)}{131}{section.228}%
-\contentsline {section}{\numberline {F.8}Potencial Pedagógico}{131}{section.237}%
-\contentsline {section}{\numberline {F.9}Riscos e Limitações}{132}{section.246}%
-\contentsline {section}{\numberline {F.10}Qualidade Técnica}{132}{section.250}%
-\contentsline {section}{\numberline {F.11}Utilidade e Intenção de Uso (TAM)}{133}{section.257}%
-\contentsline {section}{\numberline {F.12}Comentários Abertos}{133}{section.264}%
-\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {appendix}{\chapternumberline {G}APÊNDICE G -- FORMULÁRIO DA SESSÃO COM ESTUDANTES}{134}{appendix.270}%
-\contentsline {section}{\numberline {G.1}Termo de Assentimento}{134}{section.271}%
-\contentsline {section}{\numberline {G.2}Sobre o Estudante}{134}{section.273}%
-\contentsline {section}{\numberline {G.3}Sobre a Demonstração}{134}{section.278}%
-\setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {appendix}{\chapternumberline {H}APÊNDICE H -- RESUMO DAS RESPOSTAS AOS FORMULÁRIOS}{136}{appendix.287}%
-\contentsline {section}{\numberline {H.1}Formulário dos Especialistas}{136}{section.288}%
-\contentsline {section}{\numberline {H.2}Formulário da Sessão com Estudantes}{136}{section.296}%
+\contentsline {chapter}{REFERÊNCIAS}{115}{chapter*.156}%
+\renewcommand {\chapternumberline }[1]{}
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\contentsline {appendix}{\chapternumberline {A}APÊNDICE A -- PLANO DE TRABALHO: DIVISÃO DE RESPONSABILIDADES}{120}{appendix.157}%
+\contentsline {section}{\numberline {A.1}Atividades Desenvolvidas em Regime Colaborativo}{120}{section.158}%
+\contentsline {section}{\numberline {A.2}Eixos de Aprofundamento Individual}{120}{section.159}%
+\contentsline {subsection}{\numberline {{A.2}.1}Victor de Souza Vilela da Silva (esta monografia)}{120}{subsection.160}%
+\contentsline {subsection}{\numberline {{A.2}.2}Igor Lamoia Queiroz (documento complementar)}{121}{subsection.161}%
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\contentsline {appendix}{\chapternumberline {B}APÊNDICE B -- DOCUMENTAÇÃO DA API}{122}{appendix.162}%
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\contentsline {appendix}{\chapternumberline {C}APÊNDICE C -- CASOS DE TESTE AUTOMATIZADOS}{123}{appendix.164}%
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\contentsline {appendix}{\chapternumberline {D}APÊNDICE D -- DICIONÁRIO DE DADOS}{124}{appendix.166}%
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\contentsline {appendix}{\chapternumberline {E}APÊNDICE E -- ERROS SEMÂNTICOS E INSTRUÇÕES DO CÓDIGO INTERMEDIÁRIO}{132}{appendix.178}%
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\contentsline {appendix}{\chapternumberline {F}APÊNDICE F -- REPOSITÓRIO E REGISTROS DO PROJETO}{137}{appendix.185}%
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\contentsline {appendix}{\chapternumberline {G}APÊNDICE G -- FORMULÁRIO DOS ESPECIALISTAS}{139}{appendix.188}%
+\contentsline {section}{\numberline {G.1}Termo de Consentimento Livre e Esclarecido}{139}{section.189}%
+\contentsline {section}{\numberline {G.2}Perfil Profissional}{139}{section.190}%
+\contentsline {section}{\numberline {G.3}Uso em Sala de Aula (Só para Quem Leciona)}{140}{section.195}%
+\contentsline {section}{\numberline {G.4}Como a Plataforma Foi Usada}{140}{section.206}%
+\contentsline {section}{\numberline {G.5}Avaliação dos Recursos}{141}{section.211}%
+\contentsline {section}{\numberline {G.6}Facilidade de Uso (SUS)}{143}{section.222}%
+\contentsline {section}{\numberline {G.7}Impressão Geral (UEQ-S)}{144}{section.233}%
+\contentsline {section}{\numberline {G.8}Potencial Pedagógico}{144}{section.242}%
+\contentsline {section}{\numberline {G.9}Riscos e Limitações}{145}{section.251}%
+\contentsline {section}{\numberline {G.10}Qualidade Técnica}{145}{section.255}%
+\contentsline {section}{\numberline {G.11}Utilidade e Intenção de Uso (TAM)}{146}{section.262}%
+\contentsline {section}{\numberline {G.12}Comentários Abertos}{146}{section.269}%
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\contentsline {appendix}{\chapternumberline {H}APÊNDICE H -- FORMULÁRIO DA SESSÃO COM ESTUDANTES}{147}{appendix.275}%
+\contentsline {section}{\numberline {H.1}Termo de Assentimento Livre e Esclarecido}{147}{section.276}%
+\contentsline {section}{\numberline {H.2}Sobre o Estudante}{147}{section.278}%
+\contentsline {section}{\numberline {H.3}Sobre a Demonstração}{147}{section.283}%
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\contentsline {appendix}{\chapternumberline {I}APÊNDICE I -- RESUMO DAS RESPOSTAS AOS FORMULÁRIOS}{149}{appendix.292}%
+\contentsline {section}{\numberline {I.1}Formulário dos Especialistas}{149}{section.293}%
+\contentsline {section}{\numberline {I.2}Formulário da Sessão com Estudantes}{149}{section.301}%
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\contentsline {appendix}{\chapternumberline {A}ANEXO A -- TERMO DE CONSENTIMENTO LIVRE E ESCLARECIDO}{155}{appendix.304}%
+\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
+\contentsline {appendix}{\chapternumberline {B}ANEXO B -- TERMO DE ASSENTIMENTO LIVRE E ESCLARECIDO}{156}{appendix.305}%

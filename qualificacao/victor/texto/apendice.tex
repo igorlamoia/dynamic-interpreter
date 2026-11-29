@@ -74,12 +74,12 @@ Este apêndice reúne a relação dos recursos expostos pela API da plataforma. 
         \texttt{/submissions} & Armazenamento e recuperação das submissões dos estudantes, com pontuação e retroalimentação. \\
         \hline
     \end{tabular}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{table}
 
 \chapter[APÊNDICE C -- CASOS DE TESTE AUTOMATIZADOS]{\parbox{0.9\textwidth}{\centering APÊNDICE C \textendash{} CASOS DE TESTE AUTOMATIZADOS}} \label{ap:testes}
 
-Este apêndice resume a suíte de testes automatizados do núcleo do compilador, construída com o \textit{framework} Vitest. A suíte reúne \textbf{243 casos} distribuídos em 22 arquivos de teste, organizados de modo a refletir as camadas internas do projeto, conforme a Tabela~\ref{tab:testes-resumo}. Os casos estão disponíveis no repositório do projeto (\url{https://github.com/igorlamoia/ts-compilator-for-java}), no diretório \texttt{packages/compiler/src/tests}. Na execução de verificação realizada em 19 de outubro de 2026, o comando \texttt{npx vitest run}, a partir do pacote \texttt{compiler}, aprovou os 243 casos, sem falhas. O resultado foi registrado junto à execução do serviço Python (Apêndice~\ref{ap:repositorio}). Em 19 de setembro de 2026 a suíte tinha 224 casos em 21 arquivos (Apêndice~\ref{ap:repositorio}). A distribuição dos testes do serviço Python é apresentada na Tabela~\ref{tab:testes-backend}. O total deste apêndice refere-se somente ao compilador e documenta o estado da suíte, sem atribuir a esta execução evidências sobre o que foi demonstrado na apresentação de qualificação.
+Este apêndice resume a suíte de testes automatizados do núcleo do compilador, construída com o \textit{framework} Vitest. A suíte reúne \textbf{243 casos} distribuídos em 22 arquivos de teste, organizados de modo a refletir as camadas internas do projeto, conforme a Tabela~\ref{tab:testes-resumo}. Os casos estão disponíveis no repositório do projeto (\url{https://github.com/igorlamoia/ts-compilator-for-java}), no diretório \texttt{packages/compiler/src/tests}. Na execução de verificação realizada em 19 de outubro de 2026, o comando \texttt{npx vitest run}, a partir do pacote \texttt{compiler}, aprovou os 243 casos, sem falhas. O resultado foi registrado junto à execução do serviço Python (Apêndice~\ref{ap:repositorio}). Em 19 de setembro de 2026 a suíte tinha 224 casos em 21 arquivos (Apêndice~\ref{ap:repositorio}). A distribuição dos testes do serviço Python é apresentada na Tabela~\ref{tab:testes-backend}. O total deste apêndice refere-se somente ao compilador e documenta o estado da suíte na data da execução.
 
 \begin{table}[H]
     \centering
@@ -102,7 +102,7 @@ Este apêndice resume a suíte de testes automatizados do núcleo do compilador,
         \textbf{Total} & \textbf{22} & \textbf{243} & \\
         \hline
     \end{tabular}
-    \legend{Fonte: elaborado pelo autor.}
+    \legend{Fonte: Elaborado pelo autor.}
 \end{table}
 
 \input{texto/dicionario-dados}

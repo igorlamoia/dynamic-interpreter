@@ -99,7 +99,7 @@ As Tabelas~\ref{tab:comparativo-iniciacao} e~\ref{tab:comparativo-compiladores} 
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.165\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.205\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.205\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.205\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.205\linewidth-2\tabcolsep\relax}|}
 \hline
-\textbf{Recurso} & \textbf{Portugol Studio e Webstudio} & \textbf{Quorum} & \textbf{Beecrowd} & \textbf{Plataforma proposta} \\
+\centering\arraybackslash\textbf{Recurso} & \centering\arraybackslash\textbf{Portugol Studio e Webstudio} & \centering\arraybackslash\textbf{Quorum} & \centering\arraybackslash\textbf{Beecrowd} & \centering\arraybackslash\textbf{Plataforma proposta} \\
 \hline
 IDE própria & Sim & Sim (Quorum Studio) & Não; foco no catálogo e nas submissões & Sim \\
 \hline
@@ -124,7 +124,7 @@ Retorno ao estudante & Execução acompanhada linha a linha; saídas gráficas e
 Apoio ao professor & Não & Não & Acervo graduado por tema e dificuldade & Turmas, listas, exercícios e acompanhamento das submissões \\
 \hline
 \end{tabular}
-\legend{Fonte: elaborado pelo autor.}
+\legend{Fonte: Elaborado pelo autor.}
 \end{table}
 
 Diante das ferramentas de iniciação, o diferencial da plataforma é permitir que o vocabulário e parte das convenções sintáticas da linguagem sejam definidos pelo próprio estudante, ou fixados pelo professor em um exercício, recurso que nenhuma das três oferece. A plataforma também reúne em um mesmo ambiente no navegador recursos que, no conjunto comparado, aparecem em ferramentas diferentes: depuração passo a passo, como no Portugol Studio; avaliação automática de exercícios, como no Beecrowd, com o resultado de cada caso de teste; e a exibição dos \textit{tokens} e do código intermediário. As limitações aparecem na mesma tabela. A plataforma não tem versão instalável, ao contrário do Portugol Studio e do Quorum, não oferece saídas gráficas, sonoras ou robóticas, e sua acessibilidade foi verificada em um recorte de critérios das WCAG, enquanto o Quorum Studio foi concebido desde o início para leitores de tela.
@@ -138,7 +138,7 @@ Diante das ferramentas de iniciação, o diferencial da plataforma é permitir q
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.19\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.265\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.265\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.265\linewidth-2\tabcolsep\relax}|}
 \hline
-\textbf{Recurso} & \textbf{Laila} & \textbf{\textit{chibicc}} & \textbf{Plataforma proposta} \\
+\centering\arraybackslash\textbf{Recurso} & \centering\arraybackslash\textbf{Laila} & \centering\arraybackslash\textbf{\textit{chibicc}} & \centering\arraybackslash\textbf{Plataforma proposta} \\
 \hline
 Público & Estudantes da disciplina de Compiladores & Estudantes de construção de compiladores & Iniciantes em programação \\
 \hline
@@ -157,7 +157,7 @@ Organização pedagógica & Ciclo curto entre edição, submissão e retorno & T
 Retorno ao estudante & Destaque de sintaxe; diagnóstico \textit{inline}; captura de laços infinitos e erros de compilação & Suíte de testes executada manualmente & \textit{Tokens}, código intermediário, terminal e marcadores de erro no editor \\
 \hline
 \end{tabular}
-\legend{Fonte: elaborado pelo autor.}
+\legend{Fonte: Elaborado pelo autor.}
 \end{table}
 
 Diante dos projetos de construção de compiladores, a plataforma se distingue pelo público e pela forma de alterar a linguagem. Laila e \textit{chibicc} pressupõem um estudante que aprende a construir tradutores e que escreve especificações formais ou modifica o código do compilador. Na plataforma proposta, o iniciante altera a linguagem por meio de um assistente, sem escrever produções gramaticais, e a análise e a execução ocorrem no navegador, sem a instalação exigida pelo \textit{chibicc} e sem o envio do código a um servidor feito pela Laila. A limitação correspondente é o alcance da personalização: o assistente só combina alternativas já implementadas no núcleo e não permite acrescentar produções gramaticais nem mudar a semântica das operações, possibilidades que Laila e \textit{chibicc} oferecem a quem domina esses conhecimentos.

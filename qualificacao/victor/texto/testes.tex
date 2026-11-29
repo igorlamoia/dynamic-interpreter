@@ -9,7 +9,7 @@ O planejamento seguiu a pirâmide de testes apresentada na Subseção~\ref{subse
     \item Testes do núcleo de tradução: verificam os \textit{tokens}, cada \textit{scanner} do analisador léxico e a aceitação ou rejeição de programas inteiros pela gramática, sob diferentes configurações da linguagem. Usam o Vitest e estão na Subseção~\ref{subsec:testes-nucleo}.
     \item Testes do serviço de \textit{back-end}: verificam as rotas do FastAPI, os contratos de resposta e as regras de acesso, com um banco de dados de teste. Usam o pytest e estão na Subseção~\ref{subsec:testes-backend}. Foram escritos com o auxílio do Claude Code, conforme a Seção~\ref{sec:uso-ia}.
     \item Integração contínua: as suítes rodam no GitHub Actions, e a implantação só ocorre se forem aprovadas (Subseção~\ref{subsec:ci-backend}).
-    \item Teste de usabilidade com especialistas: verifica a percepção de professores e profissionais de computação sobre o núcleo de tradução e a plataforma, por meio de um formulário com escalas consolidadas, o SUS, o UEQ-S e o TAM, e de blocos escritos para o projeto. Está na Seção~\ref{sec:avaliacao-especialistas}.
+    \item Teste de usabilidade com especialistas: verifica a percepção de especialistas sobre o núcleo de tradução e a plataforma. Neste trabalho, considera-se especialista quem atua ou já atuou com programação, como docente de disciplinas da área ou como profissional de desenvolvimento de \textit{software}. O teste usa um formulário com escalas consolidadas, o SUS, o UEQ-S e o TAM, e blocos escritos para o projeto. Está na Seção~\ref{sec:avaliacao-especialistas}.
     \item Comparação A/B com estudantes: verifica qual de duas versões do mesmo programa, uma na sintaxe padrão e outra personalizada em português, os alunos de uma turma declaram entender com mais facilidade. Está na Seção~\ref{sec:avaliacao-estudantes}.
 \end{itemize}
 
@@ -53,7 +53,7 @@ describe("operator word aliases", () => {
   });
 });
 \end{lstlisting}
-\legend{Fonte: elaborado pelo autor.}
+\legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 
