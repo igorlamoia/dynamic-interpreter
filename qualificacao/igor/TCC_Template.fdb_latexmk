@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex TCC_Template"] 1795954727.58184 "TCC_Template.aux" "TCC_Template.bbl" "TCC_Template" 1795955940.44605 0
+["bibtex TCC_Template"] 1795954727.58184 "TCC_Template.aux" "TCC_Template.bbl" "TCC_Template" 1795956478.79398 0
   "C:/Users/igorl/AppData/Local/Programs/MiKTeX/bibtex/bib/abntex2/abntex2-options.bib" 1543103229 5396 4eb260dac60f150ae608d45252853090 ""
   "C:/Users/igorl/AppData/Local/Programs/MiKTeX/bibtex/bst/abntex2/abntex2-alf.bst" 1543103230 60064 0819ac8568f9a482510a46e3a8a6f605 ""
   "C:/repositories/dynamic-interpreter/qualificacao/igor/referencias.bib" 1795888230.51762 14437 5f9771193e9404080dd16590863c0b3a ""
-  "TCC_Template.aux" 1795955939.0406 128169 0934f2b99140612d4729436b3821af9b "pdflatex"
+  "TCC_Template.aux" 1795956477.07989 128169 0934f2b99140612d4729436b3821af9b "pdflatex"
   (generated)
   "TCC_Template.bbl"
   "TCC_Template.blg"
   (rewritten before read)
-["pdflatex"] 1795955932.88001 "TCC_Template.tex" "C:/repositories/dynamic-interpreter/qualificacao/igor/TCC_Template.pdf" "TCC_Template" 1795955940.44745 0
+["pdflatex"] 1795956470.49153 "TCC_Template.tex" "C:/repositories/dynamic-interpreter/qualificacao/igor/TCC_Template.pdf" "TCC_Template" 1795956478.79548 0
   "C:/Users/igorl/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1795893493.86144 82507 a9eef8696c92627b87e9975edea03b2a ""
   "C:/Users/igorl/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1795892601.10444 13333488 2b0ca7b58c1ed3803c294533ae1377ba ""
   "C:/Users/igorl/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc" 1458473887 4993 1194fb36dfcb11d9ae9802f2b00b60a3 ""
@@ -269,7 +269,7 @@
   "C:/Users/igorl/AppData/Local/Programs/MiKTeX/tex/latex/xpatch/xpatch.sty" 1585221260 8510 9829c50ab36366d4da41fdc87e7d0699 ""
   "C:/Users/igorl/AppData/Local/Programs/MiKTeX/tex/latex/xstring/xstring.sty" 1693735632 123 a302f2c651a95033260db60e51527ae8 ""
   "C:/Users/igorl/AppData/Local/Programs/MiKTeX/tex/latex/xurl/xurl.sty" 1641733940 4675 e4b8c405820368c2dfb03526e16d725a ""
-  "C:/repositories/dynamic-interpreter/qualificacao/igor/TCC_Template.aux" 1795955939.0406 128169 0934f2b99140612d4729436b3821af9b "pdflatex"
+  "C:/repositories/dynamic-interpreter/qualificacao/igor/TCC_Template.aux" 1795956477.07989 128169 0934f2b99140612d4729436b3821af9b "pdflatex"
   "Figuras/Aluno/Listas/Listas.png" 1795954526.28176 129808 85e83f4983fa88bf591605bdf076d858 ""
   "Figuras/Aluno/detail_turma.png" 1795954342.62744 137063 1c0a8ef69678988f48f35225f4bfa61b ""
   "Figuras/Aluno/painel_aluno.png" 1795954317.8706 137484 7e128f0479758db20239cde4c76256b5 ""
@@ -325,12 +325,12 @@
   "Figuras/lex.png" 1795888230.37934 12923 ad1c33bc299a1871597b2a25efd6eaef ""
   "Figuras/wizard-desktop-2026-09-16.png" 1795888230.38234 364664 c4be62649c8c90e79d40c0a36efa22a7 ""
   "Figuras/wizard-mobile-2026-09-16.png" 1795888230.38674 90544 a29efb2a3a0d742728b77241dd51c6e3 ""
-  "TCC_Template.aux" 1795955939.0406 128169 0934f2b99140612d4729436b3821af9b "pdflatex"
+  "TCC_Template.aux" 1795956477.07989 128169 0934f2b99140612d4729436b3821af9b "pdflatex"
   "TCC_Template.bbl" 1795954727.81928 13590 7354d2faef7a710617437fb7a7793382 "bibtex TCC_Template"
-  "TCC_Template.lof" 1795955939.08638 9999 2e24d4fcf48557d97f215ae42dc130aa "pdflatex"
-  "TCC_Template.lot" 1795955939.08638 4313 747553a9c22fb41b22aee97f0b120144 "pdflatex"
-  "TCC_Template.tex" 1795888230.51052 22901 cc0384f76fa5f491979b7a672ea53fa6 ""
-  "TCC_Template.toc" 1795955939.08638 14403 287161962c3d11d59dd29ad4dad34e38 "pdflatex"
+  "TCC_Template.lof" 1795956477.13357 9999 2e24d4fcf48557d97f215ae42dc130aa "pdflatex"
+  "TCC_Template.lot" 1795956477.13357 4313 747553a9c22fb41b22aee97f0b120144 "pdflatex"
+  "TCC_Template.tex" 1795956466.56899 22752 63e32d34fc487813a23ad3c38d588b58 ""
+  "TCC_Template.toc" 1795956477.13457 14403 287161962c3d11d59dd29ad4dad34e38 "pdflatex"
   "configcefetmglpd.cls" 1795888230.51262 33263 655567990f8b1a7990d3de5929d8b632 ""
   "texto/apendice-cronograma.tex" 1795888230.51962 2796 ba8a0ab1b5ec5939f27a87ef8340754a ""
   "texto/apendice-formulario-especialistas.tex" 1795888230.52062 13723 e79a33de1d6ac759e795c17e581e2253 ""
