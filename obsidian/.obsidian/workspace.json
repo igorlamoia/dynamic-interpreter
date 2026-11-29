@@ -20,8 +20,23 @@
               "icon": "lucide-file",
               "title": "TCC - Tasks"
             }
+          },
+          {
+            "id": "5973f2e20aecf12e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Ajustes no texto, tcc.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Ajustes no texto, tcc"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -185,6 +200,9 @@
       "bases:Criar nova base": false
     }
   },
-  "active": "c745a40a37739f04",
-  "lastOpenFiles": []
+  "active": "5973f2e20aecf12e",
+  "lastOpenFiles": [
+    "Ajustes no texto, tcc.md",
+    "tasks/Tasks/TCC - Tasks.md"
+  ]
 }

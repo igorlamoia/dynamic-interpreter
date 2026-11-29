@@ -6,3 +6,6 @@ Instruções para modelo (v1.0) do TCC em Látex do curso de Engeharia de Contro
 4. O modelo possui vários exemplos de figuras, subfiguras, tabela, capítulo, seção, subsções, etc.;
 5. Sugere-se utilizar o TexStudio por ser de código aberto e por ter sido desenvolvido nele;
 6. Qualquer problema, sugestões de melhorias, entrem em contato pelo email: thiago.paschoalin@cefetmg.br. Assunto: Modelo Latex.
+
+Para regerar o arquivo PDF, basta compilar o arquivo:
+` latexmk -pdf TCC_Template.tex`

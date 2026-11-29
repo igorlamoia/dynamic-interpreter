@@ -5,141 +5,141 @@
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {1}INTRODUÇÃO}{16}{chapter.10}%
-\contentsline {section}{\numberline {1.1}Justificativa}{17}{section.11}%
-\contentsline {section}{\numberline {1.2}Objetivos}{18}{section.12}%
-\contentsline {section}{\numberline {1.3}Organização do Trabalho}{18}{section.13}%
+\contentsline {chapter}{\chapternumberline {1}INTRODUÇÃO}{16}{chapter.11}%
+\contentsline {section}{\numberline {1.1}Justificativa}{17}{section.12}%
+\contentsline {section}{\numberline {1.2}Objetivos}{18}{section.13}%
+\contentsline {section}{\numberline {1.3}Organização do Trabalho}{18}{section.14}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {2}REFERENCIAL TEÓRICO}{20}{chapter.14}%
-\contentsline {section}{\numberline {2.1}Compiladores}{20}{section.15}%
-\contentsline {subsection}{\numberline {{2.1}.1}Estrutura de um Compilador e de um Interpretador}{20}{subsection.16}%
-\contentsline {subsection}{\numberline {{2.1}.2}Análises Léxica, Sintática e Semântica}{22}{subsection.18}%
-\contentsline {subsection}{\numberline {{2.1}.3}Código Intermediário e Execução}{24}{subsection.20}%
-\contentsline {section}{\numberline {2.2}Engenharia de Software}{26}{section.21}%
-\contentsline {subsection}{\numberline {{2.2}.1}Desenvolvimento Iterativo e Incremental e \textit {Extreme Programming}}{26}{subsection.22}%
-\contentsline {subsection}{\numberline {{2.2}.2}Testes Automatizados e \textit {Test-Driven Development} (TDD)}{27}{subsection.23}%
-\contentsline {subsection}{\numberline {{2.2}.3}Separação de Responsabilidades e Qualidade de Código}{28}{subsection.24}%
-\contentsline {subsection}{\numberline {{2.2}.4}O \textit {Framework} Next.js}{28}{subsection.25}%
-\contentsline {subsection}{\numberline {{2.2}.5}Experiência do Usuário, Interface e Acessibilidade}{29}{subsection.26}%
-\contentsline {section}{\numberline {2.3}Softwares Educativos e Tecnologias de Apoio à Aprendizagem}{30}{section.27}%
+\contentsline {chapter}{\chapternumberline {2}REFERENCIAL TEÓRICO}{20}{chapter.15}%
+\contentsline {section}{\numberline {2.1}Compiladores}{20}{section.16}%
+\contentsline {subsection}{\numberline {{2.1}.1}Estrutura de um Compilador e de um Interpretador}{20}{subsection.17}%
+\contentsline {subsection}{\numberline {{2.1}.2}Análises Léxica, Sintática e Semântica}{22}{subsection.19}%
+\contentsline {subsection}{\numberline {{2.1}.3}Código Intermediário e Execução}{24}{subsection.21}%
+\contentsline {section}{\numberline {2.2}Engenharia de Software}{26}{section.22}%
+\contentsline {subsection}{\numberline {{2.2}.1}Desenvolvimento Iterativo e Incremental e \textit {Extreme Programming}}{26}{subsection.23}%
+\contentsline {subsection}{\numberline {{2.2}.2}Testes Automatizados e \textit {Test-Driven Development} (TDD)}{27}{subsection.24}%
+\contentsline {subsection}{\numberline {{2.2}.3}Separação de Responsabilidades e Qualidade de Código}{28}{subsection.25}%
+\contentsline {subsection}{\numberline {{2.2}.4}O \textit {Framework} Next.js}{28}{subsection.26}%
+\contentsline {subsection}{\numberline {{2.2}.5}Experiência do Usuário, Interface e Acessibilidade}{29}{subsection.27}%
+\contentsline {section}{\numberline {2.3}Softwares Educativos e Tecnologias de Apoio à Aprendizagem}{30}{section.28}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {3}TRABALHOS RELACIONADOS}{31}{chapter.28}%
-\contentsline {section}{\numberline {3.1}Ambientes Voltados à Iniciação em Programação}{31}{section.29}%
-\contentsline {subsection}{\numberline {{3.1}.1}Portugol Studio e Portugol Webstudio}{31}{subsection.30}%
-\contentsline {subsection}{\numberline {{3.1}.2}Quorum: Linguagem de Programação Baseada em Evidências}{33}{subsection.33}%
-\contentsline {subsection}{\numberline {{3.1}.3}Beecrowd: Prática de Algoritmos e Avaliação Automatizada}{34}{subsection.35}%
-\contentsline {section}{\numberline {3.2}Projetos Didáticos de Construção de Compiladores}{35}{section.37}%
-\contentsline {subsection}{\numberline {{3.2}.1}Laila: Gerador de Analisadores Léxicos e Sintáticos \textit {Online}}{35}{subsection.38}%
-\contentsline {subsection}{\numberline {{3.2}.2}\textit {chibicc}: Abordagem Incremental para o Ensino de Compiladores}{35}{subsection.39}%
-\contentsline {section}{\numberline {3.3}Análise Crítica e o Diferencial da Solução Proposta}{36}{section.41}%
+\contentsline {chapter}{\chapternumberline {3}TRABALHOS RELACIONADOS}{31}{chapter.29}%
+\contentsline {section}{\numberline {3.1}Ambientes Voltados à Iniciação em Programação}{31}{section.30}%
+\contentsline {subsection}{\numberline {{3.1}.1}Portugol Studio e Portugol Webstudio}{31}{subsection.31}%
+\contentsline {subsection}{\numberline {{3.1}.2}Quorum: Linguagem de Programação Baseada em Evidências}{33}{subsection.34}%
+\contentsline {subsection}{\numberline {{3.1}.3}Beecrowd: Prática de Algoritmos e Avaliação Automatizada}{34}{subsection.36}%
+\contentsline {section}{\numberline {3.2}Projetos Didáticos de Construção de Compiladores}{35}{section.38}%
+\contentsline {subsection}{\numberline {{3.2}.1}Laila: Gerador de Analisadores Léxicos e Sintáticos \textit {Online}}{35}{subsection.39}%
+\contentsline {subsection}{\numberline {{3.2}.2}\textit {chibicc}: Abordagem Incremental para o Ensino de Compiladores}{35}{subsection.40}%
+\contentsline {section}{\numberline {3.3}Análise Crítica e o Diferencial da Solução Proposta}{36}{section.42}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {4}SOLUÇÃO PROPOSTA}{39}{chapter.44}%
+\contentsline {chapter}{\chapternumberline {4}SOLUÇÃO PROPOSTA}{39}{chapter.45}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {5}METODOLOGIA}{43}{chapter.48}%
-\contentsline {section}{\numberline {5.1}Classificação da Pesquisa}{43}{section.49}%
-\contentsline {section}{\numberline {5.2}Materiais e Ferramentas}{43}{section.50}%
-\contentsline {subsection}{\numberline {{5.2}.1}Uso de ferramentas de inteligência artificial}{44}{subsection.52}%
-\contentsline {section}{\numberline {5.3}Etapas da Pesquisa}{45}{section.53}%
-\contentsline {section}{\numberline {5.4}Condução do Desenvolvimento}{46}{section.54}%
+\contentsline {chapter}{\chapternumberline {5}METODOLOGIA}{43}{chapter.49}%
+\contentsline {section}{\numberline {5.1}Classificação da Pesquisa}{43}{section.50}%
+\contentsline {section}{\numberline {5.2}Materiais e Ferramentas}{43}{section.51}%
+\contentsline {subsection}{\numberline {{5.2}.1}Uso de ferramentas de inteligência artificial}{44}{subsection.53}%
+\contentsline {section}{\numberline {5.3}Etapas da Pesquisa}{45}{section.54}%
+\contentsline {section}{\numberline {5.4}Condução do Desenvolvimento}{46}{section.55}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {6}MODELAGEM}{48}{chapter.55}%
-\contentsline {section}{\numberline {6.1}Diagrama de Casos de Uso}{48}{section.56}%
-\contentsline {section}{\numberline {6.2}Modelagem da Arquitetura da Plataforma}{49}{section.58}%
-\contentsline {section}{\numberline {6.3}Modelo de Dados}{52}{section.60}%
+\contentsline {chapter}{\chapternumberline {6}MODELAGEM}{48}{chapter.56}%
+\contentsline {section}{\numberline {6.1}Diagrama de Casos de Uso}{48}{section.57}%
+\contentsline {section}{\numberline {6.2}Modelagem da Arquitetura da Plataforma}{49}{section.59}%
+\contentsline {section}{\numberline {6.3}Modelo de Dados}{52}{section.61}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {7}DESENVOLVIMENTO DA SOLUÇÃO}{55}{chapter.62}%
-\contentsline {section}{\numberline {7.1}Interpretador}{55}{section.63}%
-\contentsline {section}{\numberline {7.2}Customização Dinâmica de \textit {Tokens} e Sintaxe}{55}{section.64}%
-\contentsline {subsection}{\numberline {{7.2}.1}Linguagens predefinidas e identidade da configuração}{60}{subsection.182}%
-\contentsline {section}{\numberline {7.3}Edição de Código e Sistema de Arquivos Virtual}{63}{section.201}%
-\contentsline {section}{\numberline {7.4}Execução das Análises Léxica e Sintática a partir da IDE}{64}{section.203}%
-\contentsline {section}{\numberline {7.5}Execução do Código Intermediário e \textit {Feedback} no Terminal}{68}{section.236}%
-\contentsline {section}{\numberline {7.6}Sistema de Correção e Avaliação Automatizada}{69}{section.237}%
-\contentsline {subsection}{\numberline {{7.6}.1}Autoria de exercícios e acompanhamento de turmas}{70}{subsection.238}%
-\contentsline {subsection}{\numberline {{7.6}.2}Resolução de exercícios e linguagem obrigatória}{70}{subsection.239}%
-\contentsline {subsection}{\numberline {{7.6}.3}Correção de submissões pelo professor}{72}{subsection.241}%
-\contentsline {section}{\numberline {7.7}Acessibilidade, Responsividade e Finalização de Fluxos}{74}{section.244}%
-\contentsline {subsection}{\numberline {{7.7}.1}Internacionalização da interface}{74}{subsection.245}%
-\contentsline {section}{\numberline {7.8}Recursos de Orientação ao Usuário}{75}{section.246}%
-\contentsline {subsection}{\numberline {{7.8}.1}Tutoriais guiados}{76}{subsection.247}%
-\contentsline {subsection}{\numberline {{7.8}.2}Exemplo da linguagem e regras do compilador}{79}{subsection.252}%
-\contentsline {subsection}{\numberline {{7.8}.3}Página Sobre}{80}{subsection.255}%
-\contentsline {section}{\numberline {7.9}Apresentação das Telas da Plataforma}{80}{section.257}%
-\contentsline {subsection}{\numberline {{7.9}.1}Acesso à plataforma e identidade visual (RF01)}{81}{subsection.258}%
-\contentsline {subsection}{\numberline {{7.9}.2}Perfil do usuário (RF02)}{82}{subsection.261}%
-\contentsline {subsection}{\numberline {{7.9}.3}Personalização da linguagem pelo estudante (RF03 a RF06)}{83}{subsection.263}%
-\contentsline {subsection}{\numberline {{7.9}.4}Linguagens salvas e catálogo da comunidade (RF07 e RF08)}{88}{subsection.274}%
-\contentsline {subsection}{\numberline {{7.9}.5}Depuração e mensagens de erro (RF13 e RF14)}{90}{subsection.277}%
-\contentsline {subsection}{\numberline {{7.9}.6}Gestão e consulta de turmas (RF15)}{91}{subsection.280}%
-\contentsline {subsection}{\numberline {{7.9}.7}Gestão de exercícios, listas e submissões (RF16 a RF20)}{94}{subsection.286}%
+\contentsline {chapter}{\chapternumberline {7}DESENVOLVIMENTO DA SOLUÇÃO}{55}{chapter.63}%
+\contentsline {section}{\numberline {7.1}Interpretador}{55}{section.64}%
+\contentsline {section}{\numberline {7.2}Customização Dinâmica de \textit {Tokens} e Sintaxe}{55}{section.65}%
+\contentsline {subsection}{\numberline {{7.2}.1}Linguagens predefinidas e identidade da configuração}{60}{subsection.183}%
+\contentsline {section}{\numberline {7.3}Edição de Código e Sistema de Arquivos Virtual}{63}{section.202}%
+\contentsline {section}{\numberline {7.4}Execução das Análises Léxica e Sintática a partir da IDE}{64}{section.204}%
+\contentsline {section}{\numberline {7.5}Execução do Código Intermediário e \textit {Feedback} no Terminal}{68}{section.237}%
+\contentsline {section}{\numberline {7.6}Sistema de Correção e Avaliação Automatizada}{69}{section.238}%
+\contentsline {subsection}{\numberline {{7.6}.1}Autoria de exercícios e acompanhamento de turmas}{70}{subsection.239}%
+\contentsline {subsection}{\numberline {{7.6}.2}Resolução de exercícios e linguagem obrigatória}{70}{subsection.240}%
+\contentsline {subsection}{\numberline {{7.6}.3}Correção de submissões pelo professor}{72}{subsection.242}%
+\contentsline {section}{\numberline {7.7}Acessibilidade, Responsividade e Finalização de Fluxos}{74}{section.245}%
+\contentsline {subsection}{\numberline {{7.7}.1}Internacionalização da interface}{74}{subsection.246}%
+\contentsline {section}{\numberline {7.8}Recursos de Orientação ao Usuário}{75}{section.247}%
+\contentsline {subsection}{\numberline {{7.8}.1}Tutoriais guiados}{75}{subsection.248}%
+\contentsline {subsection}{\numberline {{7.8}.2}Exemplo da linguagem e regras do compilador}{78}{subsection.253}%
+\contentsline {subsection}{\numberline {{7.8}.3}Página Sobre}{80}{subsection.256}%
+\contentsline {section}{\numberline {7.9}Apresentação das Telas da Plataforma}{80}{section.258}%
+\contentsline {subsection}{\numberline {{7.9}.1}Acesso à plataforma e identidade visual (RF01)}{81}{subsection.259}%
+\contentsline {subsection}{\numberline {{7.9}.2}Perfil do usuário (RF02)}{82}{subsection.262}%
+\contentsline {subsection}{\numberline {{7.9}.3}Personalização da linguagem pelo estudante (RF03 a RF06)}{83}{subsection.264}%
+\contentsline {subsection}{\numberline {{7.9}.4}Linguagens salvas e catálogo da comunidade (RF07 e RF08)}{88}{subsection.275}%
+\contentsline {subsection}{\numberline {{7.9}.5}Depuração e mensagens de erro (RF13 e RF14)}{89}{subsection.278}%
+\contentsline {subsection}{\numberline {{7.9}.6}Gestão e consulta de turmas (RF15)}{91}{subsection.281}%
+\contentsline {subsection}{\numberline {{7.9}.7}Gestão de exercícios, listas e submissões (RF16 a RF20)}{94}{subsection.287}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {8}PLANEJAMENTO E REALIZAÇÃO DOS TESTES}{99}{chapter.296}%
-\contentsline {section}{\numberline {8.1}Planejamento dos testes}{99}{section.297}%
-\contentsline {section}{\numberline {8.2}Testes automatizados}{100}{section.298}%
-\contentsline {subsection}{\numberline {{8.2}.1}Testes unitários e de integração}{100}{subsection.299}%
-\contentsline {subsection}{\numberline {{8.2}.2}Testes de ponta a ponta da interface}{101}{subsection.321}%
-\contentsline {subsection}{\numberline {{8.2}.3}Integração contínua e diagnóstico de falhas}{103}{subsection.322}%
-\contentsline {subsection}{\numberline {{8.2}.4}Resultado da execução local}{104}{subsection.323}%
-\contentsline {subsection}{\numberline {{8.2}.5}Verificação técnica do assistente}{104}{subsection.324}%
-\contentsline {subsubsection}{\numberline {{8.2}.5.1}Ferramentas e ambiente}{105}{subsubsection.325}%
-\contentsline {subsubsection}{\numberline {{8.2}.5.2}Roteiro e critérios}{105}{subsubsection.326}%
-\contentsline {subsubsection}{\numberline {{8.2}.5.3}Resultados}{106}{subsubsection.333}%
-\contentsline {section}{\numberline {8.3}Teste de usabilidade com especialistas}{108}{section.337}%
-\contentsline {subsection}{\numberline {{8.3}.1}Quem responde e o que é possível concluir}{109}{subsection.338}%
-\contentsline {subsection}{\numberline {{8.3}.2}Composição do instrumento}{109}{subsection.339}%
-\contentsline {subsection}{\numberline {{8.3}.3}Itens sobre a interface e a personalização}{111}{subsection.341}%
-\contentsline {subsection}{\numberline {{8.3}.4}Escalas usadas e cálculo dos escores}{113}{subsection.342}%
-\contentsline {subsection}{\numberline {{8.3}.5}Participantes, procedimento e questões éticas}{114}{subsection.343}%
-\contentsline {subsection}{\numberline {{8.3}.6}Leitura dos resultados}{115}{subsection.344}%
-\contentsline {subsection}{\numberline {{8.3}.7}Composição do painel}{115}{subsection.345}%
-\contentsline {subsection}{\numberline {{8.3}.8}Assistente de personalização da linguagem}{117}{subsection.347}%
-\contentsline {subsection}{\numberline {{8.3}.9}Uso do ambiente virtual de aprendizagem}{118}{subsection.349}%
-\contentsline {subsection}{\numberline {{8.3}.10}Usabilidade (SUS) e experiência de uso (UEQ-S)}{120}{subsection.351}%
-\contentsline {subsection}{\numberline {{8.3}.11}Potencial pedagógico e intenção de uso}{121}{subsection.352}%
-\contentsline {subsection}{\numberline {{8.3}.12}Riscos e objeções levantados pelo painel}{123}{subsection.354}%
-\contentsline {subsection}{\numberline {{8.3}.13}Respostas abertas}{124}{subsection.356}%
-\contentsline {section}{\numberline {8.4}Comparação A/B com estudantes}{126}{section.357}%
-\contentsline {subsection}{\numberline {{8.4}.1}Formulário e procedimento}{126}{subsection.358}%
-\contentsline {subsection}{\numberline {{8.4}.2}Resultados da sessão}{127}{subsection.359}%
-\contentsline {section}{\numberline {8.5}Relação com trabalhos anteriores}{129}{section.362}%
-\contentsline {section}{\numberline {8.6}Limites de interpretação e continuidade}{130}{section.363}%
-\contentsline {section}{\numberline {8.7}Síntese e confronto com os objetivos}{131}{section.364}%
+\contentsline {chapter}{\chapternumberline {8}PLANEJAMENTO E REALIZAÇÃO DOS TESTES}{99}{chapter.297}%
+\contentsline {section}{\numberline {8.1}Planejamento dos testes}{99}{section.298}%
+\contentsline {section}{\numberline {8.2}Testes automatizados}{100}{section.299}%
+\contentsline {subsection}{\numberline {{8.2}.1}Testes unitários e de integração}{100}{subsection.300}%
+\contentsline {subsection}{\numberline {{8.2}.2}Testes de ponta a ponta da interface}{101}{subsection.322}%
+\contentsline {subsection}{\numberline {{8.2}.3}Integração contínua e diagnóstico de falhas}{103}{subsection.323}%
+\contentsline {subsection}{\numberline {{8.2}.4}Resultado da execução local}{104}{subsection.324}%
+\contentsline {subsection}{\numberline {{8.2}.5}Verificação técnica do assistente}{104}{subsection.325}%
+\contentsline {subsubsection}{\numberline {{8.2}.5.1}Ferramentas e ambiente}{105}{subsubsection.326}%
+\contentsline {subsubsection}{\numberline {{8.2}.5.2}Roteiro e critérios}{105}{subsubsection.327}%
+\contentsline {subsubsection}{\numberline {{8.2}.5.3}Resultados}{106}{subsubsection.334}%
+\contentsline {section}{\numberline {8.3}Teste de usabilidade com especialistas}{108}{section.338}%
+\contentsline {subsection}{\numberline {{8.3}.1}Quem responde e o que é possível concluir}{109}{subsection.339}%
+\contentsline {subsection}{\numberline {{8.3}.2}Composição do instrumento}{109}{subsection.340}%
+\contentsline {subsection}{\numberline {{8.3}.3}Itens sobre a interface e a personalização}{111}{subsection.342}%
+\contentsline {subsection}{\numberline {{8.3}.4}Escalas usadas e cálculo dos escores}{113}{subsection.343}%
+\contentsline {subsection}{\numberline {{8.3}.5}Participantes, procedimento e questões éticas}{114}{subsection.344}%
+\contentsline {subsection}{\numberline {{8.3}.6}Leitura dos resultados}{115}{subsection.345}%
+\contentsline {subsection}{\numberline {{8.3}.7}Composição do painel}{115}{subsection.346}%
+\contentsline {subsection}{\numberline {{8.3}.8}Assistente de personalização da linguagem}{117}{subsection.348}%
+\contentsline {subsection}{\numberline {{8.3}.9}Uso do ambiente virtual de aprendizagem}{118}{subsection.350}%
+\contentsline {subsection}{\numberline {{8.3}.10}Usabilidade (SUS) e experiência de uso (UEQ-S)}{120}{subsection.352}%
+\contentsline {subsection}{\numberline {{8.3}.11}Potencial pedagógico e intenção de uso}{121}{subsection.353}%
+\contentsline {subsection}{\numberline {{8.3}.12}Riscos e objeções levantados pelo painel}{123}{subsection.355}%
+\contentsline {subsection}{\numberline {{8.3}.13}Respostas abertas}{124}{subsection.357}%
+\contentsline {section}{\numberline {8.4}Comparação A/B com estudantes}{126}{section.358}%
+\contentsline {subsection}{\numberline {{8.4}.1}Formulário e procedimento}{126}{subsection.359}%
+\contentsline {subsection}{\numberline {{8.4}.2}Resultados da sessão}{127}{subsection.360}%
+\contentsline {section}{\numberline {8.5}Relação com trabalhos anteriores}{129}{section.363}%
+\contentsline {section}{\numberline {8.6}Limites de interpretação e continuidade}{130}{section.364}%
+\contentsline {section}{\numberline {8.7}Síntese e confronto com os objetivos}{131}{section.365}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {9}CONSIDERAÇÕES FINAIS}{133}{chapter.365}%
+\contentsline {chapter}{\chapternumberline {9}CONSIDERAÇÕES FINAIS}{133}{chapter.366}%
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
-\contentsline {chapter}{REFERÊNCIAS}{137}{chapter*.367}%
+\contentsline {chapter}{REFERÊNCIAS}{137}{chapter*.369}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {appendix}{\chapternumberline {A}APÊNDICE A -- PLANO DE TRABALHO: DIVISÃO DE RESPONSABILIDADES}{140}{appendix.368}%
-\contentsline {section}{\numberline {A.1}Atividades Desenvolvidas em Regime Colaborativo}{140}{section.369}%
-\contentsline {section}{\numberline {A.2}Eixos de Aprofundamento Individual}{140}{section.370}%
-\contentsline {subsection}{\numberline {{A.2}.1}Igor Lamoia Queiroz (este documento)}{140}{subsection.371}%
-\contentsline {subsection}{\numberline {{A.2}.2}Victor de Souza Vilela da Silva (documento complementar)}{141}{subsection.372}%
+\contentsline {appendix}{\chapternumberline {A}APÊNDICE A -- PLANO DE TRABALHO: DIVISÃO DE RESPONSABILIDADES}{140}{appendix.370}%
+\contentsline {section}{\numberline {A.1}Atividades Desenvolvidas em Regime Colaborativo}{140}{section.371}%
+\contentsline {section}{\numberline {A.2}Eixos de Aprofundamento Individual}{140}{section.372}%
+\contentsline {subsection}{\numberline {{A.2}.1}Igor Lamoia Queiroz (este documento)}{140}{subsection.373}%
+\contentsline {subsection}{\numberline {{A.2}.2}Victor de Souza Vilela da Silva (documento complementar)}{141}{subsection.374}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {appendix}{\chapternumberline {B}APÊNDICE B -- CRONOGRAMA DE DESENVOLVIMENTO}{142}{appendix.373}%
+\contentsline {appendix}{\chapternumberline {B}APÊNDICE B -- CRONOGRAMA DE DESENVOLVIMENTO}{142}{appendix.375}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {appendix}{\chapternumberline {C}APÊNDICE C -- REPOSITÓRIO DO PROJETO}{143}{appendix.375}%
+\contentsline {appendix}{\chapternumberline {C}APÊNDICE C -- REPOSITÓRIO DO PROJETO}{143}{appendix.377}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {appendix}{\chapternumberline {D}APÊNDICE D -- REGISTROS DE EXECUÇÃO DOS TESTES}{145}{appendix.378}%
+\contentsline {appendix}{\chapternumberline {D}APÊNDICE D -- REGISTROS DE EXECUÇÃO DOS TESTES}{145}{appendix.380}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {appendix}{\chapternumberline {E}APÊNDICE E -- FORMULÁRIO DOS ESPECIALISTAS}{147}{appendix.381}%
-\contentsline {section}{\numberline {E.1}Termo de Consentimento}{147}{section.382}%
-\contentsline {section}{\numberline {E.2}Perfil Profissional}{147}{section.383}%
-\contentsline {section}{\numberline {E.3}Uso em Sala (Só para Quem Leciona)}{148}{section.388}%
-\contentsline {section}{\numberline {E.4}Como a Plataforma Foi Usada}{148}{section.399}%
-\contentsline {section}{\numberline {E.5}Avaliação dos Recursos}{149}{section.404}%
-\contentsline {section}{\numberline {E.6}Facilidade de Uso (SUS)}{151}{section.415}%
-\contentsline {section}{\numberline {E.7}Impressão Geral (UEQ-S)}{152}{section.426}%
-\contentsline {section}{\numberline {E.8}Potencial Pedagógico}{152}{section.435}%
-\contentsline {section}{\numberline {E.9}Riscos e Limitações}{153}{section.444}%
-\contentsline {section}{\numberline {E.10}Qualidade Técnica}{153}{section.448}%
-\contentsline {section}{\numberline {E.11}Utilidade e Intenção de Uso (TAM)}{154}{section.455}%
-\contentsline {section}{\numberline {E.12}Comentários Abertos}{154}{section.462}%
+\contentsline {appendix}{\chapternumberline {E}APÊNDICE E -- FORMULÁRIO DOS ESPECIALISTAS}{147}{appendix.383}%
+\contentsline {section}{\numberline {E.1}Termo de Consentimento}{147}{section.384}%
+\contentsline {section}{\numberline {E.2}Perfil Profissional}{147}{section.385}%
+\contentsline {section}{\numberline {E.3}Uso em Sala (Só para Quem Leciona)}{148}{section.390}%
+\contentsline {section}{\numberline {E.4}Como a Plataforma Foi Usada}{148}{section.401}%
+\contentsline {section}{\numberline {E.5}Avaliação dos Recursos}{149}{section.406}%
+\contentsline {section}{\numberline {E.6}Facilidade de Uso (SUS)}{151}{section.417}%
+\contentsline {section}{\numberline {E.7}Impressão Geral (UEQ-S)}{152}{section.428}%
+\contentsline {section}{\numberline {E.8}Potencial Pedagógico}{152}{section.437}%
+\contentsline {section}{\numberline {E.9}Riscos e Limitações}{153}{section.446}%
+\contentsline {section}{\numberline {E.10}Qualidade Técnica}{153}{section.450}%
+\contentsline {section}{\numberline {E.11}Utilidade e Intenção de Uso (TAM)}{154}{section.457}%
+\contentsline {section}{\numberline {E.12}Comentários Abertos}{154}{section.464}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {appendix}{\chapternumberline {F}APÊNDICE F -- FORMULÁRIO DA SESSÃO COM ESTUDANTES}{155}{appendix.468}%
-\contentsline {section}{\numberline {F.1}Termo de Assentimento}{155}{section.469}%
-\contentsline {section}{\numberline {F.2}Sobre o Estudante}{155}{section.471}%
-\contentsline {section}{\numberline {F.3}Sobre a Demonstração}{155}{section.476}%
+\contentsline {appendix}{\chapternumberline {F}APÊNDICE F -- FORMULÁRIO DA SESSÃO COM ESTUDANTES}{155}{appendix.470}%
+\contentsline {section}{\numberline {F.1}Termo de Assentimento}{155}{section.471}%
+\contentsline {section}{\numberline {F.2}Sobre o Estudante}{155}{section.473}%
+\contentsline {section}{\numberline {F.3}Sobre a Demonstração}{155}{section.478}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {appendix}{\chapternumberline {G}APÊNDICE G -- RESUMO DAS RESPOSTAS AOS FORMULÁRIOS}{157}{appendix.485}%
-\contentsline {section}{\numberline {G.1}Formulário dos Especialistas}{157}{section.486}%
-\contentsline {section}{\numberline {G.2}Formulário da Sessão com Estudantes}{157}{section.492}%
+\contentsline {appendix}{\chapternumberline {G}APÊNDICE G -- RESUMO DAS RESPOSTAS AOS FORMULÁRIOS}{157}{appendix.487}%
+\contentsline {section}{\numberline {G.1}Formulário dos Especialistas}{157}{section.488}%
+\contentsline {section}{\numberline {G.2}Formulário da Sessão com Estudantes}{157}{section.494}%
