@@ -44,7 +44,7 @@
 \contentsline {subsection}{\numberline {{5.3}.2}Etapa 2: elicitação de requisitos e modelagem do \textit {software}}{47}{subsection.56}%
 \contentsline {subsection}{\numberline {{5.3}.3}Etapa 3: desenvolvimento do produto de \textit {software}}{47}{subsection.57}%
 \contentsline {subsection}{\numberline {{5.3}.4}Etapa 4: planejamento e realização de testes}{49}{subsection.58}%
-\contentsline {subsection}{\numberline {{5.3}.5}Etapa 5: manutenções de acordo com os erros reportados}{51}{subsection.59}%
+\contentsline {subsection}{\numberline {{5.3}.5}Etapa 5: manutenções de acordo com os erros reportados}{50}{subsection.59}%
 \contentsline {subsection}{\numberline {{5.3}.6}Etapa 6: disponibilização \textit {online}}{51}{subsection.60}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
 \contentsline {chapter}{\chapternumberline {6}MODELAGEM}{52}{chapter.61}%
@@ -100,12 +100,12 @@
 \contentsline {subsection}{\numberline {{8.3}.8}Assistente de personalização da linguagem}{122}{subsection.354}%
 \contentsline {subsection}{\numberline {{8.3}.9}Uso do ambiente virtual de aprendizagem}{124}{subsection.356}%
 \contentsline {subsection}{\numberline {{8.3}.10}Usabilidade (SUS) e experiência de uso (UEQ-S)}{125}{subsection.358}%
-\contentsline {subsection}{\numberline {{8.3}.11}Potencial pedagógico e intenção de uso}{127}{subsection.359}%
+\contentsline {subsection}{\numberline {{8.3}.11}Potencial pedagógico e intenção de uso}{126}{subsection.359}%
 \contentsline {subsection}{\numberline {{8.3}.12}Riscos e objeções levantados pelo painel}{128}{subsection.361}%
 \contentsline {subsection}{\numberline {{8.3}.13}Respostas abertas}{130}{subsection.363}%
 \contentsline {section}{\numberline {8.4}Comparação A/B com estudantes}{131}{section.364}%
 \contentsline {subsection}{\numberline {{8.4}.1}Formulário e procedimento}{131}{subsection.365}%
-\contentsline {subsection}{\numberline {{8.4}.2}Resultados da sessão}{133}{subsection.366}%
+\contentsline {subsection}{\numberline {{8.4}.2}Resultados da sessão}{132}{subsection.366}%
 \contentsline {section}{\numberline {8.5}Relação com trabalhos anteriores}{134}{section.369}%
 \contentsline {section}{\numberline {8.6}Limites de interpretação e continuidade}{135}{section.370}%
 \contentsline {section}{\numberline {8.7}Síntese e confronto com os objetivos}{136}{section.371}%

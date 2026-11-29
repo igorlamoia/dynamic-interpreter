@@ -54,12 +54,12 @@
 \contentsline {subsection}{\numberline {{4.2}.1}Modelagem do Banco de Dados}{56}{subsection.64}%
 \contentsline {subsection}{\numberline {{4.2}.2}Especificação das Rotas da API}{58}{subsection.66}%
 \contentsline {section}{\numberline {4.3}Especificação da Linguagem e de seus Elementos Configuráveis}{60}{section.67}%
-\contentsline {section}{\numberline {4.4}Núcleo de Tradução e Execução}{64}{section.73}%
+\contentsline {section}{\numberline {4.4}Núcleo de Tradução e Execução}{63}{section.73}%
 \contentsline {subsection}{\numberline {{4.4}.1}Análise Léxica}{64}{subsection.74}%
 \contentsline {subsection}{\numberline {{4.4}.2}Análise Sintática}{66}{subsection.76}%
 \contentsline {subsection}{\numberline {{4.4}.3}Análise Semântica}{67}{subsection.78}%
 \contentsline {subsection}{\numberline {{4.4}.4}Geração de Código Intermediário}{68}{subsection.79}%
-\contentsline {subsection}{\numberline {{4.4}.5}Interpretação e Tratamento de Erros em Tempo de Execução}{70}{subsection.80}%
+\contentsline {subsection}{\numberline {{4.4}.5}Interpretação e Tratamento de Erros em Tempo de Execução}{69}{subsection.80}%
 \contentsline {section}{\numberline {4.5}Integração entre a Plataforma e o Interpretador}{71}{section.81}%
 \contentsline {section}{\numberline {4.6}Contratos de Resposta e Controles do Back-end}{72}{section.82}%
 \contentsline {subsection}{\numberline {{4.6}.1}Limites dos controles examinados}{79}{subsection.84}%
