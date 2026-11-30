@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex TCC_Template"] 1795995175.27184 "TCC_Template.aux" "TCC_Template.bbl" "TCC_Template" 1795995177.76273 0
+["bibtex TCC_Template"] 1795999306.61872 "TCC_Template.aux" "TCC_Template.bbl" "TCC_Template" 1795999421.45239 0
   "./referencias.bib" 1795992037.43022 14960 338ab4cfd3bedad80209aee92a7ef253 ""
   "/usr/share/texlive/texmf-dist/bibtex/bib/abntex2/abntex2-options.bib" 1357081713 5396 4eb260dac60f150ae608d45252853090 ""
   "/usr/share/texlive/texmf-dist/bibtex/bst/abntex2/abntex2-alf.bst" 1543183680 60064 0819ac8568f9a482510a46e3a8a6f605 ""
-  "TCC_Template.aux" 1795995177.62932 153660 232a5b9880665264fe536c4e1582419d "pdflatex"
+  "TCC_Template.aux" 1795999421.32086 153661 782202f9ef7f185121818558b3d07a6e "pdflatex"
   (generated)
   "TCC_Template.bbl"
   "TCC_Template.blg"
   (rewritten before read)
-["pdflatex"] 1795995175.28577 "TCC_Template.tex" "TCC_Template.pdf" "TCC_Template" 1795995177.76308 0
+["pdflatex"] 1795999419.0541 "TCC_Template.tex" "TCC_Template.pdf" "TCC_Template" 1795999421.45267 0
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc" 1775001600 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/adobe/courier/pcrb8r.tfm" 1136768653 1292 3059476c50a24578715759f22652f3d0 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/adobe/courier/pcrb8t.tfm" 1136768653 1384 87406e4336af44af883a035f17f319d9 ""
@@ -321,12 +321,12 @@
   "Figuras/compiler.png" 1795387669.83626 120073 4fb3dea68f0f6ee0b4e73dd30857813d ""
   "Figuras/esquema-banco-atual.tex" 1795389175.9989 9711 11fc12efbddc22e036747581c2847ff0 ""
   "Figuras/lex.png" 1795387669.83715 12923 ad1c33bc299a1871597b2a25efd6eaef ""
-  "TCC_Template.aux" 1795995177.62932 153660 232a5b9880665264fe536c4e1582419d "pdflatex"
-  "TCC_Template.bbl" 1795995175.28127 14200 24a271b5126984d58c1f2a717a882e5f "bibtex TCC_Template"
-  "TCC_Template.lof" 1795995177.64332 10557 da7616d2f1bc9a9a01ce03d248cdf03b "pdflatex"
-  "TCC_Template.lot" 1795995177.64332 4517 5d988775ad6d9c37b44f504bf644f386 "pdflatex"
+  "TCC_Template.aux" 1795999421.32086 153661 782202f9ef7f185121818558b3d07a6e "pdflatex"
+  "TCC_Template.bbl" 1795999306.62866 14200 24a271b5126984d58c1f2a717a882e5f "bibtex TCC_Template"
+  "TCC_Template.lof" 1795999421.33513 10557 da7616d2f1bc9a9a01ce03d248cdf03b "pdflatex"
+  "TCC_Template.lot" 1795999421.33513 4517 5d988775ad6d9c37b44f504bf644f386 "pdflatex"
   "TCC_Template.tex" 1795987927.22709 22549 08b801ac2b6701da7ae6394e75410c18 ""
-  "TCC_Template.toc" 1795995177.64332 15577 78920777c77039c00113ad8b6a97b3b5 "pdflatex"
+  "TCC_Template.toc" 1795999421.33513 15577 78920777c77039c00113ad8b6a97b3b5 "pdflatex"
   "configcefetmglpd.cls" 1795986918.61551 32162 ee23759540c4395f83dc034e08d3981f ""
   "texto/anexos-termos.tex" 1795987927.21849 5394 bc704cab40c683cce8f0b05d830849a2 ""
   "texto/apendice-cronograma.tex" 1795992037.43432 2782 cdbe8b53688a6ad234d3b5b9e93fb4f7 ""
@@ -343,7 +343,7 @@
   "texto/desenvolvimento.tex" 1795987953.77618 75345 8e108ef1045b087830ea695f259ab339 ""
   "texto/introducao.tex" 1795987971.91979 9157 0bf950061d42eb70b8b969315cc10f31 ""
   "texto/metodologia.tex" 1795995160.97611 20998 0bf092f941dfc001b0c81b6c88884fef ""
-  "texto/modelagem.tex" 1795986992.33831 16246 243bc4b3a4783773e349565926c0ae3c ""
+  "texto/modelagem.tex" 1795999414.85915 17684 5dd90eff13b78e439f115ad14b06b513 ""
   "texto/proposta.tex" 1795986992.33888 10742 70ce14ab53d8952dcb96ebb08b90599d ""
   "texto/referencial.tex" 1795986992.33737 27336 6cf9029d3d4ddab12f62bf0624cfa72b ""
   "texto/testes-e2e.tex" 1795552789.42515 6519 13e96bbd14322138d87306a9adc750d6 ""

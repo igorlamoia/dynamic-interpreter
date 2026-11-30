@@ -13,60 +13,83 @@ O diagrama tem quatro atores. O Visitante, à esquerda, é o único que usa a pl
 \centering
 \caption{Diagrama de casos de uso da plataforma.}
 \label{fig:casos-de-uso}
+% Visitante à esquerda; Usuário autenticado e as suas especializações (Aluno e Professor) à direita.
+% As posições foram escolhidas para que nenhuma ligação cruze outra ligação ou atravesse uma elipse.
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[x=1cm,y=1cm,uc/.append style={font=\footnotesize,minimum width=3.6cm,minimum height=.9cm}]
 % Fronteira do sistema.
-\draw[thick] (2.6,3.0) rectangle (17.6,-23.4);
-\node[font=\small\bfseries] at (7.0,2.5) {Plataforma educacional web};
-% Nota (comentário UML) com a regra de acesso.
-\node[font=\footnotesize,text width=3.7cm,align=left,inner sep=6pt] (nota) at (15.2,2.1)
+\draw[thick] (3.25,3.44) rectangle (21.68,-16.88);
+\node[font=\small\bfseries,anchor=north west] at (3.53,3.25) {Plataforma educacional web};
+% Nota (comentário UML) sobre a regra de acesso, dentro da fronteira do sistema.
+\node[font=\footnotesize,text width=5.43cm,align=left,inner sep=5pt,anchor=north east] (nota) at (16.95,3.25)
   {O acesso pelo ator Visitante não exige \textit{login}. Para os demais atores, todas as operações exigem \textit{login}.};
 \draw (nota.south west) -- (nota.south east) -- ([yshift=-7pt]nota.north east)
       -- ([xshift=-7pt]nota.north east) -- (nota.north west) -- cycle;
 \draw ([xshift=-7pt]nota.north east) -- ([xshift=-7pt,yshift=-7pt]nota.north east) -- ([yshift=-7pt]nota.north east);
-% Faixa superior: casos de uso do Aluno, em arco ao redor do ator.
-\node[uc] (ucIng) at (12.52,0.72)  {Ingressar em turma};
-\node[uc] (ucCons) at (12.19,-0.82)  {Consultar listas\\e exercícios};
-\node[uc] (ucSub) at (12.19,-2.38)  {Submeter solução\\de exercício};
-\node[uc] (ucVer) at (12.52,-3.92)  {Consultar veredito\\e histórico};
-% Faixa central: Visitante à esquerda, Usuário autenticado à direita.
-\node[uc] (ucCad) at (5.3,-5.1)   {Cadastrar-se};
-\node[uc] (ucAut) at (5.3,-12.6)  {Autenticar-se};
-\node[uc] (ucLing) at (10.1,-5.1)  {Criar e gerenciar\\linguagens personalizadas};
-\node[uc] (ucAtiv) at (10.1,-6.35)  {Ativar linguagem\\no editor};
-\node[uc] (ucEdit) at (10.1,-7.6)  {Editar código na IDE};
-\node[uc] (ucArq) at (10.1,-8.85)  {Gerenciar arquivos\\do projeto};
-\node[uc] (ucExec) at (10.1,-10.1)  {Executar programa\\no terminal};
-\node[uc] (ucTok) at (10.1,-11.35)  {Inspecionar \textit{tokens} e\\código intermediário};
-\node[uc] (ucDep) at (10.1,-12.6) {Depurar execução\\passo a passo};
-\node[uc] (ucPer) at (14.9,-5.4)  {Gerenciar perfil};
-\node[uc] (ucCom) at (14.9,-12.3)  {Compartilhar e importar\\linguagens da comunidade};
-% Faixa inferior: casos de uso do Professor, em arco ao redor do ator.
-\node[uc] (ucTur) at (13.58,-13.89) {Gerenciar turmas};
-\node[uc] (ucMem) at (12.8,-15.25) {Gerenciar membros\\da turma};
-\node[uc] (ucEx) at (12.31,-16.74) {Gerenciar exercícios\\e casos de teste};
-\node[uc] (ucVinc) at (12.15,-18.3) {Vincular linguagem\\a exercício ou lista};
-\node[uc] (ucLis) at (12.31,-19.86) {Gerenciar listas\\de exercícios};
-\node[uc] (ucPub) at (12.8,-21.35) {Publicar lista\\para a turma};
-\node[uc] (ucAva) at (13.58,-22.71)  {Acompanhar e avaliar\\submissões};
-% Atores: Visitante à esquerda; Aluno, Usuário autenticado e Professor à direita.
-\pic at (0.8,-8.45) {ator}; \node[font=\small] at (0.8,-10.1) {Visitante};
-\pic at (20.0,-1.2) {ator}; \node[font=\small] at (20.0,-2.85) {Aluno};
-\pic at (20.0,-8.45) {ator}; \node[font=\small,align=center] at (20.0,-10.35) {Usuário\\autenticado};
-\pic at (20.0,-17.9) {ator}; \node[font=\small] at (20.0,-19.55) {Professor};
+% Coluna central: casos de uso do Visitante (à esquerda das elipses) e do Usuário autenticado (à direita).
+\node[uc,minimum width=5.62cm] (ucCad) at (8.09,1.62) {Cadastrar-se};
+\node[uc,minimum width=5.62cm] (ucAut) at (8.09,0.31) {Autenticar-se};
+\node[uc,minimum width=5.62cm] (ucLing) at (8.09,-1.00) {Criar e gerenciar\\linguagens personalizadas};
+\node[uc,minimum width=5.62cm] (ucAtiv) at (8.09,-2.31) {Ativar linguagem\\no editor};
+\node[uc,minimum width=5.62cm] (ucEdit) at (8.09,-3.62) {Editar código na IDE};
+\node[uc,minimum width=5.62cm] (ucArq) at (8.09,-4.94) {Gerenciar arquivos\\do projeto};
+\node[uc,minimum width=5.62cm] (ucExec) at (8.09,-6.25) {Executar programa\\no terminal};
+\node[uc,minimum width=5.62cm] (ucTok) at (8.09,-7.56) {Inspecionar \textit{tokens} e\\código intermediário};
+\node[uc,minimum width=5.62cm] (ucDep) at (8.09,-8.88) {Depurar execução\\passo a passo};
+\node[uc,minimum width=5.62cm] (ucPer) at (8.09,-10.19) {Gerenciar perfil};
+\node[uc,minimum width=5.62cm] (ucCom) at (8.09,-11.50) {Compartilhar e importar\\linguagens da comunidade};
+% Casos de uso do Aluno, acima das ligações do Usuário autenticado.
+\node[uc,minimum width=4.25cm] (ucIng) at (19.28,2.44) {Ingressar em turma};
+\node[uc,minimum width=4.25cm] (ucCons) at (14.95,0.94) {Consultar listas\\e exercícios};
+\node[uc,minimum width=4.25cm] (ucSub) at (14.95,-0.62) {Submeter solução\\de exercício};
+\node[uc,minimum width=4.25cm] (ucVer) at (19.28,-1.75) {Consultar veredito\\e histórico};
+% Casos de uso do Professor, abaixo das ligações do Usuário autenticado.
+\node[uc,minimum width=4.25cm] (ucTur) at (19.28,-11.00) {Gerenciar turmas};
+\node[uc,minimum width=4.25cm] (ucMem) at (14.95,-12.06) {Gerenciar membros\\da turma};
+\node[uc,minimum width=4.25cm] (ucEx) at (11.57,-13.19) {Gerenciar exercícios\\e casos de teste};
+\node[uc,minimum width=4.25cm] (ucVinc) at (11.57,-14.81) {Vincular linguagem\\a exercício ou lista};
+\node[uc,minimum width=4.25cm] (ucLis) at (14.95,-15.94) {Gerenciar listas\\de exercícios};
+\node[uc,minimum width=4.25cm] (ucPub) at (19.28,-15.81) {Publicar lista\\para a turma};
+\node[uc,minimum width=4.25cm] (ucAva) at (19.17,-9.56) {Acompanhar e avaliar\\submissões};
+% Atores: o Visitante à esquerda; o Usuário autenticado e as suas especializações à direita.
+\pic at (1.12,-3.23) {ator}; \node[font=\small,align=center,anchor=north] at (1.12,-4.50) {Visitante};
+\pic at (22.93,0.40) {ator}; \node[font=\small,align=center,anchor=north] at (22.93,-0.88) {Aluno};
+\pic at (22.93,-5.85) {ator}; \node[font=\small,align=center,anchor=north] at (22.93,-7.13) {Usuário\\autenticado};
+\pic at (22.93,-12.79) {ator}; \node[font=\small,align=center,anchor=north] at (22.93,-14.07) {Professor};
 % Generalização: Aluno e Professor herdam do Usuário autenticado.
-\draw[heranca] (20.0,-3.25) -- (20.0,-8.2);
-\draw[heranca] (20.0,-17.65) -- (20.0,-10.95);
+\draw[heranca] (22.93,-1.65) -- (22.93,-5.60);
+\draw[heranca] (22.93,-12.54) -- (22.93,-8.10);
 % Associações.
 \begin{scope}[on background layer]
-\foreach \d/\o in {ucCad/0.4,ucLing/0.3,ucAtiv/0.2,ucEdit/0.1,ucArq/0,ucExec/-0.1,ucTok/-0.2,ucDep/-0.3,ucAut/-0.4}
-  \draw[liga] (1.15,{-8.85+\o}) -- (\d);
-\foreach \d/\o in {ucPer/0.4,ucLing/0.3,ucAtiv/0.2,ucEdit/0.1,ucArq/0,ucExec/-0.1,ucTok/-0.2,ucDep/-0.3,ucCom/-0.4}
-  \draw[liga] (19.65,{-8.85+\o}) -- (\d);
-\foreach \d in {ucIng,ucCons,ucSub,ucVer}
-  \draw[liga] (19.65,-1.6) -- (\d);
-\foreach \d in {ucTur,ucMem,ucEx,ucVinc,ucLis,ucPub,ucAva}
-  \draw[liga] (19.65,-18.3) -- (\d);
+\draw[liga] (1.48,-3.06) -- (ucCad.west);
+\draw[liga] (1.48,-3.20) -- (ucAut.west);
+\draw[liga] (1.48,-3.34) -- (ucLing.west);
+\draw[liga] (1.48,-3.48) -- (ucAtiv.west);
+\draw[liga] (1.48,-3.62) -- (ucEdit.west);
+\draw[liga] (1.48,-3.77) -- (ucArq.west);
+\draw[liga] (1.48,-3.91) -- (ucExec.west);
+\draw[liga] (1.48,-4.05) -- (ucTok.west);
+\draw[liga] (1.48,-4.19) -- (ucDep.west);
+\draw[liga] (22.58,-5.69) -- (ucLing.east);
+\draw[liga] (22.58,-5.83) -- (ucAtiv.east);
+\draw[liga] (22.58,-5.97) -- (ucEdit.east);
+\draw[liga] (22.58,-6.11) -- (ucArq.east);
+\draw[liga] (22.58,-6.25) -- (ucExec.east);
+\draw[liga] (22.58,-6.39) -- (ucTok.east);
+\draw[liga] (22.58,-6.53) -- (ucDep.east);
+\draw[liga] (22.58,-6.67) -- (ucPer.east);
+\draw[liga] (22.58,-6.81) -- (ucCom.east);
+\draw[liga] (22.58,0.31) -- (ucIng.east);
+\draw[liga] (22.58,0.10) -- (ucCons);
+\draw[liga] (22.58,-0.10) -- (ucSub);
+\draw[liga] (22.58,-0.31) -- (ucVer.east);
+\draw[liga] (22.58,-12.69) -- (ucAva.east);
+\draw[liga] (22.58,-12.85) -- (ucTur.east);
+\draw[liga] (22.58,-13.02) -- (ucMem);
+\draw[liga] (22.58,-13.19) -- (ucEx);
+\draw[liga] (22.58,-13.35) -- (ucVinc);
+\draw[liga] (22.58,-13.52) -- (ucLis);
+\draw[liga] (22.58,-13.69) -- (ucPub.east);
 \end{scope}
 \end{tikzpicture}}
 \legend{Fonte: Elaborado pelo autor.}
