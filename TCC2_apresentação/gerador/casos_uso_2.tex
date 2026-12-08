@@ -1,0 +1,44 @@
+% Diagrama de casos de uso 2/2: turmas e exercícios (Aluno e Professor, especializações do Usuário autenticado).
+\input{casos_uso_estilo}
+\begin{document}
+\noindent
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=1.1pt] (4.75,-0.1) rectangle (20.6,9.75);
+\node[sistema,anchor=north east] at (20.45,9.68) {Plataforma educacional web};
+
+% Aluno: uma coluna.
+\foreach \y/\n/\t in {8.6/ing/{Ingressar em turma},
+                      7.55/con/{Consultar listas e exercícios},
+                      6.5/sub/{Submeter solução de exercício},
+                      5.45/ver/{Consultar veredito e histórico}}
+  \node[uc,minimum width=5.6cm,text width=5.2cm] (\n) at (9.3,\y) {\t};
+
+% Professor: duas colunas; as ligações da segunda coluna passam entre as duas elipses da primeira.
+\node[uc,minimum width=5.6cm,text width=5.2cm] (tur) at (9.3,4.15) {Gerenciar turmas};
+\node[uc,minimum width=5.6cm,text width=5.2cm] (mem) at (9.3,0.5) {Gerenciar membros da turma};
+\foreach \y/\n/\t in {4.4/exe/{Gerenciar exercícios e casos de teste},
+                      3.42/vin/{Vincular linguagem a exercício ou lista},
+                      2.44/lis/{Gerenciar listas de exercícios},
+                      1.46/pub/{Publicar lista para a turma},
+                      0.48/ava/{Acompanhar e avaliar submissões}}
+  \node[uc,minimum width=5.6cm,text width=5.2cm,minimum height=0.9cm] (\n) at (17.4,\y) {\t};
+
+% Atores.
+\pic at (1.25,4.3) {ator};
+\node[rotulo,anchor=north] at (1.25,2.9) {Usuário\\autenticado};
+\pic at (3.6,8.95) {ator};
+\node[rotulo,anchor=north] at (3.6,7.55) {Aluno};
+\pic at (3.6,2.85) {ator};
+\node[rotulo,anchor=north] at (3.6,1.45) {Professor};
+
+% Generalização: Aluno e Professor herdam os casos de uso do Usuário autenticado.
+\draw[heranca] (3.3,7.95) -- (1.6,4.45);
+\draw[heranca] (3.25,2.45) -- (1.62,3.7);
+
+% Associações: uma por caso de uso.
+\coordinate (a) at (3.97,8.5);
+\coordinate (p) at (3.97,2.4);
+\foreach \n in {ing,con,sub,ver} \draw[liga] (a) -- (\n.west);
+\foreach \n in {tur,mem,exe,vin,lis,pub,ava} \draw[liga] (p) -- (\n.west);
+\end{tikzpicture}
+\end{document}

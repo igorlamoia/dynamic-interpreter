@@ -1,0 +1,28 @@
+% Preâmbulo comum dos diagramas de casos de uso da apresentação.
+% Mesmo estilo da figura do volume (pic "ator", elipses, ligações cinza, generalização com triângulo vazado),
+% com fonte e traços maiores para projeção. Esta instalação não tem a classe standalone: a página é maior
+% que a figura e a margem branca é recortada depois (ver README).
+\documentclass{article}
+\usepackage[paperwidth=26cm,paperheight=12cm,margin=0.3cm]{geometry}
+\pagestyle{empty}
+\hyphenpenalty=10000\exhyphenpenalty=10000
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,calc}
+\tikzset{
+  ator/.pic={
+    \draw[line width=1.3pt] (0,0) circle (0.22);
+    \draw[line width=1.3pt] (0,-0.22) -- (0,-0.85);
+    \draw[line width=1.3pt] (-0.34,-0.45) -- (0.34,-0.45);
+    \draw[line width=1.3pt] (0,-0.85) -- (-0.28,-1.32);
+    \draw[line width=1.3pt] (0,-0.85) -- (0.28,-1.32);
+  },
+  uc/.style={ellipse, draw, line width=0.9pt, align=center, inner ysep=0pt, inner xsep=-0.45cm,
+             minimum height=0.98cm, font=\fontsize{11}{12}\selectfont, fill=white},
+  liga/.style={-, line width=1pt, gray!65!black},
+  heranca/.style={-{Triangle[open, length=3.6mm, width=3.2mm]}, line width=1pt},
+  rotulo/.style={font=\fontsize{11.5}{12.5}\selectfont\bfseries, align=center},
+  sistema/.style={font=\fontsize{12}{13}\selectfont\bfseries},
+}

@@ -1,0 +1,51 @@
+% Diagrama de casos de uso 1/2: acesso e ambiente de programação (Visitante e Usuário autenticado).
+\input{casos_uso_estilo}
+\begin{document}
+\noindent
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=1.1pt] (2.3,-0.1) rectangle (19.7,9.75);
+\node[sistema,anchor=north] at (11,9.68) {Plataforma educacional web};
+
+% Casos de uso compartilhados (coluna central).
+\foreach \y/\n/\t in {8.55/ling/{Criar e gerenciar linguagens personalizadas},
+                      7.42/ativ/{Ativar linguagem no editor},
+                      6.29/edit/{Editar código na IDE},
+                      5.16/arq/{Gerenciar arquivos do projeto},
+                      4.03/exec/{Executar programa no terminal},
+                      2.90/tok/{Inspecionar \textit{tokens} e código intermediário},
+                      1.77/dep/{Depurar execução passo a passo}}
+  \node[uc,minimum width=5.5cm,text width=5.1cm] (\n) at (11,\y) {\t};
+
+% Só o Visitante.
+\node[uc,minimum width=3.6cm,text width=3.2cm] (cad) at (4.6,8.6) {Cadastrar-se};
+\node[uc,minimum width=3.6cm,text width=3.2cm] (aut) at (4.6,1.2) {Autenticar-se};
+% Só o Usuário autenticado.
+\node[uc,minimum width=3.6cm,text width=3.2cm] (per) at (17.4,8.6) {Gerenciar perfil};
+\node[uc,minimum width=4.0cm,text width=3.6cm] (com) at (17.2,1.2) {Compartilhar e importar linguagens};
+
+% Nota UML sobre a regra de acesso.
+\node[font=\fontsize{10}{11}\selectfont,text width=4.6cm,align=center,inner sep=4pt] (nota) at (11,0.55)
+  {O Visitante usa a plataforma sem \textit{login}; o Usuário autenticado, só com \textit{login}.};
+\draw (nota.south west) -- (nota.south east) -- ([yshift=-7pt]nota.north east)
+      -- ([xshift=-7pt]nota.north east) -- (nota.north west) -- cycle;
+\draw ([xshift=-7pt]nota.north east) -- ([xshift=-7pt,yshift=-7pt]nota.north east) -- ([yshift=-7pt]nota.north east);
+
+% Atores.
+\pic at (0.9,5.35) {ator};
+\node[rotulo,anchor=north] at (0.9,3.95) {Visitante};
+\pic at (21.1,5.35) {ator};
+\node[rotulo,anchor=north] at (21.1,3.95) {Usuário\\autenticado};
+
+% Associações: uma por caso de uso.
+\coordinate (v) at (1.27,4.9);
+\coordinate (u) at (20.73,4.9);
+\foreach \n in {ling,ativ,edit,arq,exec,tok,dep} {
+  \draw[liga] (v) -- (\n.west);
+  \draw[liga] (u) -- (\n.east);
+}
+\draw[liga] (v) -- (cad.south west);
+\draw[liga] (v) -- (aut.north west);
+\draw[liga] (u) -- (per.south east);
+\draw[liga] (u) -- (com.north east);
+\end{tikzpicture}
+\end{document}
