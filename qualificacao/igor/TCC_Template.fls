@@ -1924,13 +1924,6 @@ INPUT texto/apendice.tex
 INPUT ./texto/apendice.tex
 INPUT ./texto/apendice.tex
 INPUT texto/apendice.tex
-INPUT ./texto/apendice-cronograma.tex
-INPUT ./texto/apendice-cronograma.tex
-INPUT ./texto/apendice-cronograma.tex
-INPUT texto/apendice-cronograma.tex
-INPUT ./texto/apendice-cronograma.tex
-INPUT ./texto/apendice-cronograma.tex
-INPUT texto/apendice-cronograma.tex
 INPUT ./texto/apendice-repositorio.tex
 INPUT ./texto/apendice-repositorio.tex
 INPUT ./texto/apendice-repositorio.tex

@@ -121,35 +121,33 @@
 \contentsline {subsection}{\numberline {{A.2}.1}Igor Lamoia Queiroz (este documento)}{147}{subsection.378}%
 \contentsline {subsection}{\numberline {{A.2}.2}Victor de Souza Vilela da Silva (documento complementar)}{148}{subsection.379}%
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
-\contentsline {appendix}{\chapternumberline {B}APÊNDICE B -- CRONOGRAMA DE DESENVOLVIMENTO}{149}{appendix.380}%
+\contentsline {appendix}{\chapternumberline {B}APÊNDICE B -- REPOSITÓRIO DO PROJETO}{149}{appendix.380}%
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
-\contentsline {appendix}{\chapternumberline {C}APÊNDICE C -- REPOSITÓRIO DO PROJETO}{150}{appendix.382}%
+\contentsline {appendix}{\chapternumberline {C}APÊNDICE C -- REGISTROS DE EXECUÇÃO DOS TESTES}{151}{appendix.383}%
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
-\contentsline {appendix}{\chapternumberline {D}APÊNDICE D -- REGISTROS DE EXECUÇÃO DOS TESTES}{152}{appendix.385}%
+\contentsline {appendix}{\chapternumberline {D}APÊNDICE D -- FORMULÁRIO DOS ESPECIALISTAS}{153}{appendix.386}%
+\contentsline {section}{\numberline {D.1}Termo de Consentimento Livre e Esclarecido}{153}{section.387}%
+\contentsline {section}{\numberline {D.2}Perfil Profissional}{153}{section.388}%
+\contentsline {section}{\numberline {D.3}Uso em Sala de Aula (Só para Quem Leciona)}{154}{section.393}%
+\contentsline {section}{\numberline {D.4}Como a Plataforma Foi Usada}{154}{section.404}%
+\contentsline {section}{\numberline {D.5}Avaliação dos Recursos}{155}{section.409}%
+\contentsline {section}{\numberline {D.6}Facilidade de Uso (SUS)}{157}{section.420}%
+\contentsline {section}{\numberline {D.7}Impressão Geral (UEQ-S)}{158}{section.431}%
+\contentsline {section}{\numberline {D.8}Potencial Pedagógico}{158}{section.440}%
+\contentsline {section}{\numberline {D.9}Riscos e Limitações}{159}{section.449}%
+\contentsline {section}{\numberline {D.10}Qualidade Técnica}{159}{section.453}%
+\contentsline {section}{\numberline {D.11}Utilidade e Intenção de Uso (TAM)}{160}{section.460}%
+\contentsline {section}{\numberline {D.12}Comentários Abertos}{160}{section.467}%
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
-\contentsline {appendix}{\chapternumberline {E}APÊNDICE E -- FORMULÁRIO DOS ESPECIALISTAS}{154}{appendix.388}%
-\contentsline {section}{\numberline {E.1}Termo de Consentimento Livre e Esclarecido}{154}{section.389}%
-\contentsline {section}{\numberline {E.2}Perfil Profissional}{154}{section.390}%
-\contentsline {section}{\numberline {E.3}Uso em Sala de Aula (Só para Quem Leciona)}{155}{section.395}%
-\contentsline {section}{\numberline {E.4}Como a Plataforma Foi Usada}{155}{section.406}%
-\contentsline {section}{\numberline {E.5}Avaliação dos Recursos}{156}{section.411}%
-\contentsline {section}{\numberline {E.6}Facilidade de Uso (SUS)}{158}{section.422}%
-\contentsline {section}{\numberline {E.7}Impressão Geral (UEQ-S)}{159}{section.433}%
-\contentsline {section}{\numberline {E.8}Potencial Pedagógico}{159}{section.442}%
-\contentsline {section}{\numberline {E.9}Riscos e Limitações}{160}{section.451}%
-\contentsline {section}{\numberline {E.10}Qualidade Técnica}{160}{section.455}%
-\contentsline {section}{\numberline {E.11}Utilidade e Intenção de Uso (TAM)}{161}{section.462}%
-\contentsline {section}{\numberline {E.12}Comentários Abertos}{161}{section.469}%
+\contentsline {appendix}{\chapternumberline {E}APÊNDICE E -- FORMULÁRIO DA SESSÃO COM ESTUDANTES}{161}{appendix.473}%
+\contentsline {section}{\numberline {E.1}Termo de Assentimento Livre e Esclarecido}{161}{section.474}%
+\contentsline {section}{\numberline {E.2}Sobre o Estudante}{161}{section.476}%
+\contentsline {section}{\numberline {E.3}Sobre a Demonstração}{161}{section.481}%
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
-\contentsline {appendix}{\chapternumberline {F}APÊNDICE F -- FORMULÁRIO DA SESSÃO COM ESTUDANTES}{162}{appendix.475}%
-\contentsline {section}{\numberline {F.1}Termo de Assentimento Livre e Esclarecido}{162}{section.476}%
-\contentsline {section}{\numberline {F.2}Sobre o Estudante}{162}{section.478}%
-\contentsline {section}{\numberline {F.3}Sobre a Demonstração}{162}{section.483}%
+\contentsline {appendix}{\chapternumberline {F}APÊNDICE F -- RESUMO DAS RESPOSTAS AOS FORMULÁRIOS}{163}{appendix.490}%
+\contentsline {section}{\numberline {F.1}Formulário dos Especialistas}{163}{section.491}%
+\contentsline {section}{\numberline {F.2}Formulário da Sessão com Estudantes}{163}{section.497}%
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
-\contentsline {appendix}{\chapternumberline {G}APÊNDICE G -- RESUMO DAS RESPOSTAS AOS FORMULÁRIOS}{164}{appendix.492}%
-\contentsline {section}{\numberline {G.1}Formulário dos Especialistas}{164}{section.493}%
-\contentsline {section}{\numberline {G.2}Formulário da Sessão com Estudantes}{164}{section.499}%
+\contentsline {appendix}{\chapternumberline {A}ANEXO A -- TERMO DE CONSENTIMENTO LIVRE E ESCLARECIDO}{168}{appendix.500}%
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
-\contentsline {appendix}{\chapternumberline {A}ANEXO A -- TERMO DE CONSENTIMENTO LIVRE E ESCLARECIDO}{169}{appendix.502}%
-\setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
-\contentsline {appendix}{\chapternumberline {B}ANEXO B -- TERMO DE ASSENTIMENTO LIVRE E ESCLARECIDO}{170}{appendix.503}%
+\contentsline {appendix}{\chapternumberline {B}ANEXO B -- TERMO DE ASSENTIMENTO LIVRE E ESCLARECIDO}{169}{appendix.501}%
