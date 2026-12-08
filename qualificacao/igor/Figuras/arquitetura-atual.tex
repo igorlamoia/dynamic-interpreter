@@ -1,36 +1,25 @@
-% Fonte: hooks da IDE, terminal/body.tsx e pages/api/submissions/validate.ts.
+% Visão de implantação baseada em docker-compose.yml e no fluxo da IDE.
 \begin{tikzpicture}[
-  box/.style={draw, rounded corners, align=center, text width=11.7cm, inner sep=8pt, font=\small},
-  flow/.style={-{Latex},thick},
-  note/.style={font=\footnotesize,align=center,fill=white,inner sep=3pt}
+  nodebox/.style={draw,rounded corners=2pt,align=center,minimum width=4.0cm,minimum height=1.25cm,inner sep=7pt,font=\small,fill=white},
+  device/.style={draw,thick,rounded corners=3pt,fill=gray!8,inner sep=12pt},
+  link/.style={-{Latex[length=3mm]},thick},
+  label/.style={font=\footnotesize,fill=white,align=center,inner sep=2pt}
 ]
-\node[box,fill=gray!8] (browser) at (0,0) {
-  \textbf{Navegador: IDE e núcleo TypeScript}\\[4pt]
-  Editor + configuração da linguagem\\
-  $\downarrow$\\
-  \texttt{Lexer} $\rightarrow$ \textit{tokens} $\rightarrow$ \texttt{TokenIterator} + \texttt{Emitter}\\
-  $\downarrow$\\
-  Instruções de três endereços $\rightarrow$ \texttt{Interpreter}\\
-  $\updownarrow$\\
-  Terminal e depuração: entrada, saída e estado da execução
-};
-\node[box,fill=gray!8] (next) at (0,-5.8) {
-  \textbf{Servidor Next.js: avaliação de exercícios}\\[4pt]
-  \texttt{POST /api/submissions/validate}\\
-  Reutiliza \texttt{Lexer}, \texttt{TokenIterator} e \texttt{Interpreter}\\
-  Traduz o programa e executa os casos de teste com entrada simulada
-};
-\node[box,fill=gray!8] (api) at (0,-9.4) {
-  \textbf{Serviço FastAPI + SQLAlchemy}\\[4pt]
-  Autenticação; usuários; organizações; linguagens; turmas;\\
-  exercícios; listas; submissões
-};
-\node[box,text width=6cm,fill=gray!8] (db) at (0,-12.1) {
-  \textbf{PostgreSQL}\\Persistência das onze tabelas de domínio
-};
-\draw[flow] (browser.south) -- node[note] {HTTP: código, configuração e identificação do exercício\\Resposta: vereditos dos casos de teste} (next.north);
-\draw[flow] (next.south) -- node[note] {HTTP: consulta de casos de teste e registro da submissão} (api.north);
-\draw[flow] (api.south) -- node[note] {SQL} (db.north);
-\draw[flow] (browser.west) -- ++(-0.8,0) |- (api.west);
-\node[note,rotate=90] at (-7.1,-4.2) {HTTP: gestão de recursos};
+\node[device,minimum width=5.2cm,minimum height=3.4cm] (client) at (-5.2,0) {};
+\node[font=\small\bfseries,anchor=north] at (client.north) {Dispositivo do usuário};
+\node[nodebox] (browser) at (-5.2,-0.25) {Navegador\\IDE e núcleo de tradução TypeScript};
+
+\node[device,minimum width=5.6cm,minimum height=6.1cm] (host) at (1.5,0) {};
+\node[font=\small\bfseries,anchor=north] at (host.north) {Servidor da aplicação};
+\node[nodebox] (next) at (1.5,1.15) {Contêiner Next.js\\páginas e validação de submissões\\com o núcleo TypeScript};
+\node[nodebox] (api) at (1.5,-1.45) {Contêiner FastAPI\\autenticação e recursos persistentes};
+
+\node[device,minimum width=4.8cm,minimum height=3.4cm] (data) at (8.0,0) {};
+\node[font=\small\bfseries,anchor=north] at (data.north) {Nó de dados (DB\_HOST)};
+\node[nodebox,minimum width=3.8cm] (db) at (8.0,-0.25) {PostgreSQL\\dados da plataforma};
+
+\draw[link] (browser.north east) -- node[label,above] {HTTP: páginas e recursos} (next.north west);
+\draw[link] (browser.south east) -- node[label,below,sloped] {HTTP: autenticação e turmas} (api.south west);
+\draw[link] (next.south) -- node[label,right] {HTTP: casos de teste\\e submissões} (api.north);
+\draw[link] (api.east) -- node[label,above] {SQL} (db.west);
 \end{tikzpicture}

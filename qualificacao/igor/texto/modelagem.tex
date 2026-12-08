@@ -1,14 +1,15 @@
 
-Este capítulo reúne os modelos elaborados para a plataforma. A Seção~\ref{sec:casos-de-uso} apresenta o diagrama de casos de uso, a Seção~\ref{sec:arquitetura-plataforma} descreve a arquitetura em camadas e a Seção~\ref{sec:modelo-dados} apresenta o modelo do banco de dados.
+\section{Modelagem da Plataforma}
+\label{cap:modelagem}
 
-\section{Diagrama de Casos de Uso}
+Esta seção reúne os modelos elaborados para a plataforma. A Subseção~\ref{sec:casos-de-uso} apresenta o diagrama de casos de uso, a Subseção~\ref{sec:arquitetura-plataforma} descreve a implantação e a Subseção~\ref{sec:modelo-dados} apresenta o modelo do banco de dados.
+
+\subsection{Diagrama de Casos de Uso}
 \label{sec:casos-de-uso}
 
 Um diagrama de casos de uso mostra um conjunto de casos de uso, os atores e os relacionamentos entre eles. Na UML, esse diagrama é usado para organizar e modelar o comportamento de um sistema tal como ele é percebido de fora, isto é, o que o sistema oferece a quem o utiliza, sem descrever como cada funcionalidade é implementada \cite{booch2006uml}. Cada caso de uso representa uma tarefa que envolve interação com o sistema, e os atores podem ser pessoas ou outros sistemas \cite{sommerville2018}. Neste trabalho, o diagrama serviu para delimitar os fluxos da plataforma e para derivar os requisitos apresentados no Capítulo~\ref{cap:proposta}.
 
-A Figura~\ref{fig:casos-de-uso} apresenta o diagrama da plataforma, com todos os casos de uso e quatro atores. O Visitante usa a plataforma sem conta: pode cadastrar-se, autenticar-se, usar a IDE e criar linguagens personalizadas, mas a linguagem criada fica apenas no armazenamento local do navegador. O Usuário autenticado tem os mesmos recursos da IDE e acrescenta o gerenciamento do perfil, a gravação das linguagens no servidor e o compartilhamento e a importação de linguagens da comunidade. O Aluno e o Professor são especializações do Usuário autenticado: herdam os casos de uso dele e acrescentam, respectivamente, a participação em turmas, com consulta e submissão de exercícios, e a gestão pedagógica de turmas, exercícios e listas.
-
-Os atores correspondem aos papéis gravados no banco de dados (Seção~\ref{sec:modelo-dados}) da seguinte forma. O papel \texttt{STUDENT} corresponde ao Aluno. Os papéis \texttt{TEACHER} e \texttt{ADMIN} correspondem ao Professor, porque a interface oferece ao administrador os mesmos recursos pedagógicos do professor. O papel \texttt{COMMUNITY} corresponde ao Usuário autenticado que não participa de turmas. O papel \texttt{SYSTEM} é interno, não representa uma pessoa usando a plataforma e por isso não aparece no diagrama.
+A Figura~\ref{fig:casos-de-uso} apresenta os fluxos da plataforma e os quatro atores que interagem com ela. Suas ações são explicadas após o diagrama.
 
 \begin{figure}[htbp]
 \centering
@@ -97,7 +98,9 @@ Os atores correspondem aos papéis gravados no banco de dados (Seção~\ref{sec:
 \end{figure}
 \FloatBarrier
 
-\section{Modelagem da Arquitetura da Plataforma}
+O Visitante usa a plataforma sem conta: pode cadastrar-se, autenticar-se, usar a IDE e criar linguagens personalizadas, mas a linguagem criada fica apenas no armazenamento local do navegador. O Usuário autenticado acrescenta o gerenciamento do perfil, a gravação das linguagens no servidor e o compartilhamento e a importação de linguagens da comunidade. O Aluno e o Professor são especializações do Usuário autenticado: herdam os casos de uso dele e acrescentam, respectivamente, a participação em turmas, com consulta e submissão de exercícios, e a gestão pedagógica de turmas, exercícios e listas.
+
+\subsection{Implantação e Organização da Plataforma}
 \label{sec:arquitetura-plataforma}
 
 A organização da plataforma foi concebida sob a ótica da Separação de Responsabilidades defendida por \citeonline{martin_clean}, dividindo o projeto em três responsabilidades principais: o pacote \texttt{compiler}, responsável pelo núcleo do interpretador; o pacote \texttt{ide}, responsável pela camada de apresentação e por toda a interação com o usuário; e o serviço de \textit{back-end}, responsável pela persistência das entidades de domínio do Ambiente Virtual de Aprendizagem. Os pacotes \texttt{compiler} e \texttt{ide} são versionados em um único repositório no formato \textit{monorepo}, viabilizando o consumo direto do compilador como dependência local da IDE, sem qualquer empacotamento intermediário e sem comunicação remota entre as duas camadas. Esse consumo elimina a requisição remota na análise interativa e permite compartilhar a implementação entre navegador e servidor.
@@ -106,11 +109,11 @@ O \textit{front-end} foi implementado com o \textit{framework} Next.js, em sua a
 
 A camada de \textit{back-end} foi implementada em Python sobre o \textit{framework} FastAPI, escolhido pelas características de alto desempenho, validação automática via \textit{Pydantic} e geração automatizada de documentação OpenAPI discutidas por \citeonline{fastapi2026}. A persistência foi sustentada pelo ORM SQLAlchemy assíncrono, com versionamento de \textit{schema} via Alembic, isolando o modelo de dados das regras de negócio em conformidade com os princípios de Arquitetura Limpa apresentados por \citeonline{martin_clean}. Essa separação mantém o modelo de persistência confinado a uma camada própria, de modo que o núcleo de compilação e a interface web não dependam diretamente do banco de dados nem de suas particularidades. Não se trata de minimizar a importância da persistência, mas de restringir seu alcance: mudanças no esquema ou no mecanismo de armazenamento não devem propagar-se para as regras de tradução nem para a camada de apresentação.
 
-O fluxo geral da Figura~\ref{fig:arquitetura-plataforma} distingue dois ambientes de execução. No navegador, os \textit{hooks} \texttt{useLexerAnalyse} e \texttt{useIntermediatorCode} e o terminal instanciam o núcleo diretamente para analisar, traduzir e executar o programa do editor. No servidor Node.js do Next.js, a rota \texttt{/api/submissions/validate} reutiliza as mesmas classes para avaliar soluções de exercícios. O serviço FastAPI fornece autenticação e recursos persistentes. Após o carregamento da aplicação, os recursos locais não exigem uma chamada a esse serviço para cada análise; isso não equivale a garantir o carregamento inicial da plataforma sem conexão.
+O diagrama de implantação da Figura~\ref{fig:arquitetura-plataforma} situa a execução em quatro nós. No dispositivo do usuário, o navegador executa a IDE e o núcleo TypeScript para analisar e interpretar o programa do editor. No servidor da aplicação, o \texttt{docker-compose.yml} define um contêiner Next.js, que também reutiliza o núcleo na validação de submissões, e um contêiner FastAPI, responsável pela autenticação e pelos recursos persistentes. O serviço FastAPI consulta o PostgreSQL no endereço configurado por \texttt{DB\_HOST}; a configuração não determina, por si só, se o banco está no mesmo servidor físico. Após o carregamento da aplicação, as análises locais não exigem uma chamada ao serviço para cada execução; isso não garante o carregamento inicial da plataforma sem conexão.
 
 \begin{figure}[htbp]
     \centering
-    \caption[Arquitetura da plataforma.]{Arquitetura da plataforma: camadas, módulos internos e fluxos de comunicação.}
+    \caption[Implantação da plataforma.]{Diagrama de implantação da plataforma: nós de execução e comunicação.}
     \label{fig:arquitetura-plataforma}
     \resizebox{\linewidth}{!}{\input{Figuras/arquitetura-atual.tex}}
     \legend{Fonte: Elaborado pelo autor.}
@@ -120,10 +123,10 @@ A organização interna do código da IDE seguiu a topologia clássica de aplica
 
 Cabe explicitar quais padrões de projeto foram efetivamente empregados nessa organização. Na camada de apresentação, adota-se o padrão \textit{Provider} da biblioteca React: cada preocupação transversal da aplicação (autenticação, editor, customização da linguagem, terminal, tema, notificações e erros de execução) é isolada em um \textit{context} próprio, sob o diretório \texttt{contexts}, que expõe estado e operações aos componentes descendentes sem exigir a propagação manual de propriedades. Os \textit{hooks} personalizados, por sua vez, operam como fachadas sobre esses \textit{contexts} e sobre o pacote \texttt{compiler}, oferecendo aos componentes uma interface reduzida e estável, independente da forma como o núcleo de tradução é instanciado. A organização interna do núcleo de tradução é detalhada no trabalho complementar; neste texto, o foco recai nos contratos consumidos pelos componentes da IDE.
 
-\section{Modelo de Dados}
+\subsection{Modelo de Dados}
 \label{sec:modelo-dados}
 
-As atividades, os dados dos alunos e as linguagens personalizadas ficam em um banco de dados relacional PostgreSQL, acessado apenas pelo serviço de \textit{back-end}. As tabelas são definidas pelos modelos do ORM SQLAlchemy, e o esquema é versionado por migrações do Alembic. A Figura~\ref{fig:esquema-banco} mostra as onze tabelas de domínio e as referências entre elas. Para que o diagrama caiba na página, cada tabela exibe só a chave primária, as chaves estrangeiras e os campos únicos; os demais atributos aparecem resumidos na última linha e são descritos a seguir.
+As atividades, os dados dos alunos e as linguagens personalizadas ficam em um banco de dados relacional PostgreSQL, acessado apenas pelo serviço de \textit{back-end}. As tabelas são definidas pelos modelos do ORM SQLAlchemy, e o esquema é versionado por migrações do Alembic. A Figura~\ref{fig:esquema-banco} mostra as onze tabelas de domínio, os tipos dos campos exibidos e as referências entre elas. Para manter o diagrama legível, os demais atributos aparecem resumidos; sua função é descrita a seguir e o dicionário completo está no trabalho complementar.
 
 \begin{figure}[htbp]
     \centering

@@ -1,5 +1,8 @@
 
-Este capítulo apresenta a solução desenvolvida neste trabalho, uma plataforma educacional web em que o estudante personaliza a linguagem de programação com que aprende. São descritos os elementos da linguagem que o usuário pode redefinir e os requisitos funcionais e não funcionais que orientaram a implementação. Os modelos da solução estão no Capítulo~\ref{cap:modelagem}, e as etapas seguidas para construí-la e avaliá-la, no Capítulo~\ref{cap:metodologia}.
+Este capítulo apresenta a solução desenvolvida: uma plataforma educacional web em que o usuário pode personalizar a linguagem de programação. A Seção~\ref{sec:escopo-requisitos} descreve as opções de configuração e os requisitos; a Seção~\ref{cap:modelagem} reúne os modelos da plataforma; e a Seção~\ref{cap:desenvolvimento} relata a implementação da IDE. As etapas do trabalho foram apresentadas no Capítulo~\ref{cap:metodologia}, e os resultados dos testes estão no Capítulo~\ref{cap:testes}.
+
+\section{Escopo e Requisitos}
+\label{sec:escopo-requisitos}
 
 A plataforma reúne um editor de código, o núcleo de tradução da linguagem e um ambiente virtual de aprendizagem, e permite ao estudante personalizar a própria linguagem. O usuário pode redefinir o vocabulário das palavras-chave, escolher os delimitadores de bloco que melhor representem sua noção de escopo, substituir operadores lógicos e relacionais por palavras, reescrever os literais booleanos no idioma de sua preferência e ajustar as regras de finalização de instrução. Cada uma dessas opções responde, em alguma medida, a uma fonte conhecida de atrito sintático no primeiro contato com linguagens consolidadas no mercado, e a integração desses recursos na interface é o recorte proposto. A Tabela~\ref{tab:elementos-configuraveis} detalha cada elemento, com a forma canônica herdada da família C, um exemplo de personalização e as restrições que a plataforma verifica no momento da configuração. Essas restrições foram levantadas no próprio código da plataforma: nas funções de validação do módulo \texttt{config.ts}, do pacote \texttt{compiler}, e nos validadores do assistente de personalização, no pacote \texttt{ide}.
 
@@ -34,9 +37,9 @@ A plataforma reúne um editor de código, o núcleo de tradução da linguagem e
     \legend{Fonte: Elaborado pelo autor.}
 \end{table}
 
-Além das substituições lexicais, a configuração \texttt{GrammarConfig} seleciona alternativas de análise e execução: terminador obrigatório ou opcional por fim de linha; blocos delimitados ou por indentação; modo tipado ou não tipado; e arranjos fixos ou dinâmicos. Essas variantes são combinadas pelo módulo \texttt{compiler-config.ts}; não são novas produções fornecidas pelo usuário. No modo por indentação, delimitadores textuais deixam de ser o mecanismo de delimitação de blocos.
+Além das substituições lexicais, a configuração \texttt{GrammarConfig} seleciona alternativas de análise e execução: terminador obrigatório ou opcional por fim de linha; blocos delimitados ou por indentação; modo com declaração explícita de tipos ou modo sem essa declaração; e arranjos fixos ou dinâmicos. Essas variantes são combinadas pelo módulo \texttt{compiler-config.ts}; não são novas produções fornecidas pelo usuário. A escolha do modo de tipagem altera a forma das declarações e as verificações correspondentes, mas os valores continuam tendo tipos durante a execução e algumas conversões implícitas são admitidas, como detalhado na Seção~\ref{sec:terminal-feedback}. No modo por indentação, delimitadores textuais deixam de ser o mecanismo de delimitação de blocos.
 
-Os requisitos que orientaram a construção da plataforma foram consolidados a partir dos casos de uso representados na Figura~\ref{fig:casos-de-uso}, no Capítulo~\ref{cap:modelagem}. A Tabela~\ref{tab:requisitos-funcionais} relaciona os requisitos funcionais, isto é, o que o sistema faz; a Tabela~\ref{tab:requisitos-nao-funcionais}, os requisitos não funcionais, que estabelecem as qualidades esperadas da solução e os critérios sob os quais ela foi verificada.
+Os requisitos que orientaram a construção da plataforma foram consolidados a partir dos casos de uso representados na Figura~\ref{fig:casos-de-uso}, na Subseção~\ref{sec:casos-de-uso}. A Tabela~\ref{tab:requisitos-funcionais} relaciona os requisitos funcionais, isto é, o que o sistema faz; a Tabela~\ref{tab:requisitos-nao-funcionais}, os requisitos não funcionais, que estabelecem as qualidades esperadas da solução e os critérios sob os quais ela foi verificada.
 
 \begin{table}[htbp]
     \centering
@@ -124,4 +127,4 @@ Os requisitos que orientaram a construção da plataforma foram consolidados a p
     \legend{Fonte: Elaborado pelo autor.}
 \end{table}
 
-O capítulo seguinte classifica a pesquisa e apresenta os materiais, as ferramentas e as etapas usados para construir e avaliar a solução descrita aqui.
+Os requisitos das tabelas anteriores orientaram a modelagem e a implementação apresentadas nas próximas seções.

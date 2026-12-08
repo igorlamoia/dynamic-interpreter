@@ -726,7 +726,7 @@
 
  \begin{minipage}[c]{13cm}
  \begin{flushleft}
-\footnotesize Elaboração da ficha catalográfica pela bibliotecária Luzia Adriana Damasceno, CRB 6º 2305 / UFCI-MG, Campus Leopoldina.
+\footnotesize Elaboração da ficha catalográfica pela bibliotecária Luzia Adriana Damasceno, CRB 6º 2305 / UFCIMG, Campus Leopoldina.
  \end{flushleft}
 
  \end{minipage}
@@ -820,7 +820,7 @@ ciente dos:
  \item Artigos 297 a 299 do Código Penal;
  \item Decreto-Lei n 2.848 de 7 de dezembro de 1940;
  \item Lei no 9.610, de 19 de fevereiro de 1998, sobre os Direitos Autorais;
- \item Regulamento Disciplinar Discente da UFCI-MG;
+ \item Regulamento Disciplinar Discente da UFCIMG;
  \item E que plágio consiste na reprodução de obra alheia e submissão dela como trabalho próprio ou na inclusão, em trabalho próprio, de ideias, textos, tabelas ou ilustrações (quadros, figuras, gráficos, fotografias, retratos, lâminas, desenhos, organogramas, fluxogramas, plantas, mapas e outros) transcritos de obras de terceiros sem a devida e correta citação da referência.
 \end{itemize}
 

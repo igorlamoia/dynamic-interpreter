@@ -1,65 +1,68 @@
-This is BibTeX, Version 0.99d (TeX Live 2023)
+This is BibTeX, Version 0.99e
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: TCC_Template.aux
+Reallocating 'name_of_file' (item size: 1) to 16 items.
+Reallocating 'name_of_file' (item size: 1) to 16 items.
+Reallocating 'name_of_file' (item size: 1) to 12 items.
 The style file: abntex2-alf.bst
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated wiz_functions (elt_size=4) to 9000 items from 6000.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'wiz_functions' (item size: 4) to 6000 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'wiz_functions' (item size: 4) to 9000 items.
 Database file #1: abntex2-options.bib
 Database file #2: referencias.bib
-Reallocated singl_function (elt_size=4) to 100 items from 50.
-Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
-Reallocated global_strs (elt_size=200001) to 20 items from 10.
-Reallocated glb_str_end (elt_size=4) to 20 items from 10.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'glb_str_end' (item size: 4) to 20 items.
+Reallocating 'glb_str_ptr' (item size: 4) to 20 items.
+Reallocating 'global_strs' (item size: 1) to 4000000 items.
 +---------------------------------------------------------+
 | Estilo bibliográfico abntex2-alf.bst versão v-1.9.7           |
 | Em caso de dúvidas ou problemas com este estilo procure |
 | http://www.abntex.net.br/                               |
 +---------------------------------------------------------+
-You've used 55 entries,
+You've used 56 entries,
             6714 wiz_defined-function locations,
-            1475 strings with 16849 characters,
-and the built_in function-call counts, 61417 in all, are:
-= -- 6526
-> -- 1336
-< -- 1180
-+ -- 1682
-- -- 411
-* -- 3881
-:= -- 7783
-add.period$ -- 223
-call.type$ -- 55
-change.case$ -- 474
-chr.to.int$ -- 99
-cite$ -- 52
-duplicate$ -- 5280
-empty$ -- 3329
-format.name$ -- 1966
-if$ -- 13043
+            1479 strings with 16952 characters,
+and the built_in function-call counts, 62792 in all, are:
+= -- 6695
+> -- 1351
+< -- 1221
++ -- 1728
+- -- 416
+* -- 3959
+:= -- 7955
+add.period$ -- 228
+call.type$ -- 56
+change.case$ -- 480
+chr.to.int$ -- 100
+cite$ -- 53
+duplicate$ -- 5428
+empty$ -- 3387
+format.name$ -- 1989
+if$ -- 13313
 int.to.chr$ -- 2
 int.to.str$ -- 1
-missing$ -- 977
-newline$ -- 249
-num.names$ -- 261
-pop$ -- 1223
+missing$ -- 993
+newline$ -- 254
+num.names$ -- 266
+pop$ -- 1242
 preamble$ -- 2
-purify$ -- 194
+purify$ -- 197
 quote$ -- 0
-skip$ -- 5574
+skip$ -- 5728
 stack$ -- 1
-substring$ -- 2397
-swap$ -- 1999
-text.length$ -- 46
+substring$ -- 2456
+swap$ -- 2051
+text.length$ -- 47
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 3
 warning$ -- 0
-while$ -- 363
+while$ -- 370
 width$ -- 0
-write$ -- 805
+write$ -- 820

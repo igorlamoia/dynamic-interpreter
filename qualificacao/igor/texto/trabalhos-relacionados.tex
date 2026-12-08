@@ -9,21 +9,13 @@ Reúnem-se aqui as ferramentas cujo público-alvo é o estudante em primeiro con
 
 \subsection{Portugol Studio e Portugol Webstudio}
 
-Criado pelo Laboratório de Inovação Tecnológica na Educação (LITE) da Universidade do Vale do Itajaí (UNIVALI), o Portugol Studio é um ambiente de desenvolvimento integrado de código aberto, originalmente para instalação local. A tela reproduz a organização de uma IDE profissional, com editor central, painel de saída e área de inspeção, de modo que a familiaridade adquirida pelo estudante possa ser transferida a ferramentas de mercado \cite{univali2026}. O Portugol Webstudio é outro projeto, inspirado no Portugol Studio, que oferece uma IDE \textit{online} para Portugol, com execução no navegador \cite{webstudio2026}. A Figura~\ref{fig:portugol-studio} reproduz a imagem de divulgação do Portugol Studio, e a Figura~\ref{fig:portugol-webstudio} mostra um exemplo aberto no editor do Portugol Webstudio.
+Criado pelo Laboratório de Inovação Tecnológica na Educação (LITE) da Universidade do Vale do Itajaí (UNIVALI), o Portugol Studio é um ambiente de desenvolvimento integrado de código aberto, originalmente para instalação local. A tela reproduz a organização de uma IDE profissional, com editor central, painel de saída e área de inspeção, de modo que a familiaridade adquirida pelo estudante possa ser transferida a ferramentas de mercado \cite{univali2026}. O Portugol Webstudio é outro projeto, inspirado no Portugol Studio, que oferece uma IDE \textit{online} para Portugol, com execução no navegador \cite{webstudio2026}. A Figura~\ref{fig:portugol-webstudio} mostra um exemplo aberto no editor do Portugol Webstudio.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.9\textwidth,height=0.3\textheight,keepaspectratio]{Ferramentas/portugol-studio.png}
-    \caption{Portugol Studio em imagem de divulgação do projeto.}
-    \label{fig:portugol-studio}
-    \legend{Fonte: \citeonline{univali2026}.}
-\end{figure}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.9\textwidth,height=0.3\textheight,keepaspectratio]{Ferramentas/portugol-webstudio.png}
     \caption{Exemplo ``Lendo Valores'' aberto no editor do Portugol Webstudio.}
     \label{fig:portugol-webstudio}
+    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{Ferramentas/portugol-webstudio.png}
     \legend{Fonte: captura de tela feita pelo autor em \url{https://portugol.dev}, em 22 nov. 2026.}
 \end{figure}
 
@@ -36,14 +28,14 @@ O ecossistema Quorum disponibiliza o Quorum Studio, IDE concebida desde o iníci
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.9\textwidth,height=0.3\textheight,keepaspectratio]{Ferramentas/quorum.png}
     \caption{Atividade prática no site da linguagem Quorum, com o editor em blocos.}
     \label{fig:quorum}
+    \includegraphics[width=0.9\textwidth,height=0.3\textheight,keepaspectratio]{Ferramentas/quorum.png}
     \legend{Fonte: captura de tela feita pelo autor a partir de \citeonline{quorum2025}, em 22 nov. 2026.}
 \end{figure}
 
 
-O traço distintivo do projeto é submeter as decisões de sintaxe e de semântica a verificação empírica, em vez de herdá-las por imitação ou familiaridade histórica. Os experimentos de \citeonline{stefik2013} compararam linguagens de mercado a uma linguagem de controle cujas palavras-chave foram geradas aleatoriamente, recurso que isolou o efeito da forma sintática sobre o desempenho de novatos. Os resultados mostram que escolhas sintáticas podem afetar o desempenho de iniciantes, sem autorizar a generalização de que toda substituição de símbolo por palavra reduza erros \cite{stefik2013}. Na interação, a acessibilidade orienta o projeto, e o ecossistema estende o resultado dos programas a saídas em áudio, gráficos e robótica, de modo que o estudante possa perceber o efeito do programa sem depender só da leitura visual de texto \cite{quorum2025,ladner2019}.
+No projeto Quorum, a expressão \textit{baseada em evidências} significa examinar escolhas de linguagem por estudos com pessoas que aprendem a programar. \citeonline{stefik2013} reuniram avaliações da intuição de palavras e símbolos e experimentos em que iniciantes escreveram programas com sintaxes diferentes. Entre as condições havia linguagens conhecidas e uma linguagem de controle com palavras-chave geradas aleatoriamente; a comparação das taxas de acerto permitiu investigar se uma forma sintática facilitava a tarefa. Esses resultados sustentam que certas escolhas sintáticas afetam o desempenho de iniciantes, mas não mostram que qualquer palavra no lugar de um símbolo seja melhor nem demonstram, por si, o efeito de toda decisão semântica do Quorum \cite{stefik2013}. A página do projeto reúne também estudos sobre outros aspectos de uso da linguagem \cite{quorumevidence2026}. Na interação, a acessibilidade orienta o projeto, e o ecossistema estende o resultado dos programas a saídas em áudio, gráficos e robótica, de modo que o estudante possa perceber o efeito do programa sem depender só da leitura visual de texto \cite{quorum2025,ladner2019}.
 
 \subsection{Beecrowd: Prática de Algoritmos e Avaliação Automatizada}
 
@@ -51,9 +43,9 @@ Antes denominada URI Online Judge, a Beecrowd é uma plataforma inteiramente web
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.9\textwidth,height=0.3\textheight,keepaspectratio]{Ferramentas/beecrowd.png}
     \caption{Página de categorias de problemas da Beecrowd.}
     \label{fig:beecrowd}
+    \includegraphics[width=0.9\textwidth,height=0.3\textheight,keepaspectratio]{Ferramentas/beecrowd.png}
     \legend{Fonte: captura de tela feita pelo autor a partir de \citeonline{beecrowd2026faq}, em 23 nov. 2026.}
 \end{figure}
 
@@ -66,9 +58,9 @@ Reúnem-se aqui as iniciativas voltadas ao ensino da construção de tradutores.
 
 \subsection{Laila: Gerador de Analisadores Léxicos e Sintáticos \textit{Online}}
 
-A Laila oferece um ambiente de desenvolvimento executado no navegador, construído em JavaScript com o \textit{framework} VueJS e apoiado na biblioteca CodeMirror, responsável pelo destaque de sintaxe e pela sinalização \textit{inline} de inconsistências. O \textit{back-end} é uma API REST (\textit{Representational State Transfer}) em Python que coordena a execução dos geradores FLEX e Bison no servidor. Essa escolha responde a um problema concreto da disciplina: a instalação coordenada desses geradores junto a uma versão compatível do GCC (\textit{GNU Compiler Collection}) consome parte significativa da carga horária de laboratório, sobretudo em sistemas operacionais que não derivam do Linux \cite{ladgelson2021}.
+A Laila oferece um ambiente de desenvolvimento executado no navegador, construído em JavaScript com o \textit{framework} VueJS e apoiado na biblioteca CodeMirror, responsável pelo destaque de sintaxe e pela sinalização \textit{inline} de inconsistências. O \textit{back-end} é uma API REST (\textit{Representational State Transfer}) em Python que coordena a execução dos geradores FLEX e Bison no servidor. Essa escolha responde a um problema das aulas práticas da disciplina de Compiladores do Instituto Federal do Ceará (IFCE), Campus Aracati: a instalação coordenada desses geradores junto a uma versão compatível do GCC (\textit{GNU Compiler Collection}) consome parte significativa da carga horária de laboratório, sobretudo em sistemas operacionais que não derivam do Linux \cite{ladgelson2021}.
 
-Com a ferramenta, o estudante especifica gramáticas, redige analisadores léxicos e sintáticos e executa os experimentos sem dependência local, e o tempo de aula se concentra no objeto de estudo em vez da configuração do ambiente. O servidor captura comportamentos anômalos, como laços infinitos ou erros de compilação, e devolve os diagnósticos ao cliente, de modo que a interação se organiza em um ciclo curto entre edição, submissão e retorno do resultado. O estudo relatado reúne 17 respostas de alunos e ex-alunos da disciplina de Compiladores do Instituto Federal do Ceará (IFCE), Campus Aracati, com percepções favoráveis sobre o uso da ferramenta; esses relatos não constituem uma medida controlada de ganho de aprendizagem \cite{ladgelson2021}.
+Com a ferramenta, o estudante especifica gramáticas, redige analisadores léxicos e sintáticos e executa os experimentos sem dependência local, e o tempo de aula se concentra no objeto de estudo em vez da configuração do ambiente. O servidor captura comportamentos anômalos, como laços infinitos ou erros de compilação, e devolve os diagnósticos ao cliente, de modo que a interação se organiza em um ciclo curto entre edição, submissão e retorno do resultado. O estudo relatado reúne 17 respostas de alunos e ex-alunos dessa disciplina, com percepções favoráveis sobre o uso da ferramenta; esses relatos não constituem uma medida controlada de ganho de aprendizagem \cite{ladgelson2021}.
 
 \subsection{\textit{chibicc}: Abordagem Incremental para o Ensino de Compiladores}
 
@@ -76,9 +68,9 @@ O \textit{chibicc} é o caso mais distante das demais ferramentas quanto à inte
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.9\textwidth,height=0.3\textheight,keepaspectratio]{Ferramentas/chibicc.png}
     \caption{Repositório do \textit{chibicc}.}
     \label{fig:chibicc}
+    \includegraphics[width=0.9\textwidth,height=0.3\textheight,keepaspectratio]{Ferramentas/chibicc.png}
     \legend{Fonte: captura de tela feita pelo autor a partir de \citeonline{ueyama2020}, em 22 nov. 2026.}
 \end{figure}
 
@@ -139,8 +131,6 @@ Diante das ferramentas de iniciação, o diferencial da plataforma é permitir q
 \begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.19\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.265\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.265\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.265\linewidth-2\tabcolsep\relax}|}
 \hline
 \centering\arraybackslash\textbf{Recurso} & \centering\arraybackslash\textbf{Laila} & \centering\arraybackslash\textbf{\textit{chibicc}} & \centering\arraybackslash\textbf{Plataforma proposta} \\
-\hline
-Público & Estudantes da disciplina de Compiladores & Estudantes de construção de compiladores & Iniciantes em programação \\
 \hline
 Interface própria & IDE web com VueJS e CodeMirror & Não; repositório de código-fonte & IDE web com editor, terminal e sistema de arquivos \\
 \hline

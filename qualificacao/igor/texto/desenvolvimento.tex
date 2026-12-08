@@ -1,13 +1,16 @@
-Este capítulo descreve como a plataforma foi construída a partir da arquitetura apresentada no Capítulo~\ref{cap:modelagem}. A Seção~\ref{sec:interpretador-nucleo} situa o interpretador, desenvolvido em conjunto com o trabalho complementar. As Seções~\ref{sec:customizacao-dinamica} a~\ref{sec:sistema-correcao} tratam da customização da linguagem, da edição de código, da execução das análises a partir da IDE, do terminal e do sistema de correção automatizada. A Seção~\ref{sec:acessibilidade-responsividade} reúne acessibilidade, responsividade e internacionalização, a Seção~\ref{sec:orientacao-usuario} descreve os recursos de orientação ao usuário e a Seção~\ref{sec:telas-plataforma} apresenta as telas da plataforma na ordem dos requisitos funcionais. Os testes estão no Capítulo~\ref{cap:testes}.
+\section{Implementação da IDE}
+\label{cap:desenvolvimento}
 
-\section{Interpretador}
+Esta seção descreve a implementação da interface e sua integração com o núcleo de tradução. A Subseção~\ref{sec:interpretador-nucleo} delimita o papel do núcleo compartilhado; as Subseções~\ref{sec:customizacao-dinamica} a~\ref{sec:sistema-correcao} tratam do assistente, da edição, das análises apresentadas na IDE, do terminal e da correção automatizada. A Subseção~\ref{sec:acessibilidade-responsividade} reúne acessibilidade, responsividade e internacionalização; a Subseção~\ref{sec:orientacao-usuario} descreve os recursos de ajuda. Os testes são apresentados no Capítulo~\ref{cap:testes}.
+
+\subsection{Interpretador}
 \label{sec:interpretador-nucleo}
 
 O interpretador constitui o núcleo de tradução comum a este projeto e foi desenvolvido de forma colaborativa pelos dois autores, Victor de Souza Vilela da Silva e Igor Lamoia Queiroz, conforme a divisão de responsabilidades registrada no Apêndice~\ref{ap:plano}. Implementado em TypeScript e consumido pela IDE como dependência local, conforme descrito na Seção~\ref{sec:arquitetura-plataforma}, o núcleo encadeia as fases de análise léxica, análise sintática, geração de código intermediário em três endereços e execução pelo interpretador, recebendo dinamicamente a configuração da linguagem definida pelo usuário (palavras-chave, operadores em forma de palavra, literais booleanos, delimitadores de bloco e terminador de instrução).
 
 Por se tratar da base técnica compartilhada entre os dois textos, o detalhamento interno de cada fase do núcleo, incluindo as estratégias de varredura léxica, a análise sintática por descida recursiva, a geração de código de três endereços e o funcionamento do interpretador, é objeto do trabalho complementar de autoria de Victor de Souza Vilela da Silva. Este texto concentra-se na forma como a IDE aciona e integra esse núcleo, detalhada nas seções seguintes.
 
-\section{Customização Dinâmica de \textit{Tokens} e Sintaxe}
+\subsection{Customização de \textit{Tokens} e Sintaxe}
 \label{sec:customizacao-dinamica}
 
 A funcionalidade central da plataforma, que consiste na possibilidade de o usuário personalizar dinamicamente a sintaxe e o vocabulário da linguagem, foi materializada em um conjunto coordenado de componentes, \textit{contexts} e utilitários. O elemento central dessa funcionalidade é o \texttt{KeywordContext}, um \textit{context} do React que mantém, em memória e na camada de armazenamento local do navegador, o estado completo da customização ativa, incluindo o mapeamento de palavras-chave personalizadas, os operadores em forma de palavra, os literais booleanos, os delimitadores de bloco e o terminador de instrução.
@@ -137,7 +140,7 @@ export function buildDelimiterSnippet(
 \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
-A pré-visualização permite inspecionar a escrita resultante antes de salvar a configuração. A avaliação desse recurso pelo painel de especialistas é apresentada na Seção~\ref{sec:resultado-assistente}.
+A pré-visualização permite inspecionar a escrita resultante antes de salvar a configuração. A avaliação desse recurso pelo painel de participantes é apresentada na Seção~\ref{sec:resultado-assistente}.
 
 A validação das customizações é centralizada em um conjunto de funções utilitárias dedicadas, hospedadas no diretório \texttt{contexts/keyword/keyword-validator.ts}. A função \texttt{validateCustomKeyword} garante que palavras-chave personalizadas atendam às restrições léxicas elementares e não colidam entre si; \texttt{validateBlockDelimiters} verifica a consistência dos delimitadores de bloco. Toda a verificação ocorre de forma preventiva, no momento da alteração pelo usuário, impedindo que configurações inválidas sejam persistidas ou propagadas ao analisador léxico, em conformidade com os princípios de detecção precoce de erros discutidos por \citeonline{cooper2012}.
 
@@ -180,7 +183,7 @@ export function validateBlockDelimiters(
 \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
-\subsection{Linguagens predefinidas e identidade da configuração}
+\subsubsection{Linguagens predefinidas e identidade da configuração}
 
 A IDE oferece quatro linguagens prontas no seletor, definidas em \texttt{lib/default-languages.ts}: Portugol, Python-like, C-like e Ruby-like. Portugol é a configuração inicial quando não há uma configuração salva aplicável. Essas opções combinam vocabulário e modos já implementados no núcleo; seus nomes indicam inspiração sintática, sem equivalência com as linguagens de propósito geral. A Tabela~\ref{tab:linguagens-predefinidas} resume os modos escolhidos por cada opção.
 
@@ -202,10 +205,6 @@ Ruby-like & \texttt{do}/\texttt{end} & Sem declaração explícita de tipo; arra
 \end{table}
 
 O \textit{hook} \texttt{useLanguageChoices} reúne essas quatro opções com as linguagens locais do visitante ou com o acervo remoto do usuário autenticado. Selecionar uma opção predefinida aplica sua configuração e grava a escolha no armazenamento local, sem criar uma linguagem no banco. Para uma linguagem remota, o \textit{hook} recupera o detalhe e solicita a atualização da linguagem ativa pela API. As predefinições do seletor são distintas dos pontos de partida do assistente, definidos em \texttt{wizard-model.ts}, que incluem também as opções livre e inspirada no vocabulário mineiro.
-
-Nas declarações sem tipo explícito, as palavras canônicas são \texttt{variable}, que declara uma variável, e \texttt{function}, que declara uma função. Versões anteriores da configuração usavam como palavras canônicas \texttt{variavel} e \texttt{funcao}, que designam os mesmos dois elementos. Neste texto, portanto, \texttt{variavel} equivale a \texttt{variable}, e \texttt{funcao} equivale a \texttt{function}. Os termos em português continuam disponíveis como personalizações, e a predefinição Portugol os utiliza; a normalização de configurações armazenadas reconhece as chaves antigas e as converte para as atuais, preservando os lexemas escolhidos. O reconhecimento de identificadores e a validação dos nomes personalizados passaram a admitir também \texttt{ç} e \texttt{Ç}, além das letras latinas sem acento e do sublinhado; dígitos são aceitos após o primeiro caractere. Isso não corresponde a aceitar qualquer caractere Unicode.
-
-O assistente mantém nome e descrição nos campos \texttt{name} e \texttt{description}. A edição de uma linguagem existente usa a rota \texttt{/language-creator/[id]}, cujo carregamento inicial ocorre no servidor por \texttt{getServerSideProps}: o identificador é validado, a credencial do \textit{cookie} é encaminhada à API e os dados retornados inicializam o formulário. A criação sem identificador continua disponível sem autenticação, com persistência local. Essa distinção evita tratar a edição remota como uma simples reabertura de um rascunho local.
 
 A persistência da customização foi modelada em duas camadas complementares. As configurações ativas no editor são salvas localmente, no \textit{localStorage} do navegador, por meio do utilitário \texttt{keyword-language-storage}, garantindo que o estado da personalização sobreviva ao recarregamento da página e à navegação entre rotas da aplicação. Linguagens nomeadas e exportadas pelo usuário, por sua vez, são persistidas no \textit{back-end} via API, viabilizando o compartilhamento entre dispositivos e a vinculação de linguagens específicas a exercícios oferecidos pelo professor. O utilitário \texttt{language-creator-navigation} orquestra as transições entre as etapas de criação, gravação e ativação de linguagens, mantendo coesão entre o estado em memória, o estado no \textit{localStorage} e o estado remoto.
 
@@ -235,7 +234,7 @@ export function updateJavaMMKeywords(
 \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
-\section{Edição de Código e Sistema de Arquivos Virtual}
+\subsection{Edição de Código e Sistema de Arquivos Virtual}
 \label{sec:edicao-codigo}
 
 A experiência de edição foi construída em torno do \textit{Microsoft Monaco Editor}, o mesmo motor de edição utilizado pelo Visual Studio Code, integrado à aplicação por meio do pacote \texttt{@monaco-editor/loader}. A linguagem personalizada do projeto foi registrada sob o identificador \texttt{java--}, e dois temas próprios, \texttt{editor-glass-dark} e \texttt{editor-glass-light}, foram modelados a partir do módulo \texttt{EditorThemes.ts} para harmonizar visualmente o editor com o restante da identidade da plataforma, em ambas as variações de tema claro e escuro.
@@ -250,13 +249,13 @@ A Figura~\ref{fig:ide-execucao} mostra a IDE na área de resolução de exercíc
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{IDE/execucao_terminal.png}
     \caption{IDE com a linguagem Didática em Português ativa e o terminal após uma execução.}
     \label{fig:ide-execucao}
+    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{IDE/execucao_terminal.png}
     \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
-\section{Execução das Análises Léxica e Sintática a partir da IDE}
+\subsection{Execução das Análises Léxica e Sintática a partir da IDE}
 \label{sec:execucao-analises}
 
 A invocação das análises do compilador a partir da IDE foi modelada por meio de \textit{hooks} dedicados que encapsulam toda a interação entre a camada de interface e o núcleo de tradução. Diferentemente da estratégia adotada por ferramentas como a plataforma Laila, discutida no Capítulo~\ref{cap:trabalhos-relacionados}, na qual o código submetido pelo usuário é encaminhado a um serviço remoto para processamento, neste trabalho a execução das análises foi modelada inteiramente no navegador, sem intermediação de rotas HTTP. Essa decisão arquitetural foi viabilizada pela organização \textit{monorepo} descrita na Seção~\ref{sec:arquitetura-plataforma}, que permite à IDE consumir o pacote \texttt{compiler} como dependência local e instanciar suas classes diretamente no contexto de execução do cliente.
@@ -269,7 +268,7 @@ A Figura~\ref{lst:run-lexer} evidencia essa instanciação direta. Observa-se a 
 \centering
 \caption{Função \texttt{runLexerAnalyse}, que instancia o lexer diretamente no cliente.}
 \label{lst:run-lexer}
-\begin{lstlisting}[language=typescript]
+\begin{lstlisting}[language=typescript,basicstyle=\ttfamily\scriptsize\linespread{1}\selectfont]
 import { Lexer } from "@ts-compilator-for-java/compiler/src/lexer";
 
 async function runLexerAnalyse(
@@ -315,13 +314,13 @@ A Figura~\ref{fig:ide-analise-lexica} mostra o início da sequência de \textit{
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.36\textheight,keepaspectratio]{IDE/analise_lexica.png}
     \caption{Sequência de \textit{tokens} gerada para um programa escrito em Didática em Português.}
     \label{fig:ide-analise-lexica}
+    \includegraphics[width=\textwidth,height=0.36\textheight,keepaspectratio]{IDE/analise_lexica.png}
     \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
-\section{Execução do Código Intermediário e \textit{Feedback} no Terminal}
+\subsection{Execução do Código Intermediário e \textit{Feedback} no Terminal}
 \label{sec:terminal-feedback}
 
 O componente \texttt{terminal}, hospedado em \texttt{components/terminal}, foi modelado como o canal primário de \textit{feedback} interativo entre o programa em execução e o usuário. Sua arquitetura interna é composta por três peças: o componente \texttt{body}, que renderiza o histórico de saídas e o prompt de entrada; o componente \texttt{header}, que apresenta os controles de execução e o estado corrente; e o \textit{hook} \texttt{useKeyboardShortcuts}, que mapeia atalhos teclados às operações de limpeza, foco e interrupção da execução. O terminal é controlado pelo \texttt{TerminalContext}, responsável por gerenciar seu estado de abertura, fechamento e visibilidade na composição da tela.
@@ -330,15 +329,17 @@ A execução dos programas foi modelada de modo que as operações \texttt{print
 
 Na depuração, a função \texttt{appendOutputLines} acumula os fragmentos de saída mantendo o estado da linha aberta. Fragmentos sem quebra de linha são concatenados, enquanto as sequências de fim de linha são normalizadas. Assim, a chegada de um novo fragmento durante um passo de execução não cria, por si só, uma linha adicional no terminal.
 
-O núcleo compartilhado também passou a oferecer igualdade estrita (\texttt{===}) e expressão condicional ternária (\texttt{condicao ? valorA : valorB}). Incompatibilidades de atribuição e retorno podem gerar aviso na análise e erro durante a execução. A interface consome esses diagnósticos pelos mesmos canais de avisos e erros usados pelas demais construções. A igualdade estrita e os símbolos do ternário não integram os campos de operadores em forma de palavra do assistente atual.
+O núcleo compartilhado também passou a oferecer igualdade estrita (\texttt{===}) e expressão condicional ternária (\texttt{condicao ? valorA : valorB}). A igualdade estrita e os símbolos do ternário não integram os campos de operadores em forma de palavra do assistente atual.
+
+O nome \textit{modo tipado} designa a exigência de declarar tipos de variáveis e funções; não significa que todas as operações rejeitem conversões implícitas. Nesse modo, atribuições e retornos são verificados em relação aos tipos declarados, mas uma expressão \texttt{float} atribuída a \texttt{int} gera aviso na análise e tem a parte fracionária descartada na execução. Uma atribuição de \texttt{string} a \texttt{int} também pode gerar aviso na análise, mas causa erro se a instrução for executada. Além disso, a igualdade não estrita (\texttt{==}) admite coerção entre operandos de tipos diferentes, enquanto \texttt{===} exige tipos coincidentes. No \textit{modo sem declaração explícita de tipos}, antes chamado de \textit{modo não tipado}, as declarações usam uma palavra genérica e as variáveis podem receber valores de tipos diferentes; os valores ainda possuem tipos durante a execução. Assim, a linguagem admite coerções em ambos os modos e não deve ser descrita como fortemente tipada no sentido de proibir conversões implícitas. A interface consome os avisos e erros pelos mesmos canais usados pelas demais construções.
 
 No exemplo da Figura~\ref{fig:ide-execucao}, o programa escreve ``Digite um numero:'', recebe 7 pelo terminal, imprime \texttt{IMPAR} e o terminal registra o início e o fim da execução.
 
-O sistema de \textit{feedback} de erros foi modelado em duas categorias complementares. Os erros estáticos detectados durante a compilação, como falhas léxicas, sintáticas e semânticas, são reportados pelo módulo \texttt{issue} do pacote \texttt{compiler}, que classifica cada ocorrência como \texttt{IssueError} (impede a tradução), \texttt{IssueWarning} (alerta não fatal) ou \texttt{IssueInfo} (informação contextual). Essas mensagens são interceptadas pela IDE e materializadas tanto no terminal, em formato textual, quanto no editor, por meio de marcadores de linha sublinhados, em conformidade com as práticas de relato de erros discutidas por \citeonline{aho1995}. Os erros dinâmicos, detectados pelo interpretador em tempo de execução (como divisões por zero, conversões impossíveis durante a leitura de entrada ou acessos a posições inválidas de \textit{arrays}), são encapsulados pela classe \texttt{RuntimeError} e gerenciados pelo \texttt{RuntimeErrorContext}, que coordena a exibição contextualizada no terminal e o destaque visual no editor.
+O sistema de \textit{feedback} de erros foi modelado em duas categorias complementares. Os erros estáticos detectados durante a compilação, como falhas léxicas, sintáticas e semânticas, são reportados pelo módulo \texttt{issue} do pacote \texttt{compiler}, que classifica cada ocorrência como \texttt{IssueError} (impede a tradução), \texttt{IssueWarning} (alerta não fatal) ou \texttt{IssueInfo} (informação contextual). Essas mensagens são interceptadas pela IDE e materializadas tanto no terminal, em formato textual, quanto no editor, por meio de marcadores de linha sublinhados, em conformidade com as práticas de relato de erros discutidas por \citeonline{aho1995}. Os erros, detectados pelo interpretador em tempo de execução (como divisões por zero, conversões impossíveis durante a leitura de entrada ou acessos a posições inválidas de \textit{arrays}), são encapsulados pela classe \texttt{RuntimeError} e gerenciados pelo \texttt{RuntimeErrorContext}, que coordena a exibição contextualizada no terminal e o destaque visual no editor.
 
 Para garantir que mensagens de erro sejam pedagogicamente úteis, mesmo quando a linguagem corrente está fortemente personalizada, todas as mensagens passam pelo módulo de internacionalização \texttt{i18n} do pacote \texttt{compiler}, que oferece traduções para os idiomas \textit{pt-BR}, \textit{pt-PT}, \textit{es} e \textit{en}. Adicionalmente, as mensagens são adaptadas ao vocabulário corrente da customização: termos como ``palavra reservada esperada'' são substituídos pela palavra-chave efetivamente esperada na configuração ativa, evitando a exposição ao usuário de termos canônicos que tenham sido propositalmente ocultados pela personalização.
 
-\section{Sistema de Correção e Avaliação Automatizada}
+\subsection{Sistema de Correção e Avaliação Automatizada}
 \label{sec:sistema-correcao}
 
 A plataforma incorpora um subsistema de avaliação automatizada relacionado ao ciclo de submissão e veredito documentado pelo Beecrowd \cite{beecrowd2026faq}, materializado pela rota \texttt{/api/submissions/validate}. A modelagem do fluxo de submissão de exercícios partiu da estrutura conceitual desses juízes, mas foi adaptada ao contexto da linguagem dinâmica: enquanto os juízes tradicionais exigem que o aluno se adapte à sintaxe rígida de uma linguagem comercial, a plataforma proposta permite que cada exercício carregue sua própria configuração da linguagem, podendo, inclusive, restringir o aluno a um vocabulário específico definido pelo professor.
@@ -348,13 +349,13 @@ Entre as entidades persistidas estão \texttt{User}, \texttt{Class}, \texttt{Exe
 
 Na avaliação automática, a rota Next.js recebe código e configuração, normaliza as opções, executa a análise e gera as instruções intermediárias uma vez. Em seguida, consulta os casos de teste, executa cada caso com entrada simulada, coleta a saída e a compara à esperada após normalização de quebras de linha e remoção de espaços finais. A resposta reúne os vereditos; fora do modo de simulação, o resultado é encaminhado ao FastAPI para registro.
 
-\subsection{Autoria de exercícios e acompanhamento de turmas}
+\subsubsection{Autoria de exercícios e acompanhamento de turmas}
 
 A criação de exercícios envia enunciado, política de linguagem e casos de teste na mesma requisição. A edição completa usa \texttt{PUT /exercises/}\allowbreak\texttt{\{id\}}, substituindo também a coleção de casos de teste, que recebe índices de ordenação conforme a sequência enviada. O serviço verifica se o usuário é o professor responsável e valida a política de linguagem. A atualização parcial por \texttt{PATCH} continua disponível para os campos do exercício. Na interface, o diálogo de edição reúne os campos existentes, permite editar, acrescentar e remover casos de teste e atualiza as consultas após a gravação.
 
 A listagem de turmas passou a devolver, além dos dados da turma, um resumo do professor e as contagens de membros e listas publicadas. Os cartões do painel utilizam esse contrato para apresentar o contexto da turma. Esses resumos são calculados a partir dos relacionamentos existentes e não acrescentam tabelas ao modelo de dados.
 
-\subsection{Resolução de exercícios e linguagem obrigatória}
+\subsubsection{Resolução de exercícios e linguagem obrigatória}
 
 A área de resolução foi decomposta em componentes de cabeçalho, instruções, navegação da lista, painel de submissão e composição da IDE, no diretório \texttt{components/exercise-workspace}. O editor recebe um escopo de armazenamento por exercício e pode iniciar com o código da última submissão disponível. O cabeçalho distingue envio e reenvio, apresenta a nota existente e, quando há uma publicação com prazo vencido, substitui o botão de envio por uma indicação de prazo encerrado.
 
@@ -366,13 +367,13 @@ A Figura~\ref{fig:aluno-resultado} mostra a área de resolução depois de um en
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{Aluno/resultado_submissao.png}
     \caption{Área de resolução após o envio, com linguagem obrigatória e resultado dos casos de teste.}
     \label{fig:aluno-resultado}
+    \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{Aluno/resultado_submissao.png}
     \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
-\subsection{Correção de submissões pelo professor}
+\subsubsection{Correção de submissões pelo professor}
 \label{subsec:correcao-professor}
 
 A página de uma submissão, \texttt{/submissions/[id]}, reúne o enunciado e os casos de teste do exercício, o painel de nota e comentário e, abaixo deles, uma IDE completa carregada com a tentativa do aluno. O componente \texttt{SubmissionIdePanel} abre o editor com o código salvo em \texttt{code\_snapshot} e aplica a configuração de \texttt{language\_snapshot} como sobreposição temporária no \texttt{KeywordContext}, o mesmo mecanismo usado pela linguagem obrigatória. O professor lê e executa o programa no vocabulário que o aluno usou, sem trocar a própria linguagem ativa, que é restaurada ao sair da página. O editor usa um escopo de armazenamento próprio para cada submissão, e um botão devolve o código ao estado enviado depois de alterações feitas durante a correção.
@@ -383,9 +384,9 @@ A Figura~\ref{fig:correcao-avaliacao} mostra a parte superior da mesma submissã
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Professor/Correcao/avaliacao.png}
     \caption{Correção de uma submissão pelo professor: enunciado, casos de teste, avaliação e resultado registrado no envio.}
     \label{fig:correcao-avaliacao}
+    \includegraphics[width=\textwidth,height=0.60\textheight,keepaspectratio]{Professor/Correcao/avaliacao.png}
     \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
@@ -393,23 +394,23 @@ Abaixo desse painel, a IDE abre com o código do aluno e com o destaque da lingu
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Professor/Correcao/ide.png}
     \caption{Correção de uma submissão pelo professor: IDE carregada com o código e a linguagem do envio.}
     \label{fig:correcao-ide}
+    \includegraphics[width=\textwidth,height=0.46\textheight,keepaspectratio]{Professor/Correcao/ide.png}
     \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
-\section{Acessibilidade, Responsividade e Finalização de Fluxos}
+\subsection{Acessibilidade, Responsividade e Finalização de Fluxos}
 \label{sec:acessibilidade-responsividade}
 
-A acessibilidade foi examinada por inspeção de componentes e por uma verificação técnica delimitada, apresentada na Seção~\ref{subsec:verificacao-interface}. O módulo \texttt{ui/dialog.tsx} encapsula as primitivas de diálogo, título e descrição do Radix. O componente \texttt{WizardStepper} usa botões nativos e mantém os nomes das etapas com a classe \texttt{sr-only} quando os rótulos deixam de ser visíveis em telas estreitas. Esses recursos contribuem para a acessibilidade e a navegação da plataforma, considerando as diretrizes WAI-ARIA e WCAG como referências para a implementação.
+A acessibilidade foi examinada por inspeção de componentes e por uma verificação técnica delimitada, apresentada na Seção~\ref{subsec:verificacao-interface}. O módulo \texttt{ui/dialog.tsx} encapsula as primitivas de diálogo, título e descrição do Radix, cuja documentação descreve o suporte a atributos ARIA, gerenciamento de foco e navegação por teclado \cite{radixaccess2026}. O componente \texttt{WizardStepper} usa botões nativos e mantém os nomes das etapas com a classe \texttt{sr-only} quando os rótulos deixam de ser visíveis em telas estreitas. Esses recursos contribuem para a acessibilidade e a navegação da plataforma, tendo como referências a especificação WAI-ARIA e as diretrizes WCAG~2.2 \cite{w3c2023aria,w3cwcag22}.
 
 A adaptação visual usa utilidades responsivas do Tailwind CSS. No assistente, abaixo do limite \texttt{lg}, a lista de etapas assume disposição horizontal, os botões tornam-se circulares e o cartão da linguagem-base é ocultado. Acima desse limite, as etapas ficam na lateral. O \textit{hook} \texttt{useBreakpoint} também disponibiliza consultas por largura. Na IDE, a composição usa \texttt{flex-col} e \texttt{sm:flex-row} para reorganizar os painéis.
 
 
-Os temas claro e escuro são administrados pelo \texttt{ThemeContext}, que aplica a classe \texttt{dark} e persiste a preferência no navegador, com alternância dos temas do Monaco. As Figuras~\ref{fig:home-light} e \ref{fig:home-dark} ilustram essa escolha. As notificações são centralizadas no \texttt{ToastContext}.
+Os temas claro e escuro são administrados pelo \texttt{ThemeContext}, que aplica a classe \texttt{dark} e persiste a preferência no navegador, com alternância dos temas do Monaco. As notificações são centralizadas no \texttt{ToastContext}.
 
-\subsection{Internacionalização da interface}
+\subsubsection{Internacionalização da interface}
 \label{subsec:internacionalizacao}
 
 O requisito RNF03 pede que toda cadeia visível ao usuário esteja externalizada, com suporte a \textit{pt-BR}, \textit{pt-PT}, \textit{es} e \textit{en}. A configuração do Next.js declara esses quatro locais, e os textos ficam no diretório \texttt{i18n/locales}, com um subdiretório por idioma. Cada idioma tem oito arquivos, separados por área da aplicação: \texttt{ui}, \texttt{wizard}, \texttt{toast}, \texttt{ide}, \texttt{footer}, \texttt{language-documentation}, \texttt{language-sample} e \texttt{compiler-rules}. Em \textit{pt-BR}, somam 1.690 linhas.
@@ -422,15 +423,15 @@ A cobertura, porém, é parcial. Os componentes foram contados como os arquivos 
 
 O \texttt{AuthContext} recupera o perfil autenticado e o utilitário \texttt{auth-cookies} mantém o token em um \textit{cookie} acessível por JavaScript. A interface distingue os papéis administrador, professor, aluno e comunidade, e o modelo de dados inclui ainda um papel interno de sistema.
 
-\section{Recursos de Orientação ao Usuário}
+\subsection{Recursos de Orientação ao Usuário}
 \label{sec:orientacao-usuario}
 
 A revisão de outubro acrescentou recursos que explicam a plataforma a quem a usa pela primeira vez: tutoriais guiados, um diálogo com um exemplo da linguagem ativa, um diálogo com as regras do compilador e uma página sobre o projeto. Nenhum deles altera a linguagem configurada ou a execução dos programas.
 
-\subsection{Tutoriais guiados}
+\subsubsection{Tutoriais guiados}
 \label{subsec:tutoriais}
 
-Os tutoriais usam a biblioteca \textit{React Joyride} e estão declarados em \texttt{lib/tutorials.ts}. São cinco roteiros, cada um ligado a uma tela: a IDE, com nove passos; o assistente de criação de linguagem, com quatro; a criação de exercícios, com cinco; e os painéis do professor e do aluno, com três e dois passos. Cada passo aponta para um elemento marcado com o atributo \texttt{data-tour}, e o título e o texto de cada passo vêm dos arquivos de idioma, nos quatro locais.
+Os tutoriais usam a biblioteca \textit{React Joyride} e estão declarados em \path{lib/tutorials.ts}. São cinco roteiros, cada um ligado a uma tela: a IDE, com nove passos; o assistente de criação de linguagem, com quatro; a criação de exercícios, com cinco; e os painéis do professor e do aluno, com três e dois passos. Cada passo aponta para um elemento marcado com o atributo \texttt{data-tour}, e o título e o texto de cada passo vêm dos arquivos de idioma, nos quatro locais.
 
 O tutorial não abre sozinho. O rodapé mostra um botão de ajuda quando a rota corrente tem um roteiro associado, e o roteiro começa quando o usuário clica nele. A escolha depende também do perfil: em \texttt{/exercises} o roteiro só aparece para professores, e em \texttt{/dashboard} professor e aluno recebem roteiros diferentes. Durante o tutorial, a tecla \texttt{Enter} avança e \texttt{Esc} encerra. Se o elemento de um passo não estiver na tela, o passo é pulado.
 
@@ -440,9 +441,9 @@ O primeiro passo aponta para a lista das sete etapas do assistente, como mostra 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Tutoriais/criacao_linguagem_1.png}
     \caption{Passo 1 do tutorial do assistente de criação de linguagem: etapas de criação.}
     \label{fig:tutorial-linguagem-1}
+    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Tutoriais/criacao_linguagem_1.png}
     \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
@@ -450,9 +451,9 @@ O segundo passo aponta para o formulário da etapa corrente (Figura~\ref{fig:tut
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Tutoriais/criacao_linguagem_2.png}
     \caption{Passo 2 do tutorial do assistente de criação de linguagem: etapa atual.}
     \label{fig:tutorial-linguagem-2}
+    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Tutoriais/criacao_linguagem_2.png}
     \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
@@ -460,9 +461,9 @@ O terceiro passo aponta para a prévia do código, que muda a cada alteração f
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Tutoriais/criacao_linguagem_3.png}
     \caption{Passo 3 do tutorial do assistente de criação de linguagem: prévia ao vivo.}
     \label{fig:tutorial-linguagem-3}
+    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Tutoriais/criacao_linguagem_3.png}
     \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
@@ -470,15 +471,15 @@ O quarto e último passo aponta para o rodapé com os botões de navegação do 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Tutoriais/criacao_linguagem_4.png}
     \caption{Passo 4 do tutorial do assistente de criação de linguagem: navegar e salvar.}
     \label{fig:tutorial-linguagem-4}
+    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Tutoriais/criacao_linguagem_4.png}
     \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
 Ao terminar ou pular um roteiro, a conclusão é gravada no armazenamento local do navegador, em uma chave com o prefixo \texttt{di:tutorial:}.
 
-\subsection{Exemplo da linguagem e regras do compilador}
+\subsubsection{Exemplo da linguagem e regras do compilador}
 \label{subsec:regras-compilador}
 
 O menu da IDE ganhou dois botões ao lado do botão do terminal: Ajuda e Regras do compilador. Os três ficam ocultos em telas mais estreitas que o limite \texttt{md} do Tailwind CSS. Ajuda abre um diálogo com o exemplo da linguagem ativa, montado com os lexemas da personalização corrente, o mesmo exemplo descrito na Subseção~\ref{subsec:internacionalizacao}. Pelo diálogo, o usuário pode substituir o arquivo selecionado no editor por esse código.
@@ -489,9 +490,9 @@ Os dois diálogos foram capturados na IDE de correção, com a Didática em Port
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{IDE/ajuda_exemplo.png}
     \caption{Diálogo de ajuda da IDE com o exemplo da linguagem Didática em Português.}
     \label{fig:dialogo-ajuda}
+    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{IDE/ajuda_exemplo.png}
     \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
@@ -499,13 +500,13 @@ O diálogo de regras, aberto na mesma tela, apresenta os trechos com \texttt{int
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{IDE/regras_compilador.png}
     \caption{Diálogo de regras do compilador aberto com a linguagem Didática em Português ativa.}
     \label{fig:dialogo-regras}
+    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{IDE/regras_compilador.png}
     \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
-\subsection{Página Sobre}
+\subsubsection{Página Sobre}
 \label{subsec:pagina-sobre}
 
 A página \texttt{/about}, aberta pelo ícone de informação do rodapé, apresenta o projeto como trabalho de conclusão de curso. Ela traz os autores, a área, quatro destaques da plataforma e uma galeria com quatro capturas de tela: a IDE, o painel de \textit{tokens}, a criação de linguagem e o painel do professor. Como as demais telas novas, a página obtém seus textos dos arquivos de idioma.
@@ -516,349 +517,8 @@ A Figura~\ref{fig:pagina-sobre} mostra a parte inicial da página, com o título
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.36\textheight,keepaspectratio]{Sobre/pagina_sobre.png}
     \caption{Página Sobre.}
     \label{fig:pagina-sobre}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-\section{Apresentação das Telas da Plataforma}
-\label{sec:telas-plataforma}
-
-Esta seção apresenta as telas da plataforma na ordem dos requisitos funcionais da Tabela~\ref{tab:requisitos-funcionais}. Cada subseção reúne as telas de um conjunto de requisitos, indicado no título: acesso à plataforma e perfil (RF01 e RF02), personalização da linguagem (RF03 a RF06), linguagens salvas e catálogo da comunidade (RF07 e RF08), depuração e mensagens de erro (RF13 e RF14), turmas (RF15) e exercícios, listas e submissões (RF16 a RF20). As telas ligadas aos demais requisitos já apareceram nas seções anteriores: a IDE, com o editor, o explorador de arquivos, o terminal e os \textit{tokens} (RF09 a RF12), nas Figuras~\ref{fig:ide-execucao} e~\ref{fig:ide-analise-lexica}; a resolução de exercício com linguagem obrigatória e o resultado dos casos de teste (RF17 e RF19), na Figura~\ref{fig:aluno-resultado}; e a correção pelo professor (RF20), nas Figuras~\ref{fig:correcao-avaliacao} e~\ref{fig:correcao-ide}. Parte das capturas desta seção foi feita em etapas anteriores do desenvolvimento e registra os fluxos, sem reproduzir toda a aparência da versão atual.
-
-\subsection{Acesso à plataforma e identidade visual (RF01)}
-
-A página inicial apresenta a identidade visual da plataforma e é a porta de entrada para a autenticação, a navegação e a divulgação dos recursos disponíveis. A composição segue o sistema de temas claro e escuro descrito na Seção~\ref{sec:acessibilidade-responsividade}, com troca controlada pelo \texttt{ThemeContext}, e usa componentes da biblioteca \textit{shadcn/ui}, o que mantém a tipografia e os controles iguais entre as telas. A Figura~\ref{fig:home-light} mostra a página no tema claro.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{home_page_light.png}
-    \caption{Página inicial da plataforma no tema claro.}
-    \label{fig:home-light}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-A Figura~\ref{fig:home-dark} mostra a mesma página no tema escuro.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{home_page_dark.png}
-    \caption{Página inicial da plataforma no tema escuro.}
-    \label{fig:home-dark}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-\subsection{Perfil do usuário (RF02)}
-
-Depois da autenticação, o nome e o papel do usuário ficam no canto superior direito de todas as páginas. Ao abri-los, o menu dá acesso ao painel e à saída da conta (Figura~\ref{fig:menu-perfil}). A interface mostra os dados do perfil.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Perfil/menu_perfil.png}
-    \caption{Menu do usuário autenticado, com nome, papel e acesso ao painel.}
-    \label{fig:menu-perfil}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-\subsection{Personalização da linguagem pelo estudante (RF03 a RF06)}
-
-A personalização do vocabulário e das regras estruturais da linguagem foi implementada em um assistente progressivo cuja versão atual contém sete etapas: identidade, entrada/saída, tipagem, estrutura, operadores, fluxo e revisão. Esse \textit{wizard}, descrito na Seção~\ref{sec:customizacao-dinamica}, conduz o usuário por escolhas independentes, validadas isoladamente, com geração de \textit{preview} em tempo real do código resultante. A versão atual aparece nas Figuras~\ref{fig:responsividade-wizard} e~\ref{fig:responsividade-wizard-celular}, da verificação técnica descrita na Seção~\ref{subsec:verificacao-interface}.
-
-A primeira etapa define o nome da linguagem e a identidade da customização (Figura~\ref{fig:etapa1}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa1.png}
-    \caption{Etapa 1 do assistente: definição do nome da linguagem e da identidade da customização.}
-    \label{fig:etapa1}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-Na segunda etapa, o usuário configura as palavras-chave de entrada e saída, usadas para ler dados e exibir resultados (Figura~\ref{fig:etapa2}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa2.png}
-    \caption{Etapa 2 do assistente: configuração das palavras-chave de entrada e saída.}
-    \label{fig:etapa2}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-A terceira etapa define o modelo de tipagem da linguagem: tipado, com tipos específicos, ou não tipado, com uma palavra genérica para declarar variáveis (Figura~\ref{fig:etapa3-1}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa3_1.png}
-    \caption{Etapa 3 do assistente: escolha entre os modelos tipado e não tipado.}
-    \label{fig:etapa3-1}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-No modelo tipado, o usuário pode personalizar as palavras-chave dos tipos primitivos, como \texttt{int}, \texttt{float}, \texttt{bool} e \texttt{string} (Figura~\ref{fig:etapa3-2}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa3_2.png}
-    \caption{Etapa 3 do assistente: personalização das palavras-chave dos tipos primitivos.}
-    \label{fig:etapa3-2}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-A quarta etapa define a estrutura da linguagem. O usuário escolhe se os blocos serão delimitados por símbolos ou palavras, ou organizados por indentação. No modo delimitado, também pode personalizar os marcadores de abertura e fechamento (Figura~\ref{fig:etapa4-1}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa4_1.png}
-    \caption{Etapa 4 do assistente: escolha entre blocos delimitados e indentação.}
-    \label{fig:etapa4-1}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-Na mesma etapa, escolhe se o terminador de instrução, como o ponto e vírgula, será obrigatório ou opcional e se vetores e matrizes terão tamanho fixo ou dinâmico (Figura~\ref{fig:etapa4-2}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa4_2.png}
-    \caption{Etapa 4 do assistente: terminador de instrução e tamanho de vetores e matrizes.}
-    \label{fig:etapa4-2}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-A quinta etapa reúne a personalização dos literais booleanos e dos operadores lógicos e relacionais. É possível adotar, por exemplo, \texttt{verdadeiro} e \texttt{falso} no lugar de \texttt{true} e \texttt{false}, além de palavras para representar operadores. Essa possibilidade de escrita é motivada pela discussão de escolhas sintáticas de \citeonline{stefik2013} (Figura~\ref{fig:etapa5}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[height=7cm,keepaspectratio]{Etapas/etapa5_1.png}
-    \caption{Etapa 5 do assistente: personalização dos literais booleanos e dos operadores.}
-    \label{fig:etapa5}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-A sexta etapa personaliza as palavras-chave de controle de fluxo. A primeira parte abrange condicionais como \texttt{if}, \texttt{else}, \texttt{switch}, \texttt{case} e \texttt{default} (Figura~\ref{fig:etapa6-1}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa6_1.png}
-    \caption{Etapa 6 do assistente: personalização das palavras-chave de decisão condicional.}
-    \label{fig:etapa6-1}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-Em seguida, configura as palavras-chave dos laços \texttt{while} e \texttt{for} (Figura~\ref{fig:etapa6-2}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa6_2.png}
-    \caption{Etapa 6 do assistente: personalização das palavras-chave de repetição.}
-    \label{fig:etapa6-2}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-Ainda na sexta etapa, o usuário configura \texttt{return}, \texttt{break} e \texttt{continue}, que controlam o retorno de funções e a execução dos laços (Figura~\ref{fig:etapa6-3}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa6_3.png}
-    \caption{Etapa 6 do assistente: personalização das palavras-chave de retorno e controle de laços.}
-    \label{fig:etapa6-3}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-A sétima etapa reúne o nome da linguagem, o resumo das regras estruturais, o vocabulário personalizado e uma comparação do código antes e depois da customização. Nela, o usuário confere as escolhas feitas ao longo do assistente antes de salvar a linguagem (Figura~\ref{fig:etapa7}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Etapas/etapa7.png}
-    \caption{Etapa 7 do assistente: revisão das regras, do vocabulário e do código da linguagem personalizada.}
-    \label{fig:etapa7}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-\subsection{Linguagens salvas e catálogo da comunidade (RF07 e RF08)}
-
-As linguagens que o usuário cria ou importa ficam salvas na conta e aparecem na tela ``Minhas Linguagens'', cada uma em um cartão com o nome, a descrição, o resumo das escolhas de tipagem, arranjos, blocos e terminador e as ações de editar, marcar, duplicar e excluir (Figura~\ref{fig:minhas-linguagens}). Na captura, a linguagem ``Minerês (cópia)'' foi importada do catálogo da comunidade.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Linguagens/minhas_linguagens.png}
-    \caption{Tela ``Minhas Linguagens'', com uma linguagem salva na conta do aluno.}
-    \label{fig:minhas-linguagens}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-O catálogo da comunidade reúne as linguagens publicadas por outros usuários e as linguagens oficiais da plataforma. Ele permite buscar por nome ou descrição, filtrar pelo modelo de tipagem, pelos blocos, pelos arranjos e pelo terminador, ver o resumo de cada linguagem e importá-la. A importação cria uma cópia privada e editável no acervo de quem importou (Figura~\ref{fig:comunidade}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Linguagens/comunidade.png}
-    \caption{Catálogo de linguagens da comunidade, com filtros e importação.}
-    \label{fig:comunidade}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-\subsection{Depuração e mensagens de erro (RF13 e RF14)}
-
-A depuração passo a passo fica no painel lateral da IDE. O usuário marca pontos de parada pela margem do editor e inicia a sessão; a execução para no ponto marcado, a linha em processamento fica destacada e o painel mostra as variáveis com seus valores e tipos e a pilha de chamadas. Os botões do painel continuam a execução, avançam uma instrução, entram e saem de chamadas, reiniciam e encerram a sessão (Figura~\ref{fig:depuracao}). Na captura, a execução está parada no ponto da linha 6, dentro do laço, com \texttt{soma} igual a 0 e \texttt{i} igual a 1.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{IDE/depuracao.png}
-    \caption{Depuração passo a passo, com a execução parada em um ponto de parada e as variáveis no painel lateral.}
-    \label{fig:depuracao}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-Quando o programa tem um erro, a mensagem aparece no editor, sob a linha em que o problema foi encontrado, e também em uma notificação. Na Figura~\ref{fig:erro-sintaxe}, falta o ponto e vírgula depois de \texttt{total = 10}, e a mensagem indica a linha e a coluna, o que era esperado (``final de instrução'') e o que foi encontrado, com a classe do \textit{token} e o lexema escrito. A classe aparece pelo nome canônico (``palavra reservada print'') e o lexema, pela palavra digitada; com uma linguagem personalizada, a mensagem mostra a palavra do usuário apenas no lexema, de modo que o RF14 é atendido em parte.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{IDE/erro_sintaxe.png}
-    \caption{Mensagem de erro sintático exibida no editor e em notificação.}
-    \label{fig:erro-sintaxe}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-\subsection{Gestão e consulta de turmas (RF15)}
-
-O painel do professor mostra as turmas sob sua responsabilidade, cada uma com a descrição, o código de acesso e o número de exercícios, e tem o botão para criar uma nova turma. Pelo menu lateral, o professor chega também aos seus exercícios e às suas listas. A Figura~\ref{fig:painel-professor} mostra esse painel.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Professor/painel_professor.png}
-    \caption{Painel principal do professor.}
-    \label{fig:painel-professor}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-Ao abrir uma turma, o professor vê, na aba ``Todos da Turma'', o professor responsável, os estudantes matriculados com o número de exercícios concluídos por cada um e um quadro com o total de estudantes, o total de exercícios e a média de conclusões (Figura~\ref{fig:professor-turma}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Professor/detail_turma.png}
-    \caption{Turma vista pelo professor: participantes e estatísticas.}
-    \label{fig:professor-turma}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-A aba ``Listas'' da mesma tela mostra as listas publicadas para a turma, com o número de exercícios, o mínimo exigido e o prazo (Figura~\ref{fig:professor-listas-turma}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Professor/listas_turma.png}
-    \caption{Listas de exercícios vinculadas à turma, na visão do professor.}
-    \label{fig:professor-listas-turma}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-Do lado do aluno, o painel ``Minhas Turmas'' mostra as turmas em que o estudante está matriculado e um cartão para entrar em uma nova turma com o código fornecido pelo professor (Figura~\ref{fig:painel-aluno}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Aluno/painel_aluno.png}
-    \caption{Painel principal do aluno, com as turmas e a entrada em nova turma.}
-    \label{fig:painel-aluno}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-Ao abrir uma turma, o aluno vê a mesma organização em abas da tela do professor. Na aba ``Todos da Turma'' aparecem o professor responsável, os colegas matriculados com o número de exercícios concluídos por cada um e os totais da turma (Figura~\ref{fig:aluno-turma}); a aba ``Listas'' mostra as listas publicadas, apresentadas mais adiante na Figura~\ref{fig:aluno-listas}.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Aluno/detail_turma.png}
-    \caption{Detalhe de uma turma visto pelo aluno.}
-    \label{fig:aluno-turma}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-\subsection{Gestão de exercícios, listas e submissões (RF16 a RF20)}
-
-Os exercícios do professor ficam na tela ``Meus Exercícios'', que mostra os enunciados existentes, o total de exercícios e de casos de teste e um campo de busca (Figura~\ref{fig:prof-exec-list}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Professor/Exercicios/list.png}
-    \caption{Listagem dos exercícios do professor.}
-    \label{fig:prof-exec-list}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-A tela de criação reúne em um formulário a descrição do problema, os casos de teste com entradas e saídas esperadas e a vinculação a uma configuração de linguagem que delimita o vocabulário disponível ao aluno (Figura~\ref{fig:prof-exec-create}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Professor/Exercicios/create.png}
-    \caption{Criação de um novo exercício pelo professor.}
-    \label{fig:prof-exec-create}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-Depois de criado, o exercício pode ser aberto em uma janela de detalhe, com o enunciado e os casos de teste cadastrados (Figura~\ref{fig:prof-exec-detail}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Professor/Exercicios/detail.png}
-    \caption{Detalhamento de um exercício.}
-    \label{fig:prof-exec-detail}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-Os exercícios são organizados em listas, na tela ``Minhas Listas'', que mostra as listas existentes com o número de exercícios e a turma de cada uma (Figura~\ref{fig:prof-lista-list}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Professor/Listas/list.png}
-    \caption{Listagem das listas de exercícios do professor.}
-    \label{fig:prof-lista-list}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-O detalhe de uma lista reúne a linguagem obrigatória, os exercícios vinculados e as submissões recebidas (Figura~\ref{fig:prof-lista-config}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Professor/Listas/detalhe_lista.png}
-    \caption{Detalhe de uma lista, com a linguagem obrigatória, os exercícios e as submissões.}
-    \label{fig:prof-lista-config}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-Os exercícios são vinculados à lista por um utilitário de busca e seleção (Figura~\ref{fig:prof-lista-add}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Professor/Listas/add_exec.png}
-    \caption{Vinculação de exercícios a uma lista.}
-    \label{fig:prof-lista-add}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-Por fim, a lista é publicada para a turma escolhida (Figura~\ref{fig:prof-lista-publish}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Professor/Listas/publicar_lista.png}
-    \caption{Publicação de uma lista para a turma.}
-    \label{fig:prof-lista-publish}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-Depois de publicada, a lista aparece para o aluno na tela da turma. Cada lista mostra o estado (na captura, não iniciada), o número mínimo de exercícios, o prazo e o progresso em exercícios concluídos (Figura~\ref{fig:aluno-listas}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Aluno/Listas/Listas.png}
-    \caption{Listas de exercícios de uma turma, na visão do aluno.}
-    \label{fig:aluno-listas}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-Ao abrir um exercício da lista, o aluno chega à área de resolução da Figura~\ref{fig:aluno-resultado}, onde envia o programa e recebe o resultado da avaliação automatizada descrita na Seção~\ref{sec:sistema-correcao}. As submissões recebidas aparecem para o professor no detalhe da lista, em uma tabela com o aluno, o exercício, a data de envio, a situação, a nota e o botão para corrigir (Figura~\ref{fig:prof-submissoes}). A correção é feita na tela das Figuras~\ref{fig:correcao-avaliacao} e~\ref{fig:correcao-ide}.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Professor/Listas/submissoes.png}
-    \caption{Submissões recebidas no detalhe de uma lista, na visão do professor.}
-    \label{fig:prof-submissoes}
+    \includegraphics[width=\textwidth,height=0.36\textheight,keepaspectratio]{Sobre/pagina_sobre.png}
     \legend{Fonte: Elaborado pelo autor.}
 \end{figure}

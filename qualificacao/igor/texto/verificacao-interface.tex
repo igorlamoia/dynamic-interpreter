@@ -32,9 +32,9 @@ A Figura~\ref{fig:responsividade-wizard} mostra a captura no tema escuro com a j
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth,height=0.40\textheight,keepaspectratio]{wizard-desktop-2026-09-16.png}
 \caption{Assistente na versão verificada em setembro de 2026, em janela de 1440 por 1000 pixels CSS: etapas na lateral e conteúdo em colunas.}
 \label{fig:responsividade-wizard}
+\includegraphics[width=\textwidth,height=0.40\textheight,keepaspectratio]{wizard-desktop-2026-09-16.png}
 \legend{Fonte: captura local da aplicação, sem autenticação.}
 \end{figure}
 
@@ -42,24 +42,24 @@ Com a janela de 390 pixels, as etapas passam para uma linha no alto da tela e os
 
 \begin{figure}[H]
 \centering
-\includegraphics[height=0.32\textheight,keepaspectratio]{wizard-mobile-2026-09-16.png}
 \caption{Assistente na versão verificada em setembro de 2026, em janela de 390 por 844 pixels CSS: etapas em linha e cartões empilhados.}
 \label{fig:responsividade-wizard-celular}
+\includegraphics[height=0.32\textheight,keepaspectratio]{wizard-mobile-2026-09-16.png}
 \legend{Fonte: captura local da aplicação, sem autenticação.}
 \end{figure}
 
-A Tabela~\ref{tab:verificacao-axe} resume as ocorrências reportadas pelo axe por regra e cenário. Uma ocorrência corresponde a um elemento identificado pela ferramenta; as contagens de cenários distintos não devem ser somadas como problemas únicos. O relatório também contém itens inconclusivos, sobretudo de contraste, que requerem inspeção manual.
+A Tabela~\ref{tab:verificacao-axe} resume as ocorrências reportadas pelo axe por regra e cenário. Cada coluna identifica o tema e a largura da área de visualização do navegador, em pixels CSS; 1440 e 390 não indicam resolução de vídeo. Uma ocorrência corresponde a um elemento identificado pela ferramenta; as contagens de cenários distintos não devem ser somadas como problemas únicos. O relatório também contém itens inconclusivos, sobretudo de contraste, que requerem inspeção manual.
 
 \begin{table}[htbp]
 \centering
 \caption{Ocorrências reportadas pelo axe no recorte do assistente.}
 \label{tab:verificacao-axe}
-\footnotesize
+\scriptsize
+\setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.2}
-\begin{tabular}{|p{6.3cm}|c|c|c|c|}
+\begin{tabular}{|p{5cm}|*{4}{>{\centering\arraybackslash}p{2cm}|}}
 \hline
-\textbf{Regra} & \textbf{Claro} & \textbf{Claro} & \textbf{Escuro} & \textbf{Escuro} \\
- & 1440 & 390 & 1440 & 390 \\\hline
+\textbf{Regra} & \shortstack{\textbf{Tema claro}\\\textbf{1440 px}} & \shortstack{\textbf{Tema claro}\\\textbf{390 px}} & \shortstack{\textbf{Tema escuro}\\\textbf{1440 px}} & \shortstack{\textbf{Tema escuro}\\\textbf{390 px}} \\\hline
 Botão sem nome acessível & 1 & 1 & 1 & 1 \\\hline
 Contraste insuficiente & 2 & 14 & 5 & 5 \\\hline
 Título de documento ausente & 1 & 1 & 1 & 1 \\\hline

@@ -8,4 +8,4 @@ Instruções para modelo (v1.0) do TCC em Látex do curso de Engeharia de Contro
 6. Qualquer problema, sugestões de melhorias, entrem em contato pelo email: thiago.paschoalin@cefetmg.br. Assunto: Modelo Latex.
 
 Para regerar o arquivo PDF, basta compilar o arquivo:
-` latexmk -pdf TCC_Template.tex`
+`latexmk -pdf -g TCC_Template.tex`
