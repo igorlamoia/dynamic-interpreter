@@ -1,11 +1,11 @@
 Este capítulo apresenta a solução desenvolvida, que reúne os resultados das Etapas~2 e~3 descritas na Seção~\ref{sec:etapas}. A Seção~\ref{sec:casos-uso-requisitos} apresenta os casos de uso e os requisitos; as Seções~\ref{sec:modelagem-arquitetura} a~\ref{subsec:rotas-api}, a arquitetura, o banco de dados e as rotas da API, que completam a Etapa~2. As seções seguintes correspondem às subetapas da Etapa~3: a especificação da linguagem (Seção~\ref{sec:especificacao-linguagem}), o núcleo de tradução e execução (Seção~\ref{sec:metodologia-interpretador}), a integração com a plataforma web (Seção~\ref{sec:integracao-plataforma}) e o serviço de \textit{back-end} (Seção~\ref{sec:contratos-seguranca-backend}).
 
-A descrição da implementação foi conferida inicialmente em 16 de setembro de 2026, na revisão \texttt{b4372bf}. Em 19 de setembro, a análise foi ampliada para a revisão \texttt{e0a012b}, contemplando os testes do serviço Python, os contratos de resposta, os controles de acesso e o fluxo de integração contínua. Os resultados locais da nova execução são identificados nas seções de testes; as capturas anteriores conservam seu caráter histórico (Apêndice~\ref{ap:repositorio}).
+A descrição a seguir corresponde à versão final do código, a mesma em que foram executados os testes do Capítulo~\ref{cap:testes}.
 
 \section{Casos de Uso e Requisitos}
 \label{sec:casos-uso-requisitos}
 
-A solução é uma plataforma educacional web composta por uma IDE acoplada a um interpretador dinâmico. A plataforma permite ao usuário personalizar o vocabulário da linguagem, os delimitadores de bloco, os operadores em forma de palavra, os literais booleanos e as regras de finalização de instrução, com o objetivo de reduzir a dificuldade inicial de aprender programação deslocando o foco do aluno da sintaxe para a lógica. O conjunto de funcionalidades da plataforma é apresentado no diagrama de casos de uso da Figura~\ref{fig:casos-de-uso}. Na UML, esse diagrama mostra os casos de uso, os atores e os relacionamentos entre eles, e descreve o que o sistema oferece a quem o utiliza, sem detalhar como cada funcionalidade é implementada \cite{booch2006uml,sommerville2018}.
+A solução é uma plataforma educacional web composta por uma IDE acoplada a um interpretador configurável. A plataforma permite ao usuário personalizar o vocabulário da linguagem, os delimitadores de bloco, os operadores em forma de palavra, os literais booleanos e as regras de finalização de instrução, com o objetivo de reduzir a dificuldade inicial de aprender programação deslocando o foco do aluno da sintaxe para a lógica. O conjunto de funcionalidades da plataforma é apresentado no diagrama de casos de uso da Figura~\ref{fig:casos-de-uso}. Esse diagrama mostra os casos de uso, os atores e os relacionamentos entre eles, e descreve o que o sistema oferece a quem o utiliza, sem detalhar como cada funcionalidade é implementada \cite{booch2006uml,sommerville2018}.
 
 O diagrama tem quatro atores. O Visitante, à esquerda, é o único que usa a plataforma sem \textit{login}: ele pode se cadastrar, autenticar-se e usar a IDE, isto é, personalizar a linguagem, editar, executar e depurar programas e inspecionar os \textit{tokens} e o código intermediário. Todos os demais atores, à direita, precisam estar autenticados para utilizar os recursos do sistema. O Usuário autenticado tem os mesmos recursos da IDE, além de gerenciar o perfil e compartilhar e importar linguagens da comunidade. O Aluno e o Professor são especializações do Usuário autenticado, indicadas pelas setas de generalização, e herdam seus casos de uso: o Aluno ingressa em turmas e resolve as listas de exercícios, e o Professor gerencia turmas, exercícios e listas e avalia as submissões. A nota no canto superior do diagrama registra a regra de acesso. As funcionalidades de edição, execução e inspeção do código são as que acionam diretamente o núcleo de tradução descrito neste texto.
 
@@ -147,6 +147,67 @@ A partir desses casos de uso, consolidaram-se os requisitos que orientaram a con
         RF19 & Avaliar automaticamente a submissão do aluno contra os casos de teste do exercício \\
         \hline
         RF20 & Permitir ao professor acompanhar as submissões da turma e atribuir nota \\
+        \hline
+    \end{tabular}
+    \legend{Fonte: Elaborado pelo autor.}
+\end{table}
+
+A Tabela~\ref{tab:casos-uso-requisitos} relaciona cada caso de uso da Figura~\ref{fig:casos-de-uso} aos requisitos funcionais que o atendem. Todo requisito funcional corresponde a pelo menos um caso de uso. Os casos de uso do Visitante valem também para os demais atores, que herdam seus recursos.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Relação entre os casos de uso e os requisitos funcionais.}
+    \label{tab:casos-uso-requisitos}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{7.2cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
+        \hline
+        \textbf{Caso de uso} & \textbf{Ator} & \textbf{Requisitos funcionais} \\
+        \hline
+        Cadastrar-se & Visitante & RF01 \\
+        \hline
+        Autenticar-se & Visitante & RF01 \\
+        \hline
+        Criar e gerenciar linguagens personalizadas & Visitante & RF03, RF04, RF05, RF06, RF07 \\
+        \hline
+        Ativar linguagem no editor & Visitante & RF07, RF09 \\
+        \hline
+        Editar código na IDE & Visitante & RF09, RF14 \\
+        \hline
+        Gerenciar arquivos do projeto & Visitante & RF10 \\
+        \hline
+        Executar programa no terminal & Visitante & RF11, RF14 \\
+        \hline
+        Inspecionar \textit{tokens} e código intermediário & Visitante & RF12 \\
+        \hline
+        Depurar execução passo a passo & Visitante & RF13 \\
+        \hline
+        Gerenciar perfil & Usuário autenticado & RF02 \\
+        \hline
+        Compartilhar e importar linguagens da comunidade & Usuário autenticado & RF08 \\
+        \hline
+        Ingressar em turma & Aluno & RF15 \\
+        \hline
+        Consultar listas e exercícios & Aluno & RF18 \\
+        \hline
+        Submeter solução de exercício & Aluno & RF17, RF19 \\
+        \hline
+        Consultar veredito e histórico & Aluno & RF19 \\
+        \hline
+        Gerenciar turmas & Professor & RF15 \\
+        \hline
+        Gerenciar membros da turma & Professor & RF15 \\
+        \hline
+        Gerenciar exercícios e casos de teste & Professor & RF16 \\
+        \hline
+        Vincular linguagem a exercício ou lista & Professor & RF17 \\
+        \hline
+        Gerenciar listas de exercícios & Professor & RF18 \\
+        \hline
+        Publicar lista para a turma & Professor & RF18 \\
+        \hline
+        Acompanhar e avaliar submissões & Professor & RF20 \\
         \hline
     \end{tabular}
     \legend{Fonte: Elaborado pelo autor.}

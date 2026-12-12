@@ -4,7 +4,7 @@ Este apêndice reúne as verificações semânticas feitas pelo núcleo e as ins
 
 \section*{Verificações semânticas durante a tradução}
 
-A Tabela~\ref{tab:ap-erros-traducao} lista as verificações feitas durante a análise sintática, na tradução dirigida pela sintaxe descrita na Subseção~\ref{subsec:analise-semantica}. Quando uma delas falha, a tradução é interrompida e nenhuma instrução é executada.
+A Tabela~\ref{tab:ap-erros-traducao} lista as verificações feitas durante a análise sintática, na tradução dirigida pela sintaxe descrita na Subseção~\ref{subsec:analise-semantica}. As verificações semânticas são feitas junto com a análise sintática porque o núcleo traduz o programa em uma única passagem: cada construção é verificada e traduzida assim que é reconhecida, sem construir antes uma árvore do programa inteiro. Por isso, cada verificação só conhece o que já foi lido. Quando uma delas falha, a tradução é interrompida e nenhuma instrução é executada.
 
 \begingroup\footnotesize
 \setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
@@ -35,33 +35,35 @@ Contexto & Rótulo de \texttt{case} que não é literal inteiro (decimal, hexade
 \legend{Fonte: Elaborado pelo autor a partir do pacote \texttt{compiler}.}
 \endgroup
 
-Duas verificações de tipo geram apenas aviso e não interrompem a tradução: \texttt{grammar.\allowbreak lossy\_\allowbreak int\_\allowbreak conversion}, emitido quando um valor \texttt{float} é gravado em destino \texttt{int}, e \texttt{grammar.\allowbreak incompatible\_\allowbreak type\_\allowbreak conversion}, emitido para as demais conversões conhecidas como incompatíveis. Os tipos dinâmico e desconhecido adiam a verificação para a execução. O número de argumentos de uma chamada não é comparado ao número de parâmetros: argumentos excedentes não são verificados.
+Duas verificações de tipo geram apenas aviso e não interrompem a tradução: \texttt{grammar.\allowbreak lossy\_\allowbreak int\_\allowbreak conversion}, emitido quando um valor \texttt{float} é gravado em destino \texttt{int}, e \texttt{grammar.\allowbreak incompatible\_\allowbreak type\_\allowbreak conversion}, emitido para as demais conversões conhecidas como incompatíveis. Os tipos dinâmico, das variáveis do modo sem declaração de tipo, e desconhecido, das expressões cujo tipo o tradutor não consegue determinar, adiam a verificação para a execução (Subseção~\ref{subsec:analise-semantica}). Uma conversão incompatível com tipos conhecidos, como \texttt{int x = "abc";}, gera o aviso durante a tradução e é recusada pelo interpretador quando a instrução é executada, com o erro \texttt{interpreter.\allowbreak incompatible\_\allowbreak assignment} da Tabela~\ref{tab:ap-erros-execucao}. O número de argumentos de uma chamada não é comparado ao número de parâmetros: argumentos excedentes não são verificados.
 
 \section*{Erros detectados durante a execução}
 
-A Tabela~\ref{tab:ap-erros-execucao} lista os erros que o interpretador detecta ao executar as instruções. Eles interrompem a execução na instrução em que ocorrem, e a IDE indica a linha do código-fonte correspondente.
+A Tabela~\ref{tab:ap-erros-execucao} lista os erros que o interpretador detecta ao executar as instruções, com um exemplo de programa que produz cada um. Eles interrompem a execução na instrução em que ocorrem, e a IDE indica a linha do código-fonte correspondente. Os exemplos foram conferidos executando-os no núcleo. A leitura de uma variável declarada que ainda não recebeu valor não gera erro: em \texttt{int x; print(x);}, o programa escreve \texttt{null}.
+
+Há três razões para um erro ser detectado só na execução. A primeira é que ele depende de valores que só existem durante a execução, como a entrada lida pelo \texttt{scan} ou o índice calculado de um arranjo. A segunda é a tradução em uma única passagem: uma chamada a uma função que ainda não foi lida é aceita, pois a função pode estar declarada mais adiante no arquivo, e só o interpretador, que recebe o programa inteiro, descobre que ela não existe. A terceira é uma limitação do núcleo: os tipos dos operandos das operações aritméticas não são conferidos na tradução, nem no modo tipado, de modo que \texttt{"a" * 2} só é recusado na execução. Essa verificação poderia ser antecipada para a tradução no modo tipado, o que constitui uma limitação conhecida do núcleo. A ausência da função \texttt{main} é, em princípio, uma verificação semântica do programa inteiro; no núcleo, ela é feita pelo interpretador ao iniciar, antes da primeira instrução, porque é ele que procura o ponto de entrada.
 
 \begingroup\footnotesize
 \setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{9.4cm}|>{\raggedright\arraybackslash}p{5.4cm}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{5.6cm}|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{4.6cm}|}
 \caption{Erros detectados pelo interpretador durante a execução.}\label{tab:ap-erros-execucao}\\
 \hline
-\textbf{Situação detectada} & \textbf{Código} \\ \hline
+\textbf{Situação detectada} & \textbf{Exemplo} & \textbf{Código} \\ \hline
 \endfirsthead
 \hline
-\textbf{Situação detectada} & \textbf{Código} \\ \hline
+\textbf{Situação detectada} & \textbf{Exemplo} & \textbf{Código} \\ \hline
 \endhead
-Uso de nome que não corresponde a variável conhecida, no modo sem declaração explícita de tipo & \texttt{interpreter.\allowbreak variable\_\allowbreak not\_\allowbreak found} \\ \hline
-Leitura de variável que ainda não recebeu valor & \texttt{interpreter.\allowbreak variable\_\allowbreak not\_\allowbreak defined} \\ \hline
-Atribuição de valor de tipo incompatível com a variável, como uma cadeia em variável inteira & \texttt{interpreter.\allowbreak incompatible\_\allowbreak assignment} \\ \hline
-Retorno de valor de tipo incompatível com o tipo declarado da função & \texttt{interpreter.\allowbreak incompatible\_\allowbreak return} \\ \hline
-Operação aritmética com operando não numérico & \texttt{interpreter.\allowbreak arithmetic\_\allowbreak requires\_\allowbreak numeric} \\ \hline
-Operação unária com operando não numérico & \texttt{interpreter.\allowbreak unary\_\allowbreak arithmetic\_\allowbreak requires\_\allowbreak numeric} \\ \hline
-Leitura ou escrita fora dos limites de um arranjo & \texttt{interpreter.\allowbreak array\_\allowbreak read\_\allowbreak out\_\allowbreak of\_\allowbreak bounds} e \texttt{interpreter.\allowbreak array\_\allowbreak write\_\allowbreak out\_\allowbreak of\_\allowbreak bounds} \\ \hline
-Leitura de posição sem valor em arranjo dinâmico & \texttt{interpreter.\allowbreak array\_\allowbreak missing\_\allowbreak value} \\ \hline
-Programa sem a função \texttt{main} & \texttt{interpreter.\allowbreak no\_\allowbreak main\_\allowbreak function} \\ \hline
-Execução que ultrapassa o limite de 100\,000 instruções, como em um laço infinito & \texttt{interpreter.\allowbreak max\_\allowbreak instruction\_\allowbreak steps\_\allowbreak exceeded} \\ \hline
-Rótulo inexistente ou definido mais de uma vez no código intermediário & \texttt{interpreter.\allowbreak label\_\allowbreak not\_\allowbreak found} e \texttt{interpreter.\allowbreak label\_\allowbreak defined\_\allowbreak multiple\_\allowbreak times} \\ \hline
+Uso de nome que não corresponde a variável conhecida. Só ocorre no modo sem declaração de tipo, pois no modo tipado o mesmo erro é detectado antes, na tradução & \texttt{if (pronto)} sem atribuição anterior a \texttt{pronto} & \texttt{interpreter.\allowbreak variable\_\allowbreak not\_\allowbreak found} \\ \hline
+Atribuição de valor de tipo incompatível com a variável & \texttt{int x = "abc";} & \texttt{interpreter.\allowbreak incompatible\_\allowbreak assignment} \\ \hline
+Retorno de valor de tipo incompatível com o tipo declarado da função & \texttt{int f() \{ return true; \}} & \texttt{interpreter.\allowbreak incompatible\_\allowbreak return} \\ \hline
+Operação aritmética com operando não numérico & \texttt{string s = "a"; int x = s * 2;} & \texttt{interpreter.\allowbreak arithmetic\_\allowbreak requires\_\allowbreak numeric} \\ \hline
+Operação unária com operando não numérico & \texttt{string s = "a"; int x = -s;} & \texttt{interpreter.\allowbreak unary\_\allowbreak operation\_\allowbreak requires\_\allowbreak numeric} \\ \hline
+Leitura ou escrita fora dos limites de um arranjo & \texttt{int v[3]; v[5] = 1;} & \texttt{interpreter.\allowbreak array\_\allowbreak read\_\allowbreak out\_\allowbreak of\_\allowbreak bounds} e \texttt{interpreter.\allowbreak array\_\allowbreak write\_\allowbreak out\_\allowbreak of\_\allowbreak bounds} \\ \hline
+Leitura de posição sem valor em arranjo dinâmico & leitura de \texttt{v[2]} em um arranjo dinâmico que só recebeu dois elementos & \texttt{interpreter.\allowbreak array\_\allowbreak missing\_\allowbreak value} \\ \hline
+Programa sem a função \texttt{main} & programa com apenas \texttt{int inicio() \{ \ldots{} \}} & \texttt{interpreter.\allowbreak no\_\allowbreak main\_\allowbreak function} \\ \hline
+Execução que ultrapassa o limite de 100\,000 instruções & \texttt{while (true) \{ \}} & \texttt{interpreter.\allowbreak max\_\allowbreak instruction\_\allowbreak steps\_\allowbreak exceeded} \\ \hline
+Chamada a função que não foi declarada em nenhum ponto do programa: o interpretador não encontra o rótulo da função & \texttt{int x = soma(1, 2);} sem declarar \texttt{soma} & \texttt{interpreter.\allowbreak label\_\allowbreak not\_\allowbreak found} \\ \hline
+Duas funções com o mesmo nome: cada uma gera um rótulo, e o rótulo fica definido duas vezes & \texttt{int f()} declarada duas vezes & \texttt{interpreter.\allowbreak label\_\allowbreak defined\_\allowbreak multiple\_\allowbreak times} \\ \hline
 \end{longtable}
 \legend{Fonte: Elaborado pelo autor a partir do pacote \texttt{compiler}.}
 \endgroup

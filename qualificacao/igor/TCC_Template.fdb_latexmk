@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex TCC_Template"] 1796056382.37634 "TCC_Template.aux" "TCC_Template.bbl" "TCC_Template" 1796056384.97443 0
+["bibtex TCC_Template"] 1796056382.37634 "TCC_Template.aux" "TCC_Template.bbl" "TCC_Template" 1797019764.24316 0
   "./referencias.bib" 1795992037.43022 14960 338ab4cfd3bedad80209aee92a7ef253 ""
   "/usr/share/texlive/texmf-dist/bibtex/bib/abntex2/abntex2-options.bib" 1357081713 5396 4eb260dac60f150ae608d45252853090 ""
   "/usr/share/texlive/texmf-dist/bibtex/bst/abntex2/abntex2-alf.bst" 1543183680 60064 0819ac8568f9a482510a46e3a8a6f605 ""
-  "TCC_Template.aux" 1796056384.83391 152269 4177a21d25899bfbdcda8da6ea7d9614 "pdflatex"
+  "TCC_Template.aux" 1797019764.08684 152269 4177a21d25899bfbdcda8da6ea7d9614 "pdflatex"
   (generated)
   "TCC_Template.bbl"
   "TCC_Template.blg"
   (rewritten before read)
-["pdflatex"] 1796056382.39221 "TCC_Template.tex" "TCC_Template.pdf" "TCC_Template" 1796056384.97477 0
+["pdflatex"] 1797019761.29681 "TCC_Template.tex" "TCC_Template.pdf" "TCC_Template" 1797019764.24355 0
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc" 1775001600 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/adobe/courier/pcrb8r.tfm" 1136768653 1292 3059476c50a24578715759f22652f3d0 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/adobe/courier/pcrb8t.tfm" 1136768653 1384 87406e4336af44af883a035f17f319d9 ""
@@ -321,12 +321,12 @@
   "Figuras/compiler.png" 1795387669.83626 120073 4fb3dea68f0f6ee0b4e73dd30857813d ""
   "Figuras/esquema-banco-atual.tex" 1795389175.9989 9711 11fc12efbddc22e036747581c2847ff0 ""
   "Figuras/lex.png" 1795387669.83715 12923 ad1c33bc299a1871597b2a25efd6eaef ""
-  "TCC_Template.aux" 1796056384.83391 152269 4177a21d25899bfbdcda8da6ea7d9614 "pdflatex"
+  "TCC_Template.aux" 1797019764.08684 152269 4177a21d25899bfbdcda8da6ea7d9614 "pdflatex"
   "TCC_Template.bbl" 1796056382.38787 14200 24a271b5126984d58c1f2a717a882e5f "bibtex TCC_Template"
-  "TCC_Template.lof" 1796056384.84892 10557 da7616d2f1bc9a9a01ce03d248cdf03b "pdflatex"
-  "TCC_Template.lot" 1796056384.84892 4363 dfc4357a13b6af0930122666ee3f8e4e "pdflatex"
-  "TCC_Template.tex" 1796056374.30594 22595 a1b5b3d2a4a9a31444e55f56451368bb ""
-  "TCC_Template.toc" 1796056384.84892 15374 3f6a6b570128a0dac8ce7fe36e425e87 "pdflatex"
+  "TCC_Template.lof" 1797019764.10184 10557 da7616d2f1bc9a9a01ce03d248cdf03b "pdflatex"
+  "TCC_Template.lot" 1797019764.10184 4363 dfc4357a13b6af0930122666ee3f8e4e "pdflatex"
+  "TCC_Template.tex" 1796836259.96156 22712 0f4c078d1342b9926f81d6a441068a11 ""
+  "TCC_Template.toc" 1797019764.10184 15374 3f6a6b570128a0dac8ce7fe36e425e87 "pdflatex"
   "configcefetmglpd.cls" 1795986918.61551 32162 ee23759540c4395f83dc034e08d3981f ""
   "texto/anexos-termos.tex" 1795987927.21849 5394 bc704cab40c683cce8f0b05d830849a2 ""
   "texto/apendice-formulario-especialistas.tex" 1796056374.30844 13600 08f2d8941c4198107b82cc3595b18353 ""
@@ -335,13 +335,13 @@
   "texto/apendice-respostas.tex" 1796056374.30854 11409 8958a2b02ba0c0fe49221f229b27a79c ""
   "texto/apendice-verificacao.tex" 1796056374.30722 5510 004dccb747911fc2f7078b3b226950b2 ""
   "texto/apendice.tex" 1795986918.41213 4267 5e016231aea7bc36774e7e5b251afa4b ""
-  "texto/avaliacao-especialistas.tex" 1795995160.97651 47564 d20ff020064d8814ea0fb989de097a8e ""
+  "texto/avaliacao-especialistas.tex" 1797019761.09986 47686 e8e8d376ad168abb8ef617d34610775c ""
   "texto/avaliacao-estudantes.tex" 1795995160.97686 8010 1b8b6735cf9fd79be7987279b8b26fda ""
   "texto/avaliacao-sintese.tex" 1795987919.70961 9944 70a12b3da481d40c46dad67411046a7f ""
   "texto/consideracoes.tex" 1795987919.70731 9665 bbfc0ffbdb06c76a7e31aa4cef419ec1 ""
   "texto/desenvolvimento.tex" 1795987953.77618 75345 8e108ef1045b087830ea695f259ab339 ""
-  "texto/introducao.tex" 1796056374.30957 9143 6726e593cbf00c4b9b08f7b301feb9ed ""
-  "texto/metodologia.tex" 1796056374.30894 20914 e87b94b6f8ba738bffe42f1406bb36df ""
+  "texto/introducao.tex" 1796836259.96187 9156 55445ce2cf522c226bcba9bd02563b81 ""
+  "texto/metodologia.tex" 1797019761.09962 20990 d6dc6622c9e3683ccd99540d11193398 ""
   "texto/modelagem.tex" 1795999414.85915 17684 5dd90eff13b78e439f115ad14b06b513 ""
   "texto/proposta.tex" 1795986992.33888 10742 70ce14ab53d8952dcb96ebb08b90599d ""
   "texto/referencial.tex" 1795986992.33737 27336 6cf9029d3d4ddab12f62bf0624cfa72b ""

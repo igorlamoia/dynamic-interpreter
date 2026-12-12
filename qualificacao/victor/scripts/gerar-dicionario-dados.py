@@ -34,53 +34,69 @@ def tipo(column):
 
 
 tables = sorted(Base.metadata.tables.values(), key=lambda table: table.name)
-rows = [r'''% Gerado por scripts/gerar-dicionario-dados.py. Não editar manualmente.
+
+
+def chaves(table, column):
+    """Chaves, referências e índices de um atributo, na ordem em que aparecem na tabela."""
+    keys = []
+    if column.primary_key:
+        keys.append('PK' + (' composta' if len(table.primary_key.columns) > 1 else ''))
+    if column.unique:
+        keys.append('UQ')
+    for constraint in table.constraints:
+        if type(constraint).__name__ == 'UniqueConstraint' and len(constraint.columns) > 1 and column.name in constraint.columns:
+            keys.append('UQ conjunta (' + ', '.join(code(c.name) for c in constraint.columns) + ')')
+    for fk in sorted(column.foreign_keys, key=lambda item: item.target_fullname):
+        text = 'FK: ' + code(fk.target_fullname)
+        if fk.ondelete:
+            text += '; exclusão: ' + code(fk.ondelete)
+        keys.append(text)
+    for index in sorted(table.indexes, key=lambda i: i.name):
+        cols = [c.name for c in index.columns]
+        if cols[0] == column.name:
+            keys.append('Índice' + (' (com ' + ', '.join(code(c) for c in cols[1:]) + ')' if len(cols) > 1 else ''))
+    return '; '.join(keys) or '--'
+
+
+def tipo_completo(column):
+    values = getattr(column.type, 'enums', None)
+    if values:
+        return r'\texttt{ENUM}: ' + ', '.join(code(v) for v in values)
+    return tipo(column)
+
+
+rows = [r"""% Gerado por scripts/gerar-dicionario-dados.py. Não editar manualmente.
 \chapter[APÊNDICE D -- DICIONÁRIO DE DADOS]{\parbox{0.9\textwidth}{\centering APÊNDICE D \textendash{} DICIONÁRIO DE DADOS}}
 \label{ap:dicionario-dados}
 
-Este apêndice documenta os modelos SQLAlchemy de \texttt{backend/app/models}, sem consultar um banco em execução. Os tipos são apresentados para o dialeto PostgreSQL. PK identifica chave primária; FK, chave estrangeira; UQ, unicidade; e a coluna Nulo informa se o atributo admite valor nulo. Os valores enumerados, as restrições compostas e os índices declarados são registrados após cada tabela. Uma FK sem ação de exclusão explicitada não equivale a uma cascata de exclusão no banco. Todos os atributos de texto foram declarados como \texttt{VARCHAR} sem tamanho máximo, indicados como \texttt{VARCHAR (sem limite)}. No PostgreSQL, esse tipo aceita cadeias de qualquer comprimento, até o limite de 1~GB por valor, e, na versão examinada, nem o banco nem os esquemas de entrada da API impõem um tamanho máximo a esses atributos.
+Este apêndice documenta, na Tabela~\ref{tab:dicionario-dados}, as onze tabelas do banco de dados da plataforma, a partir das classes de modelo do SQLAlchemy, sem consultar um banco em execução. Os tipos são apresentados para o dialeto PostgreSQL; nos tipos enumerados, a coluna Tipo lista os valores aceitos. Na coluna Chaves e índices, PK identifica a chave primária, FK a chave estrangeira e UQ a restrição de unicidade, e Índice marca o atributo que inicia um índice declarado. A coluna Nulo informa se o atributo admite valor nulo. Uma FK sem ação de exclusão explicitada não equivale a uma cascata de exclusão no banco. Todos os atributos de texto foram declarados como \texttt{VARCHAR} sem tamanho máximo, indicados como \texttt{VARCHAR (sem limite)}. No PostgreSQL, esse tipo aceita cadeias de qualquer comprimento, até o limite de 1~GB por valor.
 
-O relacionamento ORM de submissão com publicação utiliza os identificadores de lista e turma, mas não declara uma FK composta correspondente. Cascatas definidas apenas por \texttt{relationship} pertencem ao ORM, não às restrições SQL listadas aqui. A tabela técnica \texttt{alembic\_version}, mantida pelo Alembic, não integra o conjunto de entidades de domínio.
-''']
+O relacionamento ORM de submissão com publicação utiliza os identificadores de lista e turma, mas não declara uma FK composta correspondente. A tabela técnica \texttt{alembic\_version}, mantida pelo Alembic, não integra o conjunto de entidades de domínio.
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.75cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{3.3cm}|c|>{\raggedright\arraybackslash}p{4.6cm}|}
+\caption{Dicionário de dados das tabelas da plataforma.}\label{tab:dicionario-dados}\\
+\hline
+\textbf{Tabela} & \textbf{Atributo} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Chaves e índices} \\ \hline
+\endfirsthead
+\hline
+\textbf{Tabela} & \textbf{Atributo} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Chaves e índices} \\ \hline
+\endhead
+\multicolumn{5}{r}{\textit{continua na próxima página}} \\
+\endfoot
+\endlastfoot"""]
 for table in tables:
-    # Reserva a altura estimada da tabela e das notas: tabelas curtas não se dividem entre páginas.
-    altura = 2.2 + 0.75 * (len(table.columns) + 1)
-    altura += sum(0.45 * (2 if 'TIMESTAMP' in str(c.type.compile(dialect=postgresql.dialect())) else (1 if c.foreign_keys and any(fk.ondelete for fk in c.foreign_keys) else 0)) for c in table.columns)
-    altura += 0.75 * (len([c for c in table.columns if getattr(c.type, 'enums', None)]) + len([x for x in table.constraints if type(x).__name__ in ('CheckConstraint',) or (type(x).__name__ in ('PrimaryKeyConstraint','UniqueConstraint') and len(x.columns) > 1)]) + len(table.indexes))
-    rows.append(r'\needspace{' + format(min(altura, 22.0), '.1f') + 'cm}')
-    rows += [r'\section*{'+code(table.name)+'}', r'\begingroup\footnotesize', r'\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}', r'\noindent\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.28\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.23\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.09\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.40\linewidth-2\tabcolsep-5\arrayrulewidth\relax}|}',r'\hline', r'\textbf{Atributo} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Chaves e referências} \\ \hline']
-    for column in table.columns:
-        keys = []
-        if column.primary_key:
-            keys.append('PK')
-        if column.unique:
-            keys.append('UQ')
-        for fk in sorted(column.foreign_keys, key=lambda item: item.target_fullname):
-            text = 'FK: ' + code(fk.target_fullname)
-            if fk.ondelete:
-                text += '; exclusão: ' + code(fk.ondelete)
-            keys.append(text)
-        rows.append(' & '.join([code(column.name), tipo(column), 'Sim' if column.nullable else 'Não', '; '.join(keys) or '--']) + r' \\ \hline')
-    rows += [r'\end{tabular}', r'\par\medskip']
-    notes = []
-    for column in table.columns:
-        values = getattr(column.type, 'enums', None)
-        if values:
-            notes.append(code(column.name)+': '+', '.join(code(v) for v in values)+'.')
-    for constraint in sorted(table.constraints, key=lambda c: (type(c).__name__, str(c.name))):
-        kind = type(constraint).__name__
-        columns = ', '.join(code(c.name) for c in constraint.columns)
-        if kind == 'PrimaryKeyConstraint' and len(constraint.columns)>1:
-            notes.append('Chave primária composta: '+columns+'.')
-        elif kind == 'UniqueConstraint' and len(constraint.columns)>1:
-            notes.append('Unicidade conjunta: '+columns+'.')
-        elif kind == 'CheckConstraint':
-            notes.append('Restrição '+code(constraint.name)+': '+code(constraint.sqltext)+'.')
-    for index in sorted(table.indexes, key=lambda i: i.name):
-        notes.append('Índice '+code(index.name)+' sobre '+', '.join(code(c.name) for c in index.columns)+'.')
-    if notes:
-        rows += [r'\begin{itemize}', *[r'\item '+note for note in notes], r'\end{itemize}']
-    rows += [r'\endgroup', '']
+    cols = list(table.columns)
+    checks = [c for c in sorted(table.constraints, key=lambda c: str(c.name)) if type(c).__name__ == 'CheckConstraint']
+    for i, column in enumerate(cols):
+        name = code(table.name) if i == 0 else ''
+        last = i == len(cols) - 1 and not checks
+        rows.append(' & '.join([name, code(column.name), tipo_completo(column), 'Sim' if column.nullable else 'Não', chaves(table, column)])
+                    + r' \\ ' + (r'\hline' if last else r'\cline{2-5}'))
+    for j, check in enumerate(checks):
+        rows.append(r' & \multicolumn{4}{>{\raggedright\arraybackslash}p{11.9cm}|}{Restrição ' + code(check.name) + ': ' + code(check.sqltext) + r'} \\ ' + (r'\hline' if j == len(checks) - 1 else r'\cline{2-5}'))
+rows += [r'\end{longtable}', r'\vspace{-0.8\baselineskip}', r'\begin{center}\footnotesize Fonte: Elaborado pelo autor a partir das classes de modelo do SQLAlchemy.\end{center}', r'\endgroup']
 (VOLUME/'texto/dicionario-dados.tex').write_text('\n'.join(rows).rstrip()+'\n')
 
 # Modelo lógico em notação de pé de galinha: cada tabela mostra todos os seus atributos,
@@ -88,7 +104,7 @@ for table in tables:
 # própria, sem trechos compartilhados com outras linhas.
 from itertools import product
 
-W, ROW, GAP, GW = 5.4, 0.5, 0.8, 2.6
+W, ROW, GAP, GW = 6.8, 0.5, 0.8, 2.6
 columns_x = [0.0, W + GW, 2 * (W + GW)]
 layout = [
     ['exercise_list_items', 'exercises', 'test_cases', 'languages'],
@@ -106,6 +122,13 @@ def plain(value):
 def key_label(column):
     keys = (['PK'] if column.primary_key else []) + (['FK'] if column.foreign_keys else []) + (['UQ'] if column.unique else [])
     return ', '.join(keys)
+
+
+def tipo_curto(column):
+    if getattr(column.type, 'enums', None):
+        return 'ENUM'
+    compiled = str(column.type.compile(dialect=postgresql.dialect()))
+    return {'TIMESTAMP WITH TIME ZONE': 'TIMESTAMPTZ', 'TIMESTAMP WITHOUT TIME ZONE': 'TIMESTAMP'}.get(compiled, compiled)
 
 
 by_name = {table.name: table for table in tables}
@@ -285,7 +308,7 @@ for table in tables:
     fig.append(rf'\node[head] at ({x:.2f},{top:.2f}) {{{plain(table.name)}}};')
     for column in table.columns:
         y, h = row_top[(table.name, column.name)]
-        label = r'\makebox[1.3cm][l]{\textsf{\scriptsize ' + key_label(column) + '}}' + plain(column.name)
+        label = r'\makebox[1.3cm][l]{\textsf{\scriptsize ' + key_label(column) + '}}' + plain(column.name) + r'\hfill\textsf{\scriptsize ' + tipo_curto(column) + '}'
         fig.append(rf'\node[cell,minimum height={h:.2f}cm] at ({x:.2f},{y:.2f}) {{{label}}};')
     fig.append(rf'\draw[semithick] ({x:.2f},{top:.2f}) rectangle ({x + W:.2f},{bottom:.2f});')
 legend_y = min(box[3] for box in boxes.values()) - 0.9

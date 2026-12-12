@@ -1,0 +1,77 @@
+% Diagrama de classes UML do núcleo. Fonte: packages/compiler/src (lexer, token, ir, interpreter).
+% Mostra apenas os atributos e métodos citados no texto.
+\begin{tikzpicture}[
+  font=\scriptsize,
+  classe/.style={draw, rectangle split, rectangle split parts=3, rectangle split part fill={gray!15,white,white},
+                 rectangle split part align={center,left,left}, text width=#1, inner sep=3pt, anchor=north},
+  classe/.default=5.4cm,
+  simples/.style={draw, align=center, fill=gray!15, inner sep=3pt, text width=3.9cm, minimum height=0.55cm},
+  heranca/.style={-{Triangle[open,length=2.6mm,width=2.6mm]}},
+  dep/.style={dashed,-{Stealth[length=2mm]}},
+  assoc/.style={-{Stealth[length=2mm]}},
+  comp/.style={{Diamond[length=3mm,width=2mm]}-{Stealth[length=2mm]}},
+  agreg/.style={{Diamond[open,length=3mm,width=2mm]}-{Stealth[length=2mm]}},
+  rot/.style={font=\tiny, fill=white, inner sep=1pt}
+]
+  \providecommand{\cab}[1]{\begin{minipage}{\linewidth}\centering #1\end{minipage}}
+  % Linha 1: análise léxica.
+  \node[classe=4.9cm] (config) at (-6.6,0) {\cab{\guillemotleft type\guillemotright\\\textbf{LexerConfig}}
+    \nodepart{second} \texttt{customKeywords}\\\texttt{operatorWordMap}\\\texttt{booleanLiteralMap}\\\texttt{blockDelimiters}\\\texttt{statementTerminatorLexeme}\\\texttt{indentationBlock}
+    \nodepart{third} };
+  \node[classe] (lexer) at (0,0) {\cab{\textbf{Lexer}}
+    \nodepart{second} \texttt{source: string}\\\texttt{tokens: Token[]}\\\texttt{keywordMap: KeywordMap}
+    \nodepart{third} \texttt{+scanTokens(): Token[]}\\\texttt{+peek(): string}\\\texttt{+advance(): void}\\\texttt{+addToken(type, lexeme): void}};
+  \node[classe=4.8cm] (fabrica) at (7.2,0) {\cab{\textbf{LexerScannerFactory}}
+    \nodepart{second}
+    \nodepart{third} \underline{\texttt{+getInstance(char, lexer):}}\\\underline{\texttt{\ \ LexerScanner}}};
+
+  % Linha 2.
+  \node[classe=3.6cm] (token) at (0,-4.8) {\cab{\textbf{Token}}
+    \nodepart{second} \texttt{type: number}\\\texttt{lexeme: string}\\\texttt{line: number}\\\texttt{column: number}
+    \nodepart{third} };
+  \node[classe=4.0cm] (scanner) at (7.2,-4.8) {\cab{\guillemotleft abstract\guillemotright\\\textbf{\textit{LexerScanner}}}
+    \nodepart{second} \texttt{\#lexer: Lexer}
+    \nodepart{third} \texttt{\textit{+run(): void}}};
+
+  % Linha 3: scanners concretos, ligados a um barramento comum.
+  \foreach \nome/\x/\y in {CommentScanner/3.0/-8.4, IdentifierScanner/7.2/-8.4, NumberScanner/11.4/-8.4,
+                          StringScanner/3.0/-9.4, SymbolAndOperatorScanner/7.2/-9.4, StatementTerminatorScanner/11.4/-9.4}
+    \node[simples] (\nome) at (\x,\y) {\textbf{\nome}};
+  \coordinate (bus) at (7.2,-7.6);
+  \draw (0.85,-7.6) -- (11.4,-7.6);
+  \draw[heranca] (bus) -- (scanner.south);
+  \foreach \nome in {CommentScanner, IdentifierScanner, NumberScanner}
+    \draw (\nome.north) -- (\nome.north |- bus);
+  \foreach \nome/\gx in {StringScanner/0.85, SymbolAndOperatorScanner/5.1, StatementTerminatorScanner/9.3}
+    \draw (\nome.west) -- (\gx,0 |- \nome.west) -- (\gx,-7.6);
+
+  % Relações da análise léxica.
+  \draw[dep] (lexer.west |- config.east) -- node[rot, above] {\guillemotleft use\guillemotright} (config.east);
+  \draw[dep] (lexer.east |- fabrica.west) -- node[rot, above] {\guillemotleft use\guillemotright} (fabrica.west);
+  \draw[dep] (fabrica.south) -- node[rot, right] {\guillemotleft create\guillemotright} (scanner.north);
+  \draw[assoc] (scanner.west) -| node[rot, pos=0.25, above] {lexer} ($(lexer.south)+(2.3,0)$);
+  \draw[comp] (lexer.south) -- node[rot, right] {produz} node[rot, pos=0.8, left] {1..*} (token.north);
+
+  % Linhas 4 e 5: análise sintática, emissão e execução.
+  \node[classe=4.0cm] (grammar) at (-6.4,-11.0) {\cab{\guillemotleft type\guillemotright\\\textbf{GrammarConfig}}
+    \nodepart{second} \texttt{semicolonMode}\\\texttt{blockMode}\\\texttt{typingMode}\\\texttt{arrayMode}
+    \nodepart{third} };
+  \node[classe] (iter) at (0,-11.0) {\cab{\textbf{TokenIterator}}
+    \nodepart{second} \texttt{-tokens: Token[]}\\\texttt{-index: number}\\\texttt{+emitter: Emitter}\\\texttt{-grammar: GrammarConfig}\\\texttt{-scopes: Scope[]}\\\texttt{-functions: Map}
+    \nodepart{third} \texttt{+peek(): Token}\\\texttt{+next(): Token}\\\texttt{+consume(type): Token}\\\texttt{+match(type): boolean}\\\texttt{+generateIntermediateCode():}\\\texttt{\ \ Instruction[]}};
+  \node[classe=5.0cm] (emitter) at (7.2,-11.0) {\cab{\textbf{Emitter}}
+    \nodepart{second} \texttt{-instructions: Instruction[]}
+    \nodepart{third} \texttt{+emit(op, result, op1, op2)}\\\texttt{+newTemp(): string}\\\texttt{+newLabel(): string}\\\texttt{+getInstructions():}\\\texttt{\ \ Instruction[]}};
+  \node[classe=3.6cm] (instr) at (7.2,-15.6) {\cab{\guillemotleft interface\guillemotright\\\textbf{Instruction}}
+    \nodepart{second} \texttt{op: OpName}\\\texttt{result: string}\\\texttt{operand1}\\\texttt{operand2}
+    \nodepart{third} };
+  \node[classe] (interp) at (0,-17.8) {\cab{\textbf{Interpreter}}
+    \nodepart{second} \texttt{-program: Instruction[]}\\\texttt{-variables: Map}\\\texttt{-labels: Map}\\\texttt{-callStack: CallFrame[]}\\\texttt{-instructionPointer: number}
+    \nodepart{third} \texttt{+execute(): Promise<void>}\\\texttt{+startDebug(): DebugSnapshot}\\\texttt{+continueDebug()}};
+
+  \draw[agreg] (iter.north) -- node[rot, right] {percorre} node[rot, pos=0.85, left] {*} (token.south);
+  \draw[dep] (iter.west |- grammar.east) -- node[rot, above] {\guillemotleft use\guillemotright} (grammar.east);
+  \draw[comp] (iter.east |- emitter.west) -- node[rot, above] {1} (emitter.west);
+  \draw[comp] (emitter.south) -- node[rot, right] {gera} node[rot, pos=0.8, left] {*} (instr.north);
+  \draw[assoc] (interp.east) -| node[rot, pos=0.25, above] {executa} node[rot, pos=0.92, right] {*} (instr.south);
+\end{tikzpicture}

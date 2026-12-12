@@ -59,6 +59,7 @@ O núcleo implementado neste trabalho cobre as fases de análise e a geração d
 % ----------------------------------------------------------------------------------------------
 
 \subsection{A Análise Léxica e o Reconhecimento de \textit{Tokens}}
+\label{subsec:analise-lexica-tokens}
 
 A análise léxica, frequentemente denominada \textit{scanner}, constitui a primeira fase do processo de compilação. A função primária deste módulo é realizar a leitura do programa fonte, caractere por caractere, e agrupá-los logicamente em unidades com significado gramatical, denominadas lexemas, conforme exemplificado na Figura \ref{fig:lexemas_nystrom}. Durante essa varredura, o analisador léxico também filtra as informações que não têm relevância para as fases posteriores, descartando espaços em branco, tabulações e comentários inseridos pelo programador \cite{aho1995}.
 
@@ -71,6 +72,8 @@ A análise léxica, frequentemente denominada \textit{scanner}, constitui a prim
 \end{figure}
 
 Lexema e \textit{token} são conceitos distintos. \citeonline{cooper2012} explicam que um lexema é a sequência exata de caracteres no código-fonte que representa uma unidade léxica, ou seja, é a \textit{string} literal que foi digitada pelo usuário, como por exemplo a sequência ``123'' ou ``var''. O \textit{token}, por sua vez, é a representação lógica ou estrutura de dados gerada a partir desse lexema. Ele encapsula a classificação da unidade (sua classe ou categoria sintática, como identificador, palavra reservada ou operador) e, frequentemente, o valor original do lexema e sua posição no texto (linha e coluna) para auxiliar na emissão de erros sintáticos e semânticos, como detalha \citeonline{nystrom2021}.
+
+Entre os lexemas com forma de identificador, alguns são palavras especiais da linguagem, como \texttt{if} e \texttt{while}. \citeonline{sebesta2018} distingue dois tratamentos para essas palavras. Uma palavra-chave é especial apenas em certos contextos e pode ser usada como nome fora deles: em Fortran, \texttt{Integer Real} declara uma variável chamada \texttt{Real}, e \texttt{Real Integer}, uma variável chamada \texttt{Integer}. Uma palavra reservada, por outro lado, não pode ser usada como nome. Para o autor, palavras reservadas são a melhor escolha de projeto, porque a possibilidade de redefinir palavras-chave torna os programas confusos; o custo é reduzir os nomes disponíveis ao programador, problema que se agrava em linguagens com muitas palavras reservadas, como o COBOL, que tem cerca de 300. No analisador léxico, as palavras reservadas são reconhecidas pelo mesmo padrão dos identificadores, e uma consulta a uma tabela de palavras reservadas decide se o lexema lido produz o \textit{token} de uma palavra reservada ou o de um identificador \cite{aho1995}.
 
 Para que o analisador léxico consiga identificar e classificar esses lexemas corretamente, a micro-sintaxe da linguagem de programação precisa ser formalmente descrita. Isso é feito com expressões regulares, uma notação concisa para especificar a estrutura exata de cada tipo de \textit{token} (como, por exemplo, a regra que define que um identificador deve começar com uma letra seguida de letras ou dígitos). As expressões regulares descrevem conjuntos de cadeias de caracteres chamados de linguagens regulares, que figuram entre as linguagens mais simples na hierarquia das linguagens formais \cite{price2001}.
 
@@ -134,28 +137,7 @@ Na prática, isso significa que a geração de código pode ocorrer concomitante
 
 O núcleo do projeto gera código de três endereços durante a análise sintática, dessa forma dirigida pela sintaxe. A classe \texttt{Emitter} cria variáveis temporárias (\texttt{\_\_temp0}, \texttt{\_\_temp1}, \ldots) para os resultados parciais e rótulos (\texttt{\_\_label0}, \texttt{\_\_label1}, \ldots) para as estruturas de controle, que viram sequências de rótulos e saltos (Subseção~\ref{subsec:geracao-codigo-intermediario}). A IDE mostra essa lista de instruções ao estudante, que pode ver como uma expressão ou um laço do seu programa se decompõe em operações elementares.
 
-%--------------------------------------------------------------------------------------------------------------
-\subsection{Otimização de Código e Eficiência Computacional}
-
-A otimização, situada entre a geração de código intermediário e a geração de código objeto, refina a representação interna do programa para torná-la mais performática. O objetivo é reduzir o tempo de execução, o consumo de memória e o gasto de energia do \textit{hardware}. Durante esse estágio, o compilador substitui instruções genéricas por variantes mais ágeis e semanticamente equivalentes. Um exemplo clássico é o dobramento de constantes (\textit{constant folding}), que antecipa cálculos de valores fixos para o tempo de compilação, evitando que sejam processados repetidamente durante a execução \cite{aho1995,cooper2012}.
-
-Para que uma técnica de otimização seja considerada válida, ela precisa ser segura e rentável. O princípio da segurança exige que qualquer modificação preserve o comportamento original do algoritmo, garantindo que o resultado final do programa não seja alterado. Já o princípio da rentabilidade assegura que a mudança estrutural resulte em um ganho de desempenho real e mensurável, justificando o tempo adicional despendido pelo compilador para realizar tal transformação \cite{price2001}.
-
-Quanto à sua abrangência, o processo de otimização opera em diferentes níveis de profundidade, sendo categorizado em quatro escopos principais:
-
-\begin{itemize}
-    \item \textbf{Otimização Local:} Concentra-se na análise de blocos básicos, que são sequências de instruções sem desvios internos. Nesse nível, é comum o uso de Grafos Acíclicos Dirigidos (GADs) para identificar e remover subexpressões redundantes e otimizar o uso de variáveis locais.
-    
-    \item \textbf{Otimização Regional:} Estende a análise para grupos de blocos básicos, focando prioritariamente em laços de repetição (\textit{loops}). Como a maior parte do tempo de execução de um software costuma ocorrer dentro desses ciclos, melhorias aplicadas aqui geram impactos significativos no desempenho global.
-    
-    \item \textbf{Otimização Global (Intraprocedural):} Examina o contexto completo de uma função ou procedimento. Através de análises detalhadas de fluxo de dados, o compilador consegue identificar oportunidades de melhoria que não seriam visíveis em uma inspeção puramente local.
-    
-    \item \textbf{Otimização Interprocedural:} Atua de forma macro, atravessando as fronteiras entre os diferentes módulos e funções do programa. Isso possibilita técnicas agressivas como a substituição em linha (\textit{inlining}), onde o corpo de uma função é inserido diretamente no local da chamada, eliminando os custos computacionais associados ao desvio de execução e troca de contexto \cite{cooper2012}.
-\end{itemize}
-
-De maneira geral, a maioria das rotinas de otimização ocorre em duas fases complementares: primeiro, uma análise estática para mapear o fluxo de controle e dependências; segundo, a transformação sintática que efetivamente reescreve o código. Entre as manobras mais frequentes, destacam-se a eliminação de código morto (instruções inacessíveis), o deslocamento de cálculos para fora de laços e a simplificação de redundâncias aritméticas \cite{aho1995}.
-
-No núcleo do projeto, as instruções vão do emissor ao interpretador sem passar por otimização. Assim, a lista que a IDE mostra ao estudante corresponde diretamente ao código que ele escreveu, instrução por instrução.
+O otimizador, fase que reescreve o código intermediário para torná-lo mais eficiente, não faz parte deste trabalho: no núcleo do projeto, as instruções vão do emissor ao interpretador sem passar por otimização. Assim, a lista que a IDE mostra ao estudante corresponde diretamente ao código que ele escreveu, instrução por instrução.
 
 \subsection{Geração de Código Objeto e Mapeamento de Arquitetura}
 
@@ -203,7 +185,7 @@ Essa combinação torna o XP particularmente adequado a equipes reduzidas, nas q
 \subsection{Testes Automatizados e \textit{Test-Driven Development} (TDD)}
 \label{subsec:testes-tdd}
 
-A garantia da qualidade de um software exige a validação contínua de seus comportamentos. Em projetos modernos, a automação de testes complementa a verificação manual e auxilia os desenvolvedores a detectar regressões nos comportamentos cobertos ao alterar, refatorar e evoluir o código. Essa prevenção contra a quebra de comportamentos já consolidados é conhecida como teste de regressão. Além de atestar o funcionamento da aplicação, os testes automatizados atuam como uma documentação viva e executável das regras de negócio do sistema \cite{aniche2012}. %
+A garantia da qualidade de um software envolve duas atividades complementares. A verificação confere se o produto foi construído corretamente, isto é, se o código se comporta conforme a especificação; a validação confere se o produto certo foi construído, isto é, se ele atende às necessidades de quem o usa \cite{sommerville2018}. Os testes automatizados tratados nesta seção são, sobretudo, um instrumento de verificação, e a validação depende da avaliação com usuários. Em projetos modernos, a automação de testes complementa a verificação manual e auxilia os desenvolvedores a detectar regressões nos comportamentos cobertos ao alterar, refatorar e evoluir o código. Essa prevenção contra a quebra de comportamentos já consolidados é conhecida como teste de regressão. Além de atestar o funcionamento da aplicação, os testes automatizados atuam como uma documentação viva e executável das regras de negócio do sistema \cite{aniche2012}. %
 
 Nesse contexto, destaca-se a prática do \textit{Test-Driven Development} (Desenvolvimento Guiado por Testes). O TDD inverte o ciclo tradicional de engenharia, exigindo que o desenvolvedor escreva um teste automatizado antes mesmo de implementar a funcionalidade do sistema \cite{aniche2012,martin_coder}.
 
@@ -213,17 +195,34 @@ O processo segue um ciclo de três etapas fundamentais, muitas vezes chamado de 
     \centering
     \caption{Ciclo de Desenvolvimento Guiado por Testes (TDD).}
     \label{fig:ciclo_tdd}
-    \includegraphics[width=0.8\textwidth]{Figuras/TDD.png}
-    \legend{Fonte: \citeonline{firminiq2024}.}
+    \resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+        etapa/.style={circle, minimum size=2.9cm, align=center, font=\small\bfseries, text=white},
+        nota/.style={draw=gray!60, rounded corners=2pt, fill=gray!8, font=\footnotesize, align=center, inner sep=4pt, text width=3.4cm},
+        seta/.style={-{Stealth[length=3mm]}, line width=1.4pt, gray!70}
+    ]
+        \node[etapa, fill=red!70!black] (vermelho) at (90:3cm) {Escrever um\\teste que falha};
+        \node[etapa, fill=green!50!black] (verde) at (-30:3cm) {Fazer o\\teste passar};
+        \node[etapa, fill=blue!55!black] (refatora) at (210:3cm) {Refatorar};
+        \draw[seta] (vermelho) to[bend left=25] (verde);
+        \draw[seta] (verde) to[bend left=25] (refatora);
+        \draw[seta] (refatora) to[bend left=25] (vermelho);
+        \node[font=\Large\bfseries, gray!70] at (0,0) {TDD};
+        \node[nota, right=0.6cm of vermelho] {O teste descreve o comportamento desejado e falha, pois o código ainda não existe};
+        \node[nota, right=0.4cm of verde] {Escreve-se o código mais simples que faz o teste passar};
+        \node[nota, left=0.4cm of refatora] {Melhora-se a estrutura do código, mantendo os testes aprovados};
+        \node[nota, left=0.6cm of vermelho, text width=2.2cm] {Início do ciclo};
+    \end{tikzpicture}}
+    \legend{Fonte: Elaborado pelo autor, com base em \citeonline{aniche2012}.}
 \end{figure}
 
 O TDD também orienta o \textit{design} do software. Ao escrever o teste primeiro, o desenvolvedor atua como o primeiro cliente do próprio código, o que o obriga a pensar na interface pública da classe, em suas dependências e em sua responsabilidade. Dificuldades na escrita de um teste, como a necessidade de configurações complexas ou o uso excessivo de dependências simuladas (\textit{mock objects}), costumam indicar alto acoplamento e baixa coesão \cite{martin_clean}. %
 
-Para maximizar a eficiência de execução e manutenção, a estratégia de testes de um sistema deve ser distribuída em diferentes níveis de granularidade, conceito frequentemente ilustrado pela Pirâmide de Testes. A base da pirâmide é composta pelos testes de unidade, que são rápidos, isolados e verificam o comportamento de pequenas partes do código, como classes ou métodos específicos. O nível intermediário abriga os testes de integração, responsáveis por garantir a correta comunicação entre os componentes internos e sistemas de infraestrutura externos, como bancos de dados ou serviços de terceiros. No topo da pirâmide estão os testes de ponta a ponta (\textit{end-to-end}) e de aceitação, que validam o sistema inteiro através da interface com o usuário, simulando o comportamento real da aplicação de forma mais custosa e lenta \cite{aniche2012,silveira2012}. %
+Para maximizar a eficiência de execução e manutenção, a estratégia de testes de um sistema deve ser distribuída em três níveis, que diferem pelo tamanho da parte do sistema exercitada em cada teste: unidade, integração e ponta a ponta. Essa distribuição costuma ser ilustrada pela Pirâmide de Testes. A base da pirâmide é composta pelos testes de unidade, que são rápidos, isolados e verificam o comportamento de pequenas partes do código, como classes ou métodos específicos. O nível intermediário abriga os testes de integração, responsáveis por garantir a correta comunicação entre os componentes internos e sistemas de infraestrutura externos, como bancos de dados ou serviços de terceiros. No topo da pirâmide estão os testes de ponta a ponta (\textit{end-to-end}) e de aceitação, que validam o sistema inteiro através da interface com o usuário, simulando o comportamento real da aplicação de forma mais custosa e lenta \cite{aniche2012,silveira2012}. A forma de pirâmide indica que os testes devem ser mais numerosos na base e menos numerosos no topo. A Figura~\ref{fig:piramide-testes}, no Capítulo~\ref{cap:testes}, mostra como os testes deste trabalho se distribuem pelos três níveis e a ferramenta usada em cada um. %
 
 Por fim, do ponto de vista arquitetural, os testes devem ser tratados como componentes essenciais do sistema. Contudo, para que não se tornem frágeis e difíceis de manter, eles devem ser desacoplados de elementos voláteis, como a Interface de Usuário (UI) ou as ferramentas de persistência. Uma arquitetura limpa e bem projetada permite que as regras de negócio centrais sejam exaustivamente testadas de forma isolada, garantindo execuções rápidas e \textit{feedback} imediato para a equipe de desenvolvimento \cite{martin_clean}. %
 
-No projeto, o núcleo de tradução é testado com Vitest e o serviço de \textit{back-end} com pytest, e as duas suítes rodam na integração contínua (Seção~\ref{sec:metodologia-testes}). O ciclo do TDD foi usado sobretudo em construções como o terminador de instrução configurável e o modo de blocos por indentação, em que uma alteração pequena no analisador léxico podia quebrar programas que antes eram aceitos. Como o núcleo não depende da interface, as regras da linguagem são testadas de forma isolada, como recomenda \citeonline{martin_clean}.
+No projeto, o núcleo de tradução é testado com Vitest e o serviço de \textit{back-end} com pytest, e as duas suítes rodam na integração contínua (Seção~\ref{sec:metodologia-testes}). O ciclo do TDD foi seguido ao longo do desenvolvimento do núcleo e foi mais útil em construções como o terminador de instrução configurável e o modo de blocos por indentação, em que uma alteração pequena no analisador léxico podia quebrar programas que antes eram aceitos. Como o núcleo não depende da interface, as regras da linguagem são testadas de forma isolada, como recomenda \citeonline{martin_clean}.
 
 \subsection{Arquitetura Limpa e Separação de Responsabilidades}
 
@@ -231,7 +230,7 @@ O projeto arquitetural do sistema foi concebido sob a ótica da Separação de R
 
 No que tange à camada de dados, a persistência foi abstraída por uma ferramenta de Mapeamento Objeto-Relacional (ORM), o SQLAlchemy. O ORM reduz a discrepância entre o paradigma relacional e o orientado a objetos, mitigando a dependência direta de consultas SQL. Essa prática garante que o banco de dados seja tratado estritamente como um detalhe de infraestrutura de baixo nível, impedindo que sua estrutura tabular polua a lógica central e as regras de negócio do domínio \cite{martin_clean,silveira2012}.
 
-A arquitetura usa também Padrões de Projeto (\textit{Design Patterns}) na construção do compilador. O uso do padrão \textit{Factory}, por exemplo, foi empregado para encapsular a lógica complexa de instanciação dos componentes de análise (\textit{Lexer} e \textit{Scanners}). Essa abordagem centraliza a decisão de criação de objetos, favorecendo a coesão e reduzindo o acoplamento \cite{silveira2012}.
+A arquitetura usa também padrões de projeto na construção do compilador. Um padrão de projeto descreve uma solução recorrente para um problema de organização do código, como a criação de objetos ou a troca de algoritmos ou o percurso de uma coleção. O compilador usa três deles, descritos na Seção~\ref{sec:modelagem-arquitetura}: o \textit{Factory Method}, que encapsula a escolha do analisador léxico especializado adequado a cada caractere; o \textit{Strategy}, que dá a todos esses analisadores a mesma interface, de modo que possam ser trocados sem alterar quem os usa; e o \textit{Iterator}, que dá acesso sequencial à lista de \textit{tokens} sem expor sua estrutura interna. Esses padrões favorecem a coesão e reduzem o acoplamento entre as partes do compilador \cite{gamma2000,silveira2012}.
 
 \subsection{Qualidade de Código e \textit{Clean Code}}
 

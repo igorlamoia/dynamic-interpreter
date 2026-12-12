@@ -2,246 +2,108 @@
 \chapter[APÊNDICE D -- DICIONÁRIO DE DADOS]{\parbox{0.9\textwidth}{\centering APÊNDICE D \textendash{} DICIONÁRIO DE DADOS}}
 \label{ap:dicionario-dados}
 
-Este apêndice documenta os modelos SQLAlchemy de \texttt{backend/app/models}, sem consultar um banco em execução. Os tipos são apresentados para o dialeto PostgreSQL. PK identifica chave primária; FK, chave estrangeira; UQ, unicidade; e a coluna Nulo informa se o atributo admite valor nulo. Os valores enumerados, as restrições compostas e os índices declarados são registrados após cada tabela. Uma FK sem ação de exclusão explicitada não equivale a uma cascata de exclusão no banco. Todos os atributos de texto foram declarados como \texttt{VARCHAR} sem tamanho máximo, indicados como \texttt{VARCHAR (sem limite)}. No PostgreSQL, esse tipo aceita cadeias de qualquer comprimento, até o limite de 1~GB por valor, e, na versão examinada, nem o banco nem os esquemas de entrada da API impõem um tamanho máximo a esses atributos.
+Este apêndice documenta, na Tabela~\ref{tab:dicionario-dados}, as onze tabelas do banco de dados da plataforma, a partir das classes de modelo do SQLAlchemy, sem consultar um banco em execução. Os tipos são apresentados para o dialeto PostgreSQL; nos tipos enumerados, a coluna Tipo lista os valores aceitos. Na coluna Chaves e índices, PK identifica a chave primária, FK a chave estrangeira e UQ a restrição de unicidade, e Índice marca o atributo que inicia um índice declarado. A coluna Nulo informa se o atributo admite valor nulo. Uma FK sem ação de exclusão explicitada não equivale a uma cascata de exclusão no banco. Todos os atributos de texto foram declarados como \texttt{VARCHAR} sem tamanho máximo, indicados como \texttt{VARCHAR (sem limite)}. No PostgreSQL, esse tipo aceita cadeias de qualquer comprimento, até o limite de 1~GB por valor.
 
-O relacionamento ORM de submissão com publicação utiliza os identificadores de lista e turma, mas não declara uma FK composta correspondente. Cascatas definidas apenas por \texttt{relationship} pertencem ao ORM, não às restrições SQL listadas aqui. A tabela técnica \texttt{alembic\_version}, mantida pelo Alembic, não integra o conjunto de entidades de domínio.
+O relacionamento ORM de submissão com publicação utiliza os identificadores de lista e turma, mas não declara uma FK composta correspondente. A tabela técnica \texttt{alembic\_version}, mantida pelo Alembic, não integra o conjunto de entidades de domínio.
 
-\needspace{13.3cm}
-\section*{\texttt{class\_\allowbreak{}exercise\_\allowbreak{}lists}}
 \begingroup\footnotesize
-\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
-\noindent\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.28\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.23\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.09\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.40\linewidth-2\tabcolsep-5\arrayrulewidth\relax}|}
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.75cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{3.3cm}|c|>{\raggedright\arraybackslash}p{4.6cm}|}
+\caption{Dicionário de dados das tabelas da plataforma.}\label{tab:dicionario-dados}\\
 \hline
-\textbf{Atributo} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Chaves e referências} \\ \hline
-\texttt{exercise\_\allowbreak{}list\_\allowbreak{}id} & \texttt{INTEGER} & Não & PK; FK: \texttt{exercise\_\allowbreak{}lists.id}; exclusão: \texttt{CASCADE} \\ \hline
-\texttt{class\_\allowbreak{}id} & \texttt{INTEGER} & Não & PK; FK: \texttt{classes.id}; exclusão: \texttt{CASCADE} \\ \hline
-\texttt{deadline} & \texttt{TIMESTAMP WITHOUT TIME ZONE} & Não & -- \\ \hline
-\texttt{total\_\allowbreak{}grade} & \texttt{FLOAT} & Não & -- \\ \hline
-\texttt{min\_\allowbreak{}required} & \texttt{INTEGER} & Não & -- \\ \hline
-\texttt{published\_\allowbreak{}at} & \texttt{TIMESTAMP WITHOUT TIME ZONE} & Não & -- \\ \hline
-\texttt{updated\_\allowbreak{}at} & \texttt{TIMESTAMP WITHOUT TIME ZONE} & Não & -- \\ \hline
-\end{tabular}
-\par\medskip
-\begin{itemize}
-\item Chave primária composta: \texttt{exercise\_\allowbreak{}list\_\allowbreak{}id}, \texttt{class\_\allowbreak{}id}.
-\item Índice \texttt{ix\_\allowbreak{}class\_\allowbreak{}exercise\_\allowbreak{}lists\_\allowbreak{}class\_\allowbreak{}id} sobre \texttt{class\_\allowbreak{}id}.
-\end{itemize}
-\endgroup
-
-\needspace{6.9cm}
-\section*{\texttt{class\_\allowbreak{}members}}
-\begingroup\footnotesize
-\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
-\noindent\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.28\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.23\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.09\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.40\linewidth-2\tabcolsep-5\arrayrulewidth\relax}|}
+\textbf{Tabela} & \textbf{Atributo} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Chaves e índices} \\ \hline
+\endfirsthead
 \hline
-\textbf{Atributo} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Chaves e referências} \\ \hline
-\texttt{class\_\allowbreak{}id} & \texttt{INTEGER} & Não & PK; FK: \texttt{classes.id} \\ \hline
-\texttt{student\_\allowbreak{}id} & \texttt{INTEGER} & Não & PK; FK: \texttt{users.id} \\ \hline
-\texttt{joined\_\allowbreak{}at} & \texttt{TIMESTAMP WITHOUT TIME ZONE} & Não & -- \\ \hline
-\end{tabular}
-\par\medskip
-\begin{itemize}
-\item Chave primária composta: \texttt{class\_\allowbreak{}id}, \texttt{student\_\allowbreak{}id}.
-\end{itemize}
-\endgroup
-
-\needspace{10.6cm}
-\section*{\texttt{classes}}
-\begingroup\footnotesize
-\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
-\noindent\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.28\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.23\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.09\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.40\linewidth-2\tabcolsep-5\arrayrulewidth\relax}|}
-\hline
-\textbf{Atributo} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Chaves e referências} \\ \hline
-\texttt{id} & \texttt{INTEGER} & Não & PK \\ \hline
-\texttt{organization\_\allowbreak{}id} & \texttt{INTEGER} & Não & FK: \texttt{organizations.id} \\ \hline
-\texttt{teacher\_\allowbreak{}id} & \texttt{INTEGER} & Não & FK: \texttt{users.id} \\ \hline
-\texttt{name} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \hline
-\texttt{description} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \hline
-\texttt{access\_\allowbreak{}code} & \texttt{VARCHAR} (sem limite) & Não & UQ \\ \hline
-\texttt{created\_\allowbreak{}at} & \texttt{TIMESTAMP WITHOUT TIME ZONE} & Não & -- \\ \hline
-\texttt{status} & \texttt{classstatus} & Não & -- \\ \hline
-\end{tabular}
-\par\medskip
-\begin{itemize}
-\item \texttt{status}: \texttt{ACTIVE}, \texttt{ARCHIVED}.
-\end{itemize}
-\endgroup
-
-\needspace{8.4cm}
-\section*{\texttt{exercise\_\allowbreak{}list\_\allowbreak{}items}}
-\begingroup\footnotesize
-\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
-\noindent\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.28\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.23\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.09\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.40\linewidth-2\tabcolsep-5\arrayrulewidth\relax}|}
-\hline
-\textbf{Atributo} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Chaves e referências} \\ \hline
-\texttt{exercise\_\allowbreak{}list\_\allowbreak{}id} & \texttt{INTEGER} & Não & PK; FK: \texttt{exercise\_\allowbreak{}lists.id}; exclusão: \texttt{CASCADE} \\ \hline
-\texttt{exercise\_\allowbreak{}id} & \texttt{INTEGER} & Não & PK; FK: \texttt{exercises.id}; exclusão: \texttt{RESTRICT} \\ \hline
-\texttt{grade\_\allowbreak{}weight} & \texttt{FLOAT} & Não & -- \\ \hline
-\texttt{order\_\allowbreak{}index} & \texttt{INTEGER} & Não & -- \\ \hline
-\end{tabular}
-\par\medskip
-\begin{itemize}
-\item Chave primária composta: \texttt{exercise\_\allowbreak{}list\_\allowbreak{}id}, \texttt{exercise\_\allowbreak{}id}.
-\item Índice \texttt{ix\_\allowbreak{}exercise\_\allowbreak{}list\_\allowbreak{}items\_\allowbreak{}exercise\_\allowbreak{}id} sobre \texttt{exercise\_\allowbreak{}id}.
-\end{itemize}
-\endgroup
-
-\needspace{13.4cm}
-\section*{\texttt{exercise\_\allowbreak{}lists}}
-\begingroup\footnotesize
-\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
-\noindent\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.28\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.23\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.09\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.40\linewidth-2\tabcolsep-5\arrayrulewidth\relax}|}
-\hline
-\textbf{Atributo} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Chaves e referências} \\ \hline
-\texttt{id} & \texttt{INTEGER} & Não & PK \\ \hline
-\texttt{teacher\_\allowbreak{}id} & \texttt{INTEGER} & Não & FK: \texttt{users.id} \\ \hline
-\texttt{title} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \hline
-\texttt{description} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \hline
-\texttt{language\_\allowbreak{}policy} & \texttt{languagepolicy} & Não & -- \\ \hline
-\texttt{locked\_\allowbreak{}language\_\allowbreak{}id} & \texttt{INTEGER} & Sim & FK: \texttt{languages.id}; exclusão: \texttt{RESTRICT} \\ \hline
-\texttt{created\_\allowbreak{}at} & \texttt{TIMESTAMP WITHOUT TIME ZONE} & Não & -- \\ \hline
-\texttt{updated\_\allowbreak{}at} & \texttt{TIMESTAMP WITHOUT TIME ZONE} & Não & -- \\ \hline
-\end{tabular}
-\par\medskip
-\begin{itemize}
-\item \texttt{language\_\allowbreak{}policy}: \texttt{OPEN}, \texttt{LOCKED}.
-\item Restrição \texttt{ck\_\allowbreak{}exercise\_\allowbreak{}lists\_\allowbreak{}locked\_\allowbreak{}language\_\allowbreak{}consistency}: \texttt{(language\_\allowbreak{}policy = 'LOCKED') = (locked\_\allowbreak{}language\_\allowbreak{}id IS NOT NULL)}.
-\item Índice \texttt{ix\_\allowbreak{}exercise\_\allowbreak{}lists\_\allowbreak{}teacher\_\allowbreak{}id} sobre \texttt{teacher\_\allowbreak{}id}.
-\end{itemize}
-\endgroup
-
-\needspace{14.2cm}
-\section*{\texttt{exercises}}
-\begingroup\footnotesize
-\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
-\noindent\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.28\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.23\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.09\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.40\linewidth-2\tabcolsep-5\arrayrulewidth\relax}|}
-\hline
-\textbf{Atributo} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Chaves e referências} \\ \hline
-\texttt{id} & \texttt{INTEGER} & Não & PK \\ \hline
-\texttt{teacher\_\allowbreak{}id} & \texttt{INTEGER} & Não & FK: \texttt{users.id} \\ \hline
-\texttt{title} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \hline
-\texttt{description} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \hline
-\texttt{attachments} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \hline
-\texttt{language\_\allowbreak{}policy} & \texttt{languagepolicy} & Não & -- \\ \hline
-\texttt{locked\_\allowbreak{}language\_\allowbreak{}id} & \texttt{INTEGER} & Sim & FK: \texttt{languages.id}; exclusão: \texttt{RESTRICT} \\ \hline
-\texttt{created\_\allowbreak{}at} & \texttt{TIMESTAMP WITHOUT TIME ZONE} & Não & -- \\ \hline
-\texttt{updated\_\allowbreak{}at} & \texttt{TIMESTAMP WITHOUT TIME ZONE} & Não & -- \\ \hline
-\end{tabular}
-\par\medskip
-\begin{itemize}
-\item \texttt{language\_\allowbreak{}policy}: \texttt{OPEN}, \texttt{LOCKED}.
-\item Restrição \texttt{ck\_\allowbreak{}exercises\_\allowbreak{}locked\_\allowbreak{}language\_\allowbreak{}consistency}: \texttt{(language\_\allowbreak{}policy = 'LOCKED') = (locked\_\allowbreak{}language\_\allowbreak{}id IS NOT NULL)}.
-\item Índice \texttt{ix\_\allowbreak{}exercises\_\allowbreak{}teacher\_\allowbreak{}id} sobre \texttt{teacher\_\allowbreak{}id}.
-\end{itemize}
-\endgroup
-
-\needspace{18.6cm}
-\section*{\texttt{languages}}
-\begingroup\footnotesize
-\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
-\noindent\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.28\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.23\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.09\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.40\linewidth-2\tabcolsep-5\arrayrulewidth\relax}|}
-\hline
-\textbf{Atributo} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Chaves e referências} \\ \hline
-\texttt{id} & \texttt{INTEGER} & Não & PK \\ \hline
-\texttt{owner\_\allowbreak{}id} & \texttt{INTEGER} & Não & FK: \texttt{users.id}; exclusão: \texttt{CASCADE} \\ \hline
-\texttt{name} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \hline
-\texttt{description} & \texttt{VARCHAR} (sem limite) & Sim & -- \\ \hline
-\texttt{customization} & \texttt{JSONB} & Não & -- \\ \hline
-\texttt{image\_\allowbreak{}url} & \texttt{VARCHAR} (sem limite) & Sim & -- \\ \hline
-\texttt{image\_\allowbreak{}query} & \texttt{VARCHAR} (sem limite) & Sim & -- \\ \hline
-\texttt{preset\_\allowbreak{}id} & \texttt{VARCHAR} (sem limite) & Sim & -- \\ \hline
-\texttt{cloned\_\allowbreak{}from\_\allowbreak{}id} & \texttt{INTEGER} & Sim & FK: \texttt{languages.id}; exclusão: \texttt{SET NULL} \\ \hline
-\texttt{is\_\allowbreak{}public} & \texttt{BOOLEAN} & Não & -- \\ \hline
-\texttt{published\_\allowbreak{}at} & \texttt{TIMESTAMP WITH TIME ZONE} & Sim & -- \\ \hline
-\texttt{created\_\allowbreak{}at} & \texttt{TIMESTAMP WITHOUT TIME ZONE} & Não & -- \\ \hline
-\texttt{updated\_\allowbreak{}at} & \texttt{TIMESTAMP WITHOUT TIME ZONE} & Não & -- \\ \hline
-\end{tabular}
-\par\medskip
-\begin{itemize}
-\item Unicidade conjunta: \texttt{owner\_\allowbreak{}id}, \texttt{name}.
-\item Índice \texttt{ix\_\allowbreak{}languages\_\allowbreak{}owner\_\allowbreak{}id} sobre \texttt{owner\_\allowbreak{}id}.
-\item Índice \texttt{ix\_\allowbreak{}languages\_\allowbreak{}public\_\allowbreak{}published\_\allowbreak{}at} sobre \texttt{is\_\allowbreak{}public}, \texttt{published\_\allowbreak{}at}.
-\end{itemize}
-\endgroup
-
-\needspace{6.1cm}
-\section*{\texttt{organizations}}
-\begingroup\footnotesize
-\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
-\noindent\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.28\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.23\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.09\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.40\linewidth-2\tabcolsep-5\arrayrulewidth\relax}|}
-\hline
-\textbf{Atributo} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Chaves e referências} \\ \hline
-\texttt{id} & \texttt{INTEGER} & Não & PK \\ \hline
-\texttt{name} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \hline
-\texttt{created\_\allowbreak{}at} & \texttt{TIMESTAMP WITHOUT TIME ZONE} & Não & -- \\ \hline
-\end{tabular}
-\par\medskip
-\endgroup
-
-\needspace{15.1cm}
-\section*{\texttt{submissions}}
-\begingroup\footnotesize
-\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
-\noindent\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.28\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.23\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.09\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.40\linewidth-2\tabcolsep-5\arrayrulewidth\relax}|}
-\hline
-\textbf{Atributo} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Chaves e referências} \\ \hline
-\texttt{id} & \texttt{INTEGER} & Não & PK \\ \hline
-\texttt{exercise\_\allowbreak{}id} & \texttt{INTEGER} & Não & FK: \texttt{exercises.id} \\ \hline
-\texttt{exercise\_\allowbreak{}list\_\allowbreak{}id} & \texttt{INTEGER} & Não & FK: \texttt{exercise\_\allowbreak{}lists.id} \\ \hline
-\texttt{class\_\allowbreak{}id} & \texttt{INTEGER} & Não & FK: \texttt{classes.id} \\ \hline
-\texttt{student\_\allowbreak{}id} & \texttt{INTEGER} & Não & FK: \texttt{users.id} \\ \hline
-\texttt{code\_\allowbreak{}snapshot} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \hline
-\texttt{language\_\allowbreak{}snapshot} & \texttt{JSONB} & Não & -- \\ \hline
-\texttt{test\_\allowbreak{}case\_\allowbreak{}results} & \texttt{JSONB} & Não & -- \\ \hline
-\texttt{status} & \texttt{submissionstatus} & Não & -- \\ \hline
-\texttt{score} & \texttt{FLOAT} & Sim & -- \\ \hline
-\texttt{teacher\_\allowbreak{}feedback} & \texttt{VARCHAR} (sem limite) & Sim & -- \\ \hline
-\texttt{submitted\_\allowbreak{}at} & \texttt{TIMESTAMP WITHOUT TIME ZONE} & Não & -- \\ \hline
-\end{tabular}
-\par\medskip
-\begin{itemize}
-\item \texttt{status}: \texttt{PENDING}, \texttt{SUBMITTED}, \texttt{GRADED}, \texttt{LATE}.
-\item Índice \texttt{ix\_\allowbreak{}submissions\_\allowbreak{}exercise\_\allowbreak{}list\_\allowbreak{}class} sobre \texttt{exercise\_\allowbreak{}list\_\allowbreak{}id}, \texttt{class\_\allowbreak{}id}.
-\item Índice \texttt{ix\_\allowbreak{}submissions\_\allowbreak{}student\_\allowbreak{}id} sobre \texttt{student\_\allowbreak{}id}.
-\end{itemize}
-\endgroup
-
-\needspace{7.9cm}
-\section*{\texttt{test\_\allowbreak{}cases}}
-\begingroup\footnotesize
-\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
-\noindent\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.28\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.23\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.09\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.40\linewidth-2\tabcolsep-5\arrayrulewidth\relax}|}
-\hline
-\textbf{Atributo} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Chaves e referências} \\ \hline
-\texttt{id} & \texttt{INTEGER} & Não & PK \\ \hline
-\texttt{exercise\_\allowbreak{}id} & \texttt{INTEGER} & Não & FK: \texttt{exercises.id}; exclusão: \texttt{CASCADE} \\ \hline
-\texttt{label} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \hline
-\texttt{input} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \hline
-\texttt{expected\_\allowbreak{}output} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \hline
-\texttt{order\_\allowbreak{}index} & \texttt{INTEGER} & Não & -- \\ \hline
-\end{tabular}
-\par\medskip
-\endgroup
-
-\needspace{10.9cm}
-\section*{\texttt{users}}
-\begingroup\footnotesize
-\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
-\noindent\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr.28\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.23\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.09\linewidth-2\tabcolsep\relax}|>{\raggedright\arraybackslash}p{\dimexpr.40\linewidth-2\tabcolsep-5\arrayrulewidth\relax}|}
-\hline
-\textbf{Atributo} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Chaves e referências} \\ \hline
-\texttt{id} & \texttt{INTEGER} & Não & PK \\ \hline
-\texttt{organization\_\allowbreak{}id} & \texttt{INTEGER} & Sim & FK: \texttt{organizations.id} \\ \hline
-\texttt{role} & \texttt{userrole} & Não & -- \\ \hline
-\texttt{email} & \texttt{VARCHAR} (sem limite) & Não & UQ \\ \hline
-\texttt{password} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \hline
-\texttt{name} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \hline
-\texttt{avatar\_\allowbreak{}url} & \texttt{VARCHAR} (sem limite) & Sim & -- \\ \hline
-\texttt{bio} & \texttt{VARCHAR} (sem limite) & Sim & -- \\ \hline
-\texttt{active\_\allowbreak{}language\_\allowbreak{}id} & \texttt{INTEGER} & Sim & FK: \texttt{languages.id}; exclusão: \texttt{SET NULL} \\ \hline
-\end{tabular}
-\par\medskip
-\begin{itemize}
-\item \texttt{role}: \texttt{ADMIN}, \texttt{TEACHER}, \texttt{STUDENT}, \texttt{COMMUNITY}, \texttt{SYSTEM}.
-\end{itemize}
+\textbf{Tabela} & \textbf{Atributo} & \textbf{Tipo} & \textbf{Nulo} & \textbf{Chaves e índices} \\ \hline
+\endhead
+\multicolumn{5}{r}{\textit{continua na próxima página}} \\
+\endfoot
+\endlastfoot
+\texttt{class\_\allowbreak{}exercise\_\allowbreak{}lists} & \texttt{exercise\_\allowbreak{}list\_\allowbreak{}id} & \texttt{INTEGER} & Não & PK composta; FK: \texttt{exercise\_\allowbreak{}lists.id}; exclusão: \texttt{CASCADE} \\ \cline{2-5}
+ & \texttt{class\_\allowbreak{}id} & \texttt{INTEGER} & Não & PK composta; FK: \texttt{classes.id}; exclusão: \texttt{CASCADE}; Índice \\ \cline{2-5}
+ & \texttt{deadline} & \texttt{TIMESTAMP WITHOUT TIME ZONE} & Não & -- \\ \cline{2-5}
+ & \texttt{total\_\allowbreak{}grade} & \texttt{FLOAT} & Não & -- \\ \cline{2-5}
+ & \texttt{min\_\allowbreak{}required} & \texttt{INTEGER} & Não & -- \\ \cline{2-5}
+ & \texttt{published\_\allowbreak{}at} & \texttt{TIMESTAMP WITHOUT TIME ZONE} & Não & -- \\ \cline{2-5}
+ & \texttt{updated\_\allowbreak{}at} & \texttt{TIMESTAMP WITHOUT TIME ZONE} & Não & -- \\ \hline
+\texttt{class\_\allowbreak{}members} & \texttt{class\_\allowbreak{}id} & \texttt{INTEGER} & Não & PK composta; FK: \texttt{classes.id} \\ \cline{2-5}
+ & \texttt{student\_\allowbreak{}id} & \texttt{INTEGER} & Não & PK composta; FK: \texttt{users.id} \\ \cline{2-5}
+ & \texttt{joined\_\allowbreak{}at} & \texttt{TIMESTAMP WITHOUT TIME ZONE} & Não & -- \\ \hline
+\texttt{classes} & \texttt{id} & \texttt{INTEGER} & Não & PK \\ \cline{2-5}
+ & \texttt{organization\_\allowbreak{}id} & \texttt{INTEGER} & Não & FK: \texttt{organizations.id} \\ \cline{2-5}
+ & \texttt{teacher\_\allowbreak{}id} & \texttt{INTEGER} & Não & FK: \texttt{users.id} \\ \cline{2-5}
+ & \texttt{name} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \cline{2-5}
+ & \texttt{description} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \cline{2-5}
+ & \texttt{access\_\allowbreak{}code} & \texttt{VARCHAR} (sem limite) & Não & UQ \\ \cline{2-5}
+ & \texttt{created\_\allowbreak{}at} & \texttt{TIMESTAMP WITHOUT TIME ZONE} & Não & -- \\ \cline{2-5}
+ & \texttt{status} & \texttt{ENUM}: \texttt{ACTIVE}, \texttt{ARCHIVED} & Não & -- \\ \hline
+\texttt{exercise\_\allowbreak{}list\_\allowbreak{}items} & \texttt{exercise\_\allowbreak{}list\_\allowbreak{}id} & \texttt{INTEGER} & Não & PK composta; FK: \texttt{exercise\_\allowbreak{}lists.id}; exclusão: \texttt{CASCADE} \\ \cline{2-5}
+ & \texttt{exercise\_\allowbreak{}id} & \texttt{INTEGER} & Não & PK composta; FK: \texttt{exercises.id}; exclusão: \texttt{RESTRICT}; Índice \\ \cline{2-5}
+ & \texttt{grade\_\allowbreak{}weight} & \texttt{FLOAT} & Não & -- \\ \cline{2-5}
+ & \texttt{order\_\allowbreak{}index} & \texttt{INTEGER} & Não & -- \\ \hline
+\texttt{exercise\_\allowbreak{}lists} & \texttt{id} & \texttt{INTEGER} & Não & PK \\ \cline{2-5}
+ & \texttt{teacher\_\allowbreak{}id} & \texttt{INTEGER} & Não & FK: \texttt{users.id}; Índice \\ \cline{2-5}
+ & \texttt{title} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \cline{2-5}
+ & \texttt{description} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \cline{2-5}
+ & \texttt{language\_\allowbreak{}policy} & \texttt{ENUM}: \texttt{OPEN}, \texttt{LOCKED} & Não & -- \\ \cline{2-5}
+ & \texttt{locked\_\allowbreak{}language\_\allowbreak{}id} & \texttt{INTEGER} & Sim & FK: \texttt{languages.id}; exclusão: \texttt{RESTRICT} \\ \cline{2-5}
+ & \texttt{created\_\allowbreak{}at} & \texttt{TIMESTAMP WITHOUT TIME ZONE} & Não & -- \\ \cline{2-5}
+ & \texttt{updated\_\allowbreak{}at} & \texttt{TIMESTAMP WITHOUT TIME ZONE} & Não & -- \\ \cline{2-5}
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{11.9cm}|}{Restrição \texttt{ck\_\allowbreak{}exercise\_\allowbreak{}lists\_\allowbreak{}locked\_\allowbreak{}language\_\allowbreak{}consistency}: \texttt{(language\_\allowbreak{}policy = 'LOCKED') = (locked\_\allowbreak{}language\_\allowbreak{}id IS NOT NULL)}} \\ \hline
+\texttt{exercises} & \texttt{id} & \texttt{INTEGER} & Não & PK \\ \cline{2-5}
+ & \texttt{teacher\_\allowbreak{}id} & \texttt{INTEGER} & Não & FK: \texttt{users.id}; Índice \\ \cline{2-5}
+ & \texttt{title} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \cline{2-5}
+ & \texttt{description} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \cline{2-5}
+ & \texttt{attachments} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \cline{2-5}
+ & \texttt{language\_\allowbreak{}policy} & \texttt{ENUM}: \texttt{OPEN}, \texttt{LOCKED} & Não & -- \\ \cline{2-5}
+ & \texttt{locked\_\allowbreak{}language\_\allowbreak{}id} & \texttt{INTEGER} & Sim & FK: \texttt{languages.id}; exclusão: \texttt{RESTRICT} \\ \cline{2-5}
+ & \texttt{created\_\allowbreak{}at} & \texttt{TIMESTAMP WITHOUT TIME ZONE} & Não & -- \\ \cline{2-5}
+ & \texttt{updated\_\allowbreak{}at} & \texttt{TIMESTAMP WITHOUT TIME ZONE} & Não & -- \\ \cline{2-5}
+ & \multicolumn{4}{>{\raggedright\arraybackslash}p{11.9cm}|}{Restrição \texttt{ck\_\allowbreak{}exercises\_\allowbreak{}locked\_\allowbreak{}language\_\allowbreak{}consistency}: \texttt{(language\_\allowbreak{}policy = 'LOCKED') = (locked\_\allowbreak{}language\_\allowbreak{}id IS NOT NULL)}} \\ \hline
+\texttt{languages} & \texttt{id} & \texttt{INTEGER} & Não & PK \\ \cline{2-5}
+ & \texttt{owner\_\allowbreak{}id} & \texttt{INTEGER} & Não & UQ conjunta (\texttt{owner\_\allowbreak{}id}, \texttt{name}); FK: \texttt{users.id}; exclusão: \texttt{CASCADE}; Índice \\ \cline{2-5}
+ & \texttt{name} & \texttt{VARCHAR} (sem limite) & Não & UQ conjunta (\texttt{owner\_\allowbreak{}id}, \texttt{name}) \\ \cline{2-5}
+ & \texttt{description} & \texttt{VARCHAR} (sem limite) & Sim & -- \\ \cline{2-5}
+ & \texttt{customization} & \texttt{JSONB} & Não & -- \\ \cline{2-5}
+ & \texttt{image\_\allowbreak{}url} & \texttt{VARCHAR} (sem limite) & Sim & -- \\ \cline{2-5}
+ & \texttt{image\_\allowbreak{}query} & \texttt{VARCHAR} (sem limite) & Sim & -- \\ \cline{2-5}
+ & \texttt{preset\_\allowbreak{}id} & \texttt{VARCHAR} (sem limite) & Sim & -- \\ \cline{2-5}
+ & \texttt{cloned\_\allowbreak{}from\_\allowbreak{}id} & \texttt{INTEGER} & Sim & FK: \texttt{languages.id}; exclusão: \texttt{SET NULL} \\ \cline{2-5}
+ & \texttt{is\_\allowbreak{}public} & \texttt{BOOLEAN} & Não & Índice (com \texttt{published\_\allowbreak{}at}) \\ \cline{2-5}
+ & \texttt{published\_\allowbreak{}at} & \texttt{TIMESTAMP WITH TIME ZONE} & Sim & -- \\ \cline{2-5}
+ & \texttt{created\_\allowbreak{}at} & \texttt{TIMESTAMP WITHOUT TIME ZONE} & Não & -- \\ \cline{2-5}
+ & \texttt{updated\_\allowbreak{}at} & \texttt{TIMESTAMP WITHOUT TIME ZONE} & Não & -- \\ \hline
+\texttt{organizations} & \texttt{id} & \texttt{INTEGER} & Não & PK \\ \cline{2-5}
+ & \texttt{name} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \cline{2-5}
+ & \texttt{created\_\allowbreak{}at} & \texttt{TIMESTAMP WITHOUT TIME ZONE} & Não & -- \\ \hline
+\texttt{submissions} & \texttt{id} & \texttt{INTEGER} & Não & PK \\ \cline{2-5}
+ & \texttt{exercise\_\allowbreak{}id} & \texttt{INTEGER} & Não & FK: \texttt{exercises.id} \\ \cline{2-5}
+ & \texttt{exercise\_\allowbreak{}list\_\allowbreak{}id} & \texttt{INTEGER} & Não & FK: \texttt{exercise\_\allowbreak{}lists.id}; Índice (com \texttt{class\_\allowbreak{}id}) \\ \cline{2-5}
+ & \texttt{class\_\allowbreak{}id} & \texttt{INTEGER} & Não & FK: \texttt{classes.id} \\ \cline{2-5}
+ & \texttt{student\_\allowbreak{}id} & \texttt{INTEGER} & Não & FK: \texttt{users.id}; Índice \\ \cline{2-5}
+ & \texttt{code\_\allowbreak{}snapshot} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \cline{2-5}
+ & \texttt{language\_\allowbreak{}snapshot} & \texttt{JSONB} & Não & -- \\ \cline{2-5}
+ & \texttt{test\_\allowbreak{}case\_\allowbreak{}results} & \texttt{JSONB} & Não & -- \\ \cline{2-5}
+ & \texttt{status} & \texttt{ENUM}: \texttt{PENDING}, \texttt{SUBMITTED}, \texttt{GRADED}, \texttt{LATE} & Não & -- \\ \cline{2-5}
+ & \texttt{score} & \texttt{FLOAT} & Sim & -- \\ \cline{2-5}
+ & \texttt{teacher\_\allowbreak{}feedback} & \texttt{VARCHAR} (sem limite) & Sim & -- \\ \cline{2-5}
+ & \texttt{submitted\_\allowbreak{}at} & \texttt{TIMESTAMP WITHOUT TIME ZONE} & Não & -- \\ \hline
+\texttt{test\_\allowbreak{}cases} & \texttt{id} & \texttt{INTEGER} & Não & PK \\ \cline{2-5}
+ & \texttt{exercise\_\allowbreak{}id} & \texttt{INTEGER} & Não & FK: \texttt{exercises.id}; exclusão: \texttt{CASCADE} \\ \cline{2-5}
+ & \texttt{label} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \cline{2-5}
+ & \texttt{input} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \cline{2-5}
+ & \texttt{expected\_\allowbreak{}output} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \cline{2-5}
+ & \texttt{order\_\allowbreak{}index} & \texttt{INTEGER} & Não & -- \\ \hline
+\texttt{users} & \texttt{id} & \texttt{INTEGER} & Não & PK \\ \cline{2-5}
+ & \texttt{organization\_\allowbreak{}id} & \texttt{INTEGER} & Sim & FK: \texttt{organizations.id} \\ \cline{2-5}
+ & \texttt{role} & \texttt{ENUM}: \texttt{ADMIN}, \texttt{TEACHER}, \texttt{STUDENT}, \texttt{COMMUNITY}, \texttt{SYSTEM} & Não & -- \\ \cline{2-5}
+ & \texttt{email} & \texttt{VARCHAR} (sem limite) & Não & UQ \\ \cline{2-5}
+ & \texttt{password} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \cline{2-5}
+ & \texttt{name} & \texttt{VARCHAR} (sem limite) & Não & -- \\ \cline{2-5}
+ & \texttt{avatar\_\allowbreak{}url} & \texttt{VARCHAR} (sem limite) & Sim & -- \\ \cline{2-5}
+ & \texttt{bio} & \texttt{VARCHAR} (sem limite) & Sim & -- \\ \cline{2-5}
+ & \texttt{active\_\allowbreak{}language\_\allowbreak{}id} & \texttt{INTEGER} & Sim & FK: \texttt{languages.id}; exclusão: \texttt{SET NULL} \\ \hline
+\end{longtable}
+\vspace{-0.8\baselineskip}
+\begin{center}\footnotesize Fonte: Elaborado pelo autor a partir das classes de modelo do SQLAlchemy.\end{center}
 \endgroup

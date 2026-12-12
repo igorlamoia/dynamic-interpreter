@@ -1,36 +1,49 @@
-% Fonte: hooks da IDE, terminal/body.tsx e pages/api/submissions/validate.ts.
+% Diagrama de implantação UML. Fonte: docker-compose.yml, .github/workflows/deploy.yml,
+% hooks da IDE, terminal/body.tsx e pages/api/submissions/validate.ts.
 \begin{tikzpicture}[
-  box/.style={draw, rounded corners, align=center, text width=11.7cm, inner sep=8pt, font=\small},
-  flow/.style={-{Latex},thick},
-  note/.style={font=\footnotesize,align=center,fill=white,inner sep=3pt}
+  font=\footnotesize,
+  artefato/.style={draw, fill=white, align=center, inner sep=4pt, minimum height=1.1cm},
+  caminho/.style={thick},
+  rotulo/.style={font=\scriptsize, align=center, fill=white, inner sep=2pt}
 ]
-\node[box,fill=gray!8] (browser) at (0,0) {
-  \textbf{Navegador: IDE e núcleo TypeScript}\\[4pt]
-  Editor + configuração da linguagem\\
-  $\downarrow$\\
-  \texttt{Lexer} $\rightarrow$ \textit{tokens} $\rightarrow$ \texttt{TokenIterator} + \texttt{Emitter}\\
-  $\downarrow$\\
-  Instruções de três endereços $\rightarrow$ \texttt{Interpreter}\\
-  $\updownarrow$\\
-  Terminal e depuração: entrada, saída e estado da execução
-};
-\node[box,fill=gray!8] (next) at (0,-5.8) {
-  \textbf{Servidor Next.js: avaliação de exercícios}\\[4pt]
-  \texttt{POST /api/submissions/validate}\\
-  Reutiliza \texttt{Lexer}, \texttt{TokenIterator} e \texttt{Interpreter}\\
-  Traduz o programa e executa os casos de teste com entrada simulada
-};
-\node[box,fill=gray!8] (api) at (0,-9.4) {
-  \textbf{Serviço FastAPI + SQLAlchemy}\\[4pt]
-  Autenticação; usuários; organizações; linguagens; turmas;\\
-  exercícios; listas; submissões
-};
-\node[box,text width=6cm,fill=gray!8] (db) at (0,-12.1) {
-  \textbf{PostgreSQL}\\Persistência das onze tabelas de domínio
-};
-\draw[flow] (browser.south) -- node[note] {HTTP: código, configuração e identificação do exercício\\Resposta: vereditos dos casos de teste} (next.north);
-\draw[flow] (next.south) -- node[note] {HTTP: consulta de casos de teste e registro da submissão} (api.north);
-\draw[flow] (api.south) -- node[note] {SQL} (db.north);
-\draw[flow] (browser.west) -- ++(-0.8,0) |- (api.west);
-\node[note,rotate=90] at (-7.1,-4.2) {HTTP: gestão de recursos};
+  % No 3D da UML: retângulo frontal com faces superior e lateral.
+  \providecommand{\noUML}[5]{%
+    \fill[#5] (#1,#2) rectangle (#3,#4);
+    \draw (#1,#2) rectangle (#3,#4);
+    \draw (#1,#2) -- ++(0.3,0.3) -- ($(#3,#2)+(0.3,0.3)$) -- (#3,#2);
+    \draw ($(#3,#2)+(0.3,0.3)$) -- ($(#3,#4)+(0.3,0.3)$) -- (#3,#4);
+  }
+
+  % Dispositivo do usuário.
+  \noUML{0}{0}{14}{-4.3}{gray!6}
+  \node[anchor=north west, align=left] at (0.15,-0.1) {\guillemotleft device\guillemotright\\\textbf{Computador do usuário}};
+  \noUML{0.4}{-1.1}{13.4}{-4.0}{gray!14}
+  \node[anchor=north west, align=left] at (0.55,-1.2) {\guillemotleft execution environment\guillemotright\ \textbf{Navegador web}};
+  \node[artefato, text width=5.4cm] (ide) at (3.9,-2.95) {\guillemotleft artifact\guillemotright\\\textbf{IDE} (Next.js e React)\\editor, terminal e depuração};
+  \node[artefato, text width=5.4cm] (nucleoA) at (10.0,-2.95) {\guillemotleft artifact\guillemotright\\\textbf{compiler} (núcleo TypeScript)\\\texttt{Lexer}, \texttt{TokenIterator}, \texttt{Interpreter}};
+  \draw[dashed, -{Stealth}] (ide) -- node[rotulo, above] {\guillemotleft use\guillemotright} (nucleoA);
+
+  % Servidor virtual privado.
+  \noUML{0}{-6.6}{14}{-15.4}{gray!6}
+  \node[anchor=north, align=center] at (7.0,-6.7) {\guillemotleft device\guillemotright\\\textbf{Servidor virtual privado (VPS)}};
+
+  \noUML{0.4}{-8.0}{6.0}{-13.0}{gray!14}
+  \node[anchor=north west, align=left] at (0.55,-8.1) {\guillemotleft execution environment\guillemotright\\\textbf{Contêiner Docker: Node.js}};
+  \node[artefato, text width=4.8cm] (next) at (3.2,-10.0) {\guillemotleft artifact\guillemotright\\\textbf{Servidor Next.js}\\\texttt{POST /api/submissions/validate}};
+  \node[artefato, text width=4.8cm] (nucleoB) at (3.2,-12.1) {\guillemotleft artifact\guillemotright\ \textbf{compiler}};
+
+  \noUML{7.8}{-8.0}{13.4}{-11.2}{gray!14}
+  \node[anchor=north west, align=left] at (7.95,-8.1) {\guillemotleft execution environment\guillemotright\\\textbf{Contêiner Docker: Python}};
+  \node[artefato, text width=4.8cm] (api) at (10.6,-10.0) {\guillemotleft artifact\guillemotright\\\textbf{Serviço FastAPI} e SQLAlchemy};
+
+  \noUML{7.8}{-12.4}{13.4}{-15.0}{gray!14}
+  \node[anchor=north west, align=left] at (7.95,-12.5) {\guillemotleft execution environment\guillemotright\ \textbf{PostgreSQL}};
+  \node[artefato, text width=4.8cm] (db) at (10.6,-14.1) {\guillemotleft artifact\guillemotright\\banco de dados (onze tabelas)};
+
+  % Caminhos de comunicação.
+  \draw[caminho] (4.9,-4.0) -- node[rotulo, pos=0.27] {\guillemotleft HTTPS\guillemotright\\páginas e validação\\de submissões} (4.9,0 |- next.north);
+  \draw[caminho] (12.6,-4.0) -- node[rotulo, pos=0.27] {\guillemotleft HTTPS\guillemotright\\autenticação, linguagens,\\turmas, exercícios,\\listas e submissões} (12.6,0 |- api.north);
+  \draw[caminho] (next.east) -- (api.west |- next.east) node[rotulo, midway, below=2pt] {\guillemotleft HTTP\guillemotright\\casos de teste\\e submissão};
+  \draw[caminho] (api.south) -- node[rotulo, right] {\guillemotleft TCP\guillemotright\ SQL} (db.north);
+  \draw[dashed, -{Stealth}] (next) -- node[rotulo, right] {\guillemotleft use\guillemotright} (nucleoB);
 \end{tikzpicture}

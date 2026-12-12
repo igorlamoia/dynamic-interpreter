@@ -101,7 +101,7 @@
 
 %% TikZ para os diagramas elaborados pelos autores (casos de uso e arquitetura).
 \usepackage{tikz}
-\usetikzlibrary{shapes.geometric,positioning,arrows.meta,fit,backgrounds,calc}
+\usetikzlibrary{shapes.geometric,shapes.multipart,positioning,arrows.meta,fit,backgrounds,calc}
 
 %% Ator UML (boneco palito) desenhado como pic, para uso no diagrama de casos de uso.
 \tikzset{
@@ -141,10 +141,10 @@
 
 %% Obs.: Alguns acentos foram omitidos.
 
-\titulo{Interpretador Dinâmico para Ensino de Programação} %% O título do trabalho deve ser colocado dentro das chaves {}.
-\subtitulo{Implementação de análise léxica e sintática, geração e interpretação de código intermediário em ambiente web}  %% Acrescentar % no início desta linha se NÃO tiver subtítulo. Se tiver,o subtítulo do trabalho deve ser colocado dentro das chaves {}.
+\titulo{Interpretador para Ensino de Programação} %% O título do trabalho deve ser colocado dentro das chaves {}.
+\subtitulo{Implementação de análise léxica customizável e análise sintática, geração e interpretação de código intermediário em ambiente web}  %% Acrescentar % no início desta linha se NÃO tiver subtítulo. Se tiver,o subtítulo do trabalho deve ser colocado dentro das chaves {}.
 
-\tituloIngles{Dynamic Interpreter for Programming Education: Implementation of lexical and syntactic analysis, intermediate code generation and interpretation in a web environment} %% O título do trabalho em inglês deve ser colocado dentro das chaves {} .
+\tituloIngles{Interpreter for Programming Education: Implementation of customizable lexical analysis and syntactic analysis, intermediate code generation and interpretation in a web environment} %% O título do trabalho em inglês deve ser colocado dentro das chaves {} .
 % \subtituloIngles{subtitle (se tiver)}  %% Acrescentar % no início desta linha se NÃO tiver subtítulo. Se tiver,o subtítulo em inglês do trabalho deve ser colocado dentro das chaves {}.
 
 \autor{Victor de Souza Vilela da Silva} %%O nome completo do autor deve ser colocado dentro das chaves {}
@@ -160,10 +160,10 @@
 \coorientador[Coorientador]{Eduardo Gabriel Reis Miranda} %%Colocar o nome completo do co-orientador(a) dentro das chaves {}. Entre os colchetes [], use [Orientador] ou [Orientadora] para identificação
 \orientadorTitulo{Prof. Me.} %%Colocar a titulação do(a) orientador(a) dentro de chaves {}. Ex: Me., Dr., Dra., etc.
 \coorientadorTitulo{Prof. Me.} %%Colocar a titulação do(a) co-orientador(a) dentro de chaves {}. Ex: Me., Dr., Dra., etc.
-\siglaInstituicaoCoorientador{UFCI-MG} %% Alterar caso o coorientado não seja da UFCI-MG
+\siglaInstituicaoCoorientador{UFCIMG} %% Alterar caso o coorientado não seja da UFCIMG
 
 \instituicao{Universidade Federal de Ciência e Inovação de Minas Gerais} %% Não alterar
-\siglaInstituicao{UFCI-MG} %% Não alterar
+\siglaInstituicao{UFCIMG} %% Não alterar
 
 \faculdade{Campus Leopoldina} %% Não alterar
 
@@ -179,19 +179,19 @@
 % Dados do Avaliador 1
 \avaliadorUm{Gabriella Castro Barbosa Costa} % Nome e sobrenome
 \titulacaoAvaliadorUm{Prof. Dsc.} % Titulação
-\siglaInstituicaoAvaliadorUm{UFCI-MG} % Sigla da institução de ensino vinculado
+\siglaInstituicaoAvaliadorUm{UFCIMG} % Sigla da institução de ensino vinculado
 
 % Dados do Avaliador 2
 \avaliadorDois{Matheus Ávila Moreira de Paula} % Nome e sobrenome
 \titulacaoAvaliadorDois{Prof. Me.} % Titulação
-\siglaInstituicaoAvaliadorDois{UFCI-MG} % Sigla da institução de ensino vinculado
+\siglaInstituicaoAvaliadorDois{UFCIMG} % Sigla da institução de ensino vinculado
 
 % Dados da ficha catalográfica
 \NumCatalog{A326m} % Disponibilizado pela biblioteca.
 \CDU{CDU 004.414.23} % Disponibilizado pela biblioteca.
 
 %% Abaixo, prencher com os dados da parte final da ficha catalografica
-\finalcatalog{1. Interpretador dinâmico. 2. Ensino de programação. 3. Compiladores. 4. Análise léxica. 5. Código intermediário. I. Mendes, Luís Augusto Mattos. II. Miranda, Eduardo Gabriel Reis. III. Interpretador dinâmico para ensino de programação: implementação de análise léxica e sintática, geração e interpretação de código intermediário em ambiente web.} % alterar com os dados do trabalho 
+\finalcatalog{1. Interpretador configurável. 2. Ensino de programação. 3. Compiladores. 4. Análise léxica. 5. Código intermediário. I. Mendes, Luís Augusto Mattos. II. Miranda, Eduardo Gabriel Reis. III. Interpretador para ensino de programação: implementação de análise léxica customizável e análise sintática, geração e interpretação de código intermediário em ambiente web.} % alterar com os dados do trabalho 
 
 
 % Pacotes para referência bibliográfica. Não alterar as linhas abaixo
@@ -262,7 +262,7 @@ A todos que, de alguma forma, contribuíram para esta conquista, meu muito obrig
 %\aplicaresumo
 
 
-\noindent Este trabalho tem como objetivo projetar, implementar e integrar o núcleo de tradução e execução de uma plataforma educacional web, no qual o próprio usuário define o vocabulário e as variantes da linguagem usada no ensino introdutório de programação. O projeto foi desenvolvido em coautoria: o texto complementar trata da IDE e da interface, e este documento trata do núcleo, com as análises léxica, sintática e semântica, a geração de código intermediário e a execução por um interpretador, e do serviço de \textit{back-end}. Quanto à metodologia, trata-se de uma pesquisa aplicada, de abordagem qualitativa e quantitativa, com objetivos exploratórios e descritivos. Os procedimentos foram divididos em seis etapas iterativas, que compreendem o levantamento de referências e de sistemas correlatos, a elicitação de requisitos e a modelagem do software, o desenvolvimento, o planejamento e a realização dos testes, as manutenções decorrentes dos testes e a disponibilização da plataforma na internet. Além dos testes automatizados, foram aplicados dois questionários. O primeiro foi respondido por oito especialistas, professores e profissionais que atuam ou já atuaram com programação; o outro foi aplicado a estudantes do ensino médio técnico em informática da UFCI-MG, Campus Leopoldina, após a demonstração da plataforma. Como resultado, o núcleo aplica, a cada análise, o vocabulário e as variantes escolhidos pelo usuário e expõe os \textit{tokens} e as instruções intermediárias que serão executadas, sendo reutilizado no servidor para corrigir exercícios. Os especialistas consideraram que o código intermediário exibido corresponde à execução e que as mensagens de erro são claras, e sugeriram que essas mensagens indiquem também como corrigir o erro. A maioria deles considerou suficientes as construções da linguagem para o ensino introdutório. A maioria dos estudantes declarou achar mais fácil de entender a versão de um programa escrita em português. Conclui-se que o núcleo torna viável investigar a personalização da sintaxe no ensino de programação; os dados coletados registram a percepção dos participantes.
+\noindent Este trabalho tem como objetivo projetar, implementar e integrar o núcleo de tradução e execução de uma plataforma educacional web, no qual o próprio usuário define o vocabulário e as variantes da linguagem usada no ensino introdutório de programação. O projeto foi desenvolvido em coautoria: o texto complementar trata da IDE, da interface e da avaliação com usuários, e este documento trata do núcleo, com as análises léxica, sintática e semântica, a geração de código intermediário e a execução por um interpretador, e do serviço de \textit{back-end}. A pergunta que orienta o trabalho é como construir um núcleo de tradução e execução, executável no navegador, em que o usuário configure o vocabulário da linguagem a cada análise sem que as fases posteriores à análise léxica dependam das palavras escolhidas. Quanto à metodologia, trata-se de uma pesquisa aplicada, de abordagem qualitativa e quantitativa, com objetivos exploratórios e descritivos. Os procedimentos foram divididos em seis etapas iterativas, que compreendem o levantamento de referências e de sistemas correlatos, a elicitação de requisitos e a modelagem do \textit{software}, o desenvolvimento, o planejamento e a realização dos testes, as manutenções decorrentes dos testes e a disponibilização da plataforma na internet. A verificação foi feita por testes automatizados organizados segundo a pirâmide de testes: 243 testes do núcleo, com 83,5\% de cobertura das linhas, e 188 testes do \textit{back-end}, com 98,4\% de cobertura das instruções, executados na integração contínua como condição para a implantação. Como resultado, o núcleo converte as palavras configuradas pelo usuário nos mesmos \textit{tokens} da forma canônica, de modo que a análise sintática, a análise semântica, a geração de código intermediário e o interpretador são os mesmos para qualquer vocabulário; as variantes de escrita, como o modo de blocos e de tipagem, são escolhidas entre alternativas já previstas na gramática. O núcleo expõe os \textit{tokens} e as instruções intermediárias que serão executadas e é reutilizado no servidor para corrigir exercícios com a linguagem configurada pelo aluno. Conclui-se que restringir a personalização do vocabulário à análise léxica permite oferecer linguagens configuráveis no ensino de programação sem duplicar as demais fases do tradutor.
 
 % Escrever o resumo do TCC. Este é um item obrigatório de acordo com a NBR 14724 \cite{bib:abnt14724}. 
 % Quanto a sua extensão os resumos devem ter de 150 a 500 palavras. 
@@ -272,7 +272,7 @@ A todos que, de alguma forma, contribuíram para esta conquista, meu muito obrig
 % As palavras-chave são inseridas abaixo do resumo com uma linha de 1,5 em branco separando-as.
 
 \noindent
-\textbf{Palavras-chave}: Interpretador dinâmico; Educação em Programação Introdutória; Programação Orientada à Linguagem; Ambiente de Programação Interativo; ensino-aprendizagem.
+\textbf{Palavras-chave}: Interpretador configurável; Educação em Programação Introdutória; Programação Orientada à Linguagem; Ambiente de Programação Interativo; ensino-aprendizagem.
 
 \end{resumo_cefetmg}
  
@@ -287,10 +287,10 @@ A todos que, de alguma forma, contribuíram para esta conquista, meu muito obrig
     \textbf{ABSTRACT} 
 \end{center} 
 
-This work aims to design, implement, and integrate the translation and execution core of a web educational platform, in which users define the vocabulary and the variants of the language used in introductory programming education. The project was developed jointly: the companion document addresses the IDE and the interface, whereas this document addresses the core, comprising lexical, syntactic, and semantic analysis, intermediate code generation, and execution by an interpreter, and the back-end service. Methodologically, this is applied research with a qualitative and quantitative approach and exploratory and descriptive objectives. The procedures were divided into six iterative stages: the survey of references and related systems, requirements elicitation and software modeling, development, test planning and execution, maintenance based on the test results, and the online release of the platform. In addition to the automated tests, two questionnaires were applied. The first was answered by eight experts, teachers and professionals who work or have worked with programming; the second was given to students of the technical high school program in computer science at UFCI-MG, Leopoldina Campus, after a demonstration of the platform. As a result, the core applies, at each analysis, the vocabulary and variants chosen by the user and exposes the tokens and the intermediate instructions that will be executed, and it is reused on the server to grade exercises. The experts considered that the displayed intermediate code matches the execution and that the error messages are clear, and suggested that these messages also indicate how to fix the error. Most of them considered the language constructs sufficient for introductory courses. Most students stated that the Portuguese version of a program was easier to understand. The core makes it feasible to investigate syntax customization in programming education; the data collected record the participants' perceptions.
+This work aims to design, implement, and integrate the translation and execution core of a web educational platform, in which users define the vocabulary and the variants of the language used in introductory programming education. The project was developed jointly: the companion document addresses the IDE, the interface, and the evaluation with users, whereas this document addresses the core, comprising lexical, syntactic, and semantic analysis, intermediate code generation, and execution by an interpreter, and the back-end service. The question guiding the work is how to build a translation and execution core, running in the browser, in which users configure the language vocabulary at each analysis without the phases after lexical analysis depending on the chosen words. Methodologically, this is applied research with a qualitative and quantitative approach and exploratory and descriptive objectives. The procedures were divided into six iterative stages: the survey of references and related systems, requirements elicitation and software modeling, development, test planning and execution, maintenance based on the test results, and the online release of the platform. Verification relied on automated tests organized according to the test pyramid: 243 core tests, with 83.5\% line coverage, and 188 back-end tests, with 98.4\% statement coverage, run in continuous integration as a condition for deployment. As a result, the core converts the words configured by the user into the same tokens as the canonical form, so that syntactic analysis, semantic analysis, intermediate code generation, and the interpreter are the same for any vocabulary; writing variants, such as the block and typing modes, are chosen among alternatives already provided by the grammar. The core exposes the tokens and the intermediate instructions that will be executed and is reused on the server to grade exercises with the language configured by the student. Restricting vocabulary customization to lexical analysis makes it possible to offer configurable languages in programming education without duplicating the other phases of the translator.
 
 \noindent
-\textbf{Keywords:} Dynamic Interpreter; Introductory Programming Education; Language-Oriented Programming; Interactive Programming Environment; Teaching-Learning.%Finalizadas por ponto e aplicaializadas por letra maiuscula.
+\textbf{Keywords:} Configurable Interpreter; Introductory Programming Education; Language-Oriented Programming; Interactive Programming Environment; Teaching-Learning.%Finalizadas por ponto e aplicaializadas por letra maiuscula.
 
   \end{otherlanguage*}
 \end{abstract_cefetmg}
@@ -379,10 +379,6 @@ This work aims to design, implement, and integrate the translation and execution
 \input{texto/apendice}                        % A a D
 \input{texto/apendice-semantica-ir}            % E: erros semânticos e instruções intermediárias
 \input{texto/apendice-repositorio}             % F: repositório e registros (ap:repositorio)
-\input{texto/apendice-formulario-especialistas} % G: formulário dos especialistas
-\input{texto/apendice-formulario-estudantes}  % H: formulário dos estudantes
-\input{texto/apendice-respostas}              % I: resumo das respostas (ap:respostas)
-\input{texto/anexos-termos}                   % Anexos A e B: TCLE e TALE
 
 %%% ---
 \end{document}

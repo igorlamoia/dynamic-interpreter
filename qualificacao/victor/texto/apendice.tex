@@ -1,7 +1,7 @@
 
 \chapter[APÊNDICE A -- PLANO DE TRABALHO: DIVISÃO DE RESPONSABILIDADES]{\parbox{0.9\textwidth}{\centering APÊNDICE A \textendash{} PLANO DE TRABALHO: DIVISÃO DE RESPONSABILIDADES}} \label{ap:plano}
 
-Este apêndice detalha a divisão de responsabilidades entre os dois autores, conforme a pré-proposta aprovada e o plano de trabalho aprovado pelo Colegiado do Curso de Engenharia de Computação da Universidade Federal de Ciência e Inovação de Minas Gerais (UFCI-MG), Campus Leopoldina.
+Este apêndice detalha a divisão de responsabilidades entre os dois autores, conforme a pré-proposta aprovada e o plano de trabalho aprovado pelo Colegiado do Curso de Engenharia de Computação da Universidade Federal de Ciência e Inovação de Minas Gerais (UFCIMG), Campus Leopoldina.
 
 \section{Atividades Desenvolvidas em Regime Colaborativo}
 
@@ -38,7 +38,7 @@ A partir da base técnica construída em conjunto, cada autor aprofundou sua an�
     \item Documentação do assistente de personalização da linguagem (\textit{wizard}), incluindo o modelo de etapas, a lógica de validação preventiva dos delimitadores de bloco e o mecanismo de pré-visualização em tempo real;
     \item Análise da experiência de uso da plataforma, dos contextos React que governam o estado da aplicação e das mediações pedagógicas oferecidas pela interface;
     \item Descrição, sob a ótica da interface, dos fluxos de submissão, correção automatizada de exercícios e gerenciamento de turmas;
-    \item Definição do protocolo de avaliação da experiência de uso, contemplando os instrumentos de coleta de \textit{feedback}, as métricas de usabilidade e os critérios de engajamento. O protocolo comum aos dois trabalhos foi aplicado a um painel de especialistas e complementado por uma sessão com estudantes, como relatado no Capítulo~\ref{cap:testes}.
+    \item Definição do protocolo de avaliação da experiência de uso, contemplando os instrumentos de coleta de \textit{feedback}, as métricas de usabilidade e os critérios de engajamento. O protocolo comum aos dois trabalhos foi aplicado a um painel de especialistas, entendidos como pessoas que atuam ou já atuaram com programação, como docentes de disciplinas da área ou como profissionais de desenvolvimento de \textit{software}, todos ex-alunos do CEFET-MG, atual UFCIMG.
 \end{itemize}
 
 \chapter[APÊNDICE B -- DOCUMENTAÇÃO DA API]{\parbox{0.9\textwidth}{\centering APÊNDICE B \textendash{} DOCUMENTAÇÃO DA API}} \label{ap:api}
@@ -79,7 +79,7 @@ Este apêndice reúne a relação dos recursos expostos pela API da plataforma. 
 
 \chapter[APÊNDICE C -- CASOS DE TESTE AUTOMATIZADOS]{\parbox{0.9\textwidth}{\centering APÊNDICE C \textendash{} CASOS DE TESTE AUTOMATIZADOS}} \label{ap:testes}
 
-Este apêndice resume a suíte de testes automatizados do núcleo do compilador, construída com o \textit{framework} Vitest. A suíte reúne \textbf{243 casos} distribuídos em 22 arquivos de teste, organizados de modo a refletir as camadas internas do projeto, conforme a Tabela~\ref{tab:testes-resumo}. Os casos estão disponíveis no repositório do projeto (\url{https://github.com/igorlamoia/ts-compilator-for-java}), no diretório \texttt{packages/compiler/src/tests}. Na execução de verificação realizada em 19 de outubro de 2026, o comando \texttt{npx vitest run}, a partir do pacote \texttt{compiler}, aprovou os 243 casos, sem falhas. O resultado foi registrado junto à execução do serviço Python (Apêndice~\ref{ap:repositorio}). Em 19 de setembro de 2026 a suíte tinha 224 casos em 21 arquivos (Apêndice~\ref{ap:repositorio}). A distribuição dos testes do serviço Python é apresentada na Tabela~\ref{tab:testes-backend}. O total deste apêndice refere-se somente ao compilador e documenta o estado da suíte na data da execução.
+Este apêndice resume a suíte de testes automatizados do núcleo do compilador, construída com o \textit{framework} Vitest. Na versão final do código, a suíte reúne \textbf{243 casos} distribuídos em 22 arquivos de teste, todos aprovados, sem falhas. Os testes cobrem 83,5\% das linhas, 82,3\% das instruções, 87,6\% das funções e 76,7\% dos desvios do código do núcleo, segundo o relatório de cobertura do Vitest. A Tabela~\ref{tab:testes-resumo} agrupa os casos pela camada do compilador que exercitam, e a Tabela~\ref{tab:testes-arquivos} lista cada arquivo, o nível da pirâmide de testes em que se enquadra (unidade ou integração) e o que verifica.
 
 \begin{table}[H]
     \centering
@@ -104,5 +104,41 @@ Este apêndice resume a suíte de testes automatizados do núcleo do compilador,
     \end{tabular}
     \legend{Fonte: Elaborado pelo autor.}
 \end{table}
+
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{5.2cm}|c|c|>{\raggedright\arraybackslash}p{6.0cm}|}
+\caption{Arquivos de teste do núcleo, nível na pirâmide de testes e o que cada um verifica.}\label{tab:testes-arquivos}\\
+\hline
+\textbf{Arquivo} & \textbf{Nível} & \textbf{Casos} & \textbf{O que verifica} \\\hline
+\endfirsthead
+\hline
+\textbf{Arquivo} & \textbf{Nível} & \textbf{Casos} & \textbf{O que verifica} \\\hline
+\endhead
+\footnotesize\path{tokens/index.spec.ts} & \footnotesize Unidade & \footnotesize 13 & \footnotesize Identificadores numéricos únicos dos \textit{tokens}, agrupamento por categoria e distinção entre igualdade comum e estrita. \\\hline
+\footnotesize\path{lexer/number.spec.ts} & \footnotesize Unidade & \footnotesize 23 & \footnotesize Literais inteiros, reais, hexadecimais e octais, inclusive no fim do código-fonte. \\\hline
+\footnotesize\path{lexer/string.spec.ts} & \footnotesize Unidade & \footnotesize 3 & \footnotesize Cadeias de caracteres e sequências de escape. \\\hline
+\footnotesize\path{lexer/comments.spec.ts} & \footnotesize Unidade & \footnotesize 3 & \footnotesize Comentários de linha e de bloco, preservando a contagem de linhas. \\\hline
+\footnotesize\path{lexer/switch.spec.ts} & \footnotesize Unidade & \footnotesize 1 & \footnotesize \textit{Tokens} de \texttt{switch}, \texttt{case}, \texttt{default} e dois-pontos. \\\hline
+\footnotesize\path{lexer/operator-word-aliases.spec.ts} & \footnotesize Unidade & \footnotesize 6 & \footnotesize Operadores em forma de palavra com os mesmos \textit{tokens} dos símbolos, e cedilha em lexemas personalizados. \\\hline
+\footnotesize\path{lexer/statement-terminator-config.spec.ts} & \footnotesize Unidade & \footnotesize 15 & \footnotesize Terminador de instrução configurável e rejeição de terminadores inválidos. \\\hline
+\footnotesize\path{lexer/block-delimiters.spec.ts} & \footnotesize Unidade & \footnotesize 6 & \footnotesize Delimitadores de bloco configurados convertidos nos \textit{tokens} das chaves e rejeição de delimitadores inválidos. \\\hline
+\footnotesize\path{lexer/indentation-tokens.spec.ts} & \footnotesize Unidade & \footnotesize 3 & \footnotesize \textit{Tokens} de nova linha, indentação e recuo no modo de blocos por indentação. \\\hline
+\footnotesize\path{lexer/indentation-errors.spec.ts} & \footnotesize Unidade & \footnotesize 5 & \footnotesize Erros de indentação: chaves no modo por indentação, mistura de tabulações e espaços e unidade de recuo inconsistente. \\\hline
+\footnotesize\path{language-rules.spec.ts} & \footnotesize Unidade & \footnotesize 2 & \footnotesize Resumo das regras do compilador, independente da linguagem configurada. \\\hline
+\footnotesize\path{grammar/typing-mode.spec.ts} & \footnotesize Integração & \footnotesize 25 & \footnotesize Programas aceitos ou rejeitados nos modos com e sem declaração de tipo. \\\hline
+\footnotesize\path{grammar/semicolon.spec.ts} & \footnotesize Integração & \footnotesize 27 & \footnotesize Terminador obrigatório, opcional e por nova linha. \\\hline
+\footnotesize\path{grammar/block-delimiters.spec.ts} & \footnotesize Integração & \footnotesize 2 & \footnotesize Programas com delimitadores de bloco configurados. \\\hline
+\footnotesize\path{grammar/indentation-config.spec.ts} & \footnotesize Integração & \footnotesize 3 & \footnotesize Programas no modo de blocos por indentação. \\\hline
+\footnotesize\path{grammar/switch-stmt.spec.ts} & \footnotesize Integração & \footnotesize 3 & \footnotesize Código intermediário do \texttt{switch}, com e sem \texttt{break}. \\\hline
+\footnotesize\path{grammar/switch-errors.spec.ts} & \footnotesize Integração & \footnotesize 3 & \footnotesize Rejeição de rótulos de \texttt{case} repetidos ou inválidos e de \texttt{case} fora do \texttt{switch}. \\\hline
+\footnotesize\path{grammar/switch-context.spec.ts} & \footnotesize Integração & \footnotesize 2 & \footnotesize Associação de \texttt{break} e \texttt{continue} à estrutura correta. \\\hline
+\footnotesize\path{grammar/type-semantics.spec.ts} & \footnotesize Integração & \footnotesize 77 & \footnotesize Verificação de tipos, avisos de conversão, ternário, incremento, decremento, atribuições compostas e execução com palavras-chave personalizadas. \\\hline
+\footnotesize\path{grammar/debug-source-metadata.spec.ts} & \footnotesize Integração & \footnotesize 6 & \footnotesize Posição no código-fonte associada às instruções geradas, usada na depuração. \\\hline
+\footnotesize\path{interpreter/debug-execution-core.spec.ts} & \footnotesize Integração & \footnotesize 3 & \footnotesize Execução completa, limite de passos e variáveis inexistentes. \\\hline
+\footnotesize\path{interpreter/debug-session.spec.ts} & \footnotesize Integração & \footnotesize 12 & \footnotesize Depuração passo a passo: pontos de parada, avanço e valores das variáveis. \\\hline
+\multicolumn{2}{|l|}{\footnotesize\textbf{Total}} & \footnotesize\textbf{243} & \\\hline
+\end{longtable}
+\vspace{-0.8\baselineskip}
+\begin{center}\footnotesize Fonte: Elaborado pelo autor a partir da suíte de testes do pacote \texttt{compiler}.\end{center}
 
 \input{texto/dicionario-dados}
