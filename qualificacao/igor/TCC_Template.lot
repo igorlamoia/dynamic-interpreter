@@ -1,25 +1,25 @@
 \babel@toc {brazil}{}\relax 
-\contentsline {table}{\numberline {3.1}{\ignorespaces Recursos das ferramentas de iniciação em programação e da plataforma proposta.}}{35}{table.caption.41}%
-\contentsline {table}{\numberline {3.2}{\ignorespaces Recursos dos projetos de construção de compiladores e da plataforma proposta.}}{36}{table.caption.42}%
-\contentsline {table}{\numberline {4.1}{\ignorespaces Materiais e ferramentas utilizados no trabalho.}}{38}{table.caption.46}%
-\contentsline {table}{\numberline {5.1}{\ignorespaces Elementos da linguagem passíveis de redefinição pelo usuário.}}{46}{table.caption.58}%
-\contentsline {table}{\numberline {5.2}{\ignorespaces Requisitos funcionais da plataforma.}}{47}{table.caption.59}%
-\contentsline {table}{\numberline {5.3}{\ignorespaces Requisitos não funcionais da plataforma.}}{48}{table.caption.60}%
-\contentsline {table}{\numberline {5.4}{\ignorespaces Configurações predefinidas disponíveis no seletor da IDE.}}{60}{table.caption.189}%
-\contentsline {table}{\numberline {6.1}{\ignorespaces Ocorrências reportadas pelo axe no recorte do assistente.}}{88}{table.caption.303}%
-\contentsline {table}{\numberline {6.2}{\ignorespaces Blocos do formulário dos participantes, procedência e número de itens.}}{91}{table.caption.307}%
-\contentsline {table}{\numberline {6.3}{\ignorespaces Atividades declaradas pelos respondentes do painel e elementos da linguagem que personalizaram (respostas múltiplas, oito respondentes).}}{97}{table.caption.313}%
-\contentsline {table}{\numberline {6.4}{\ignorespaces Bloco de avaliação dos recursos (escala de 1 a 5; ``não usei'' contado à parte).}}{98}{table.caption.315}%
-\contentsline {table}{\numberline {6.5}{\ignorespaces Bloco de uso em sala de aula, respondido por quem leciona (escala de 1 a 5; ``não se aplica'' contado à parte).}}{100}{table.caption.317}%
-\contentsline {table}{\numberline {6.6}{\ignorespaces Blocos de potencial pedagógico e de utilidade e intenção de uso (escala de 1 a 5; ``não sei'' contado à parte).}}{103}{table.caption.320}%
-\contentsline {table}{\numberline {6.7}{\ignorespaces Itens de risco (escala de 1 a 5, em que concordar aponta um problema).}}{105}{table.caption.322}%
-\contentsline {table}{\numberline {B.1}{\ignorespaces Cronograma de desenvolvimento do trabalho de conclusão de curso.}}{122}{table.caption.337}%
-\contentsline {table}{\numberline {C.1}{\ignorespaces Caminhos do repositório citados no texto.}}{123}{table.caption.339}%
-\contentsline {table}{\numberline {C.2}{\ignorespaces Revisões do código citadas no texto.}}{123}{table.caption.340}%
-\contentsline {table}{\numberline {D.1}{\ignorespaces Resumo dos registros de execução dos testes.}}{125}{table.caption.342}%
-\contentsline {table}{\numberline {D.2}{\ignorespaces Casos de ponta a ponta aprovados em 19 de setembro de 2026, por arquivo.}}{126}{table.caption.343}%
-\contentsline {table}{\numberline {F.1}{\ignorespaces Perfil dos respondentes do formulário dos participantes (oito respondentes).}}{136}{table.caption.433}%
-\contentsline {table}{\numberline {F.2}{\ignorespaces Itens do SUS (escala de 1 a 5) e escore final; desvio padrão do escore: 16,5.}}{137}{table.caption.434}%
-\contentsline {table}{\numberline {F.3}{\ignorespaces Pares do UEQ-S em valores brutos (escala de 1 a 7).}}{137}{table.caption.435}%
-\contentsline {table}{\numberline {F.4}{\ignorespaces Bloco de qualidade técnica (escala de 1 a 5; ``não sei'' contado à parte).}}{137}{table.caption.436}%
-\contentsline {table}{\numberline {F.5}{\ignorespaces Perguntas de múltipla escolha do formulário dos participantes.}}{138}{table.caption.437}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces Recursos das ferramentas de iniciação em programação e da plataforma proposta.}}{31}{table.caption.40}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Recursos dos projetos de construção de compiladores e da plataforma proposta.}}{32}{table.caption.41}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Materiais e ferramentas utilizados no trabalho.}}{34}{table.caption.45}%
+\contentsline {table}{\numberline {5.1}{\ignorespaces Elementos da linguagem passíveis de redefinição pelo usuário.}}{44}{table.caption.60}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Requisitos funcionais da plataforma.}}{45}{table.caption.61}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Requisitos não funcionais da plataforma.}}{46}{table.caption.62}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Configurações predefinidas disponíveis no seletor da IDE.}}{60}{table.caption.132}%
+\contentsline {table}{\numberline {6.1}{\ignorespaces Ocorrências reportadas pelo axe no recorte do assistente.}}{84}{table.caption.205}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces Blocos do formulário dos participantes, procedência e número de itens.}}{86}{table.caption.209}%
+\contentsline {table}{\numberline {6.3}{\ignorespaces Atividades declaradas pelos respondentes do painel e elementos da linguagem que personalizaram (respostas múltiplas, oito respondentes).}}{93}{table.caption.215}%
+\contentsline {table}{\numberline {6.4}{\ignorespaces Bloco de avaliação dos recursos (escala de 1 a 5; ``não usei'' contado à parte).}}{94}{table.caption.217}%
+\contentsline {table}{\numberline {6.5}{\ignorespaces Bloco de uso em sala de aula, respondido por quem leciona (escala de 1 a 5; ``não se aplica'' contado à parte).}}{96}{table.caption.219}%
+\contentsline {table}{\numberline {6.6}{\ignorespaces Blocos de potencial pedagógico e de utilidade e intenção de uso (escala de 1 a 5; ``não sei'' contado à parte).}}{98}{table.caption.222}%
+\contentsline {table}{\numberline {6.7}{\ignorespaces Itens de risco (escala de 1 a 5, em que concordar aponta um problema).}}{100}{table.caption.224}%
+\contentsline {table}{\numberline {B.1}{\ignorespaces Cronograma de desenvolvimento do trabalho de conclusão de curso.}}{115}{table.caption.239}%
+\contentsline {table}{\numberline {C.1}{\ignorespaces Caminhos do repositório citados no texto.}}{116}{table.caption.241}%
+\contentsline {table}{\numberline {C.2}{\ignorespaces Revisões do código citadas no texto.}}{116}{table.caption.242}%
+\contentsline {table}{\numberline {D.1}{\ignorespaces Resumo dos registros de execução dos testes.}}{118}{table.caption.244}%
+\contentsline {table}{\numberline {D.2}{\ignorespaces Casos de ponta a ponta aprovados em 19 de setembro de 2026, por arquivo.}}{119}{table.caption.245}%
+\contentsline {table}{\numberline {F.1}{\ignorespaces Perfil dos respondentes do formulário dos participantes (oito respondentes).}}{129}{table.caption.335}%
+\contentsline {table}{\numberline {F.2}{\ignorespaces Itens do SUS (escala de 1 a 5) e escore final; desvio padrão do escore: 16,5.}}{130}{table.caption.336}%
+\contentsline {table}{\numberline {F.3}{\ignorespaces Pares do UEQ-S em valores brutos (escala de 1 a 7).}}{130}{table.caption.337}%
+\contentsline {table}{\numberline {F.4}{\ignorespaces Bloco de qualidade técnica (escala de 1 a 5; ``não sei'' contado à parte).}}{130}{table.caption.338}%
+\contentsline {table}{\numberline {F.5}{\ignorespaces Perguntas de múltipla escolha do formulário dos participantes.}}{131}{table.caption.339}%

@@ -1,0 +1,106 @@
+\subsubsection{Percurso ilustrativo de criação de linguagem pelo estudante}
+\label{subsec:jornada-criacao-linguagem}
+
+Para mostrar como as escolhas do assistente se encadeiam, considere um estudante que deseja escrever programas com comandos em português. Ele começa por uma configuração livre, ajusta o vocabulário e as regras de escrita, confere o resultado e salva a linguagem para usá-la na IDE. As capturas a seguir mostram as telas das sete etapas, registradas com configurações diferentes; cada imagem ilustra a ação disponível naquele ponto do percurso.
+
+Na etapa de identidade, o estudante escolhe um ponto de partida e informa um nome para reconhecer sua linguagem posteriormente (Figura~\ref{fig:jornada-identidade}). A prévia à direita mostra a aparência inicial do código e acompanha as escolhas feitas ao longo do assistente.
+
+\begin{figure}[H]
+    \centering
+    \caption{Etapa 1: escolha do ponto de partida e identificação da linguagem.}
+    \label{fig:jornada-identidade}
+    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Figuras/Etapas/etapa1.png}
+    \legend{Fonte: Elaborado pelo autor.}
+\end{figure}
+
+Em entrada e saída, ele pode trocar os nomes dos comandos usados para ler dados e mostrar resultados, observando na prévia como essas palavras aparecerão em um programa (Figura~\ref{fig:jornada-entrada-saida}).
+
+\begin{figure}[H]
+    \centering
+    \caption{Etapa 2: escolha dos comandos de entrada e saída.}
+    \label{fig:jornada-entrada-saida}
+    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Figuras/Etapas/etapa2.png}
+    \legend{Fonte: Elaborado pelo autor.}
+\end{figure}
+
+Na etapa de tipagem, o estudante escolhe entre declarar tipos explicitamente ou usar uma declaração genérica (Figura~\ref{fig:jornada-tipagem-modo}). Se optar por tipos explícitos, pode definir as palavras usadas para declarar inteiros, decimais, valores lógicos e textos (Figura~\ref{fig:jornada-tipagem-vocabulario}).
+
+\begin{figure}[H]
+    \centering
+    \caption{Etapa 3: escolha do modo de declaração de variáveis.}
+    \label{fig:jornada-tipagem-modo}
+    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio,trim=0 0 0 70bp,clip]{Figuras/Etapas/etapa3_1.png}
+    \legend{Fonte: Elaborado pelo autor.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \caption{Etapa 3: personalização das palavras usadas nos tipos explícitos.}
+    \label{fig:jornada-tipagem-vocabulario}
+    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Figuras/Etapas/etapa3_2.png}
+    \legend{Fonte: Elaborado pelo autor.}
+\end{figure}
+
+Em estrutura, o estudante define como os blocos são marcados, por delimitadores ou por indentação (Figura~\ref{fig:jornada-estrutura-blocos}). Também escolhe se cada instrução deve terminar com um símbolo e se os arranjos têm tamanho fixo ou variável (Figura~\ref{fig:jornada-estrutura-instrucoes}). Essas opções alteram a forma de escrever o programa que será aceito pela IDE.
+
+\begin{figure}[H]
+    \centering
+    \caption{Etapa 4: escolha da forma de delimitar blocos.}
+    \label{fig:jornada-estrutura-blocos}
+    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Figuras/Etapas/etapa4_1.png}
+    \legend{Fonte: Elaborado pelo autor.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \caption{Etapa 4: opções de término de instrução e de tamanho dos arranjos.}
+    \label{fig:jornada-estrutura-instrucoes}
+    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Figuras/Etapas/etapa4_2.png}
+    \legend{Fonte: Elaborado pelo autor.}
+\end{figure}
+
+Na etapa de operadores, ele pode substituir os literais lógicos e escrever operadores por palavras, como \texttt{e}, \texttt{ou} e \texttt{nao}. A tela reúne os campos e a prévia para comparar a escrita escolhida com a original (Figura~\ref{fig:jornada-operadores}).
+
+\begin{figure}[H]
+    \centering
+    \caption{Etapa 5: personalização de valores lógicos e operadores.}
+    \label{fig:jornada-operadores}
+    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Figuras/Etapas/etapa5_1.png}
+    \legend{Fonte: Elaborado pelo autor.}
+\end{figure}
+
+Na etapa de fluxo, o estudante escolhe as palavras de decisões, laços e comandos de controle, como as usadas em condições e repetições. As três capturas registram partes da mesma tela, percorridas pela rolagem (Figuras~\ref{fig:jornada-fluxo-decisoes} a~\ref{fig:jornada-fluxo-comandos}).
+
+\begin{figure}[H]
+    \centering
+    \caption{Etapa 6: palavras de decisão e controle de fluxo.}
+    \label{fig:jornada-fluxo-decisoes}
+    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Figuras/Etapas/etapa6_1.png}
+    \legend{Fonte: Elaborado pelo autor.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \caption{Etapa 6: palavras de repetição.}
+    \label{fig:jornada-fluxo-lacos}
+    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Figuras/Etapas/etapa6_2.png}
+    \legend{Fonte: Elaborado pelo autor.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \caption{Etapa 6: comandos de retorno e interrupção de laços.}
+    \label{fig:jornada-fluxo-comandos}
+    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Figuras/Etapas/etapa6_3.png}
+    \legend{Fonte: Elaborado pelo autor.}
+\end{figure}
+
+Por fim, a revisão reúne o nome, as regras escolhidas, o vocabulário e uma comparação entre exemplos de código antes e depois da personalização (Figura~\ref{fig:jornada-revisao}). O estudante pode voltar para corrigir uma escolha ou concluir o assistente. A linguagem salva passa a estar disponível no seletor da IDE, onde poderá ser aplicada à edição e à execução de programas, descritas nas seções seguintes.
+
+\begin{figure}[H]
+    \centering
+    \caption{Etapa 7: revisão da linguagem antes de concluir a criação.}
+    \label{fig:jornada-revisao}
+    \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{Figuras/Etapas/etapa7.png}
+    \legend{Fonte: Elaborado pelo autor.}
+\end{figure}

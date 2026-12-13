@@ -8,7 +8,7 @@ As descrições de código deste capítulo referem-se ao repositório do projeto
 O planejamento seguiu a pirâmide de testes apresentada na Subseção~\ref{subsec:testes-tdd}: muitos testes pequenos e rápidos na base, que verificam módulos isolados, e menos testes nos níveis superiores, que exercitam a aplicação inteira e são mais lentos e mais caros de manter \cite{vocke2018pyramid}. Cada nível ficou com um objeto, uma ferramenta e uma forma de execução:
 
 \begin{itemize}
-    \item Testes unitários: verificam funções e módulos da IDE e do compilador sem interface, como a configuração da linguagem, a validação das personalizações e a persistência no armazenamento local. Usam o \textit{framework} Vitest e ficam, em geral, em arquivos com sufixo \texttt{.spec.ts} ao lado dos módulos que verificam; alguns ficam em diretórios \texttt{\_\_tests\_\_}.
+    \item Testes unitários: verificam funções e módulos da IDE sem interface, como a configuração da linguagem, a validação das personalizações e a persistência no armazenamento local. Usam o \textit{framework} Vitest e ficam, em geral, em arquivos com sufixo \texttt{.spec.ts} ao lado dos módulos que verificam; alguns ficam em diretórios \texttt{\_\_tests\_\_}.
     \item Testes de integração de componentes: verificam componentes React da IDE em conjunto com seus \textit{contexts} e \textit{hooks}, como os componentes do assistente, a depuração e as submissões. Também usam Vitest, com o \textit{jsdom} simulando o ambiente do navegador, e ficam em arquivos com sufixo \texttt{.spec.tsx} próximos aos componentes.
     \item Testes de ponta a ponta (E2E, do inglês \textit{end-to-end}): verificam fluxos completos no navegador, com o front-end, o serviço FastAPI e o banco PostgreSQL em execução. Usam o Playwright Test com o Chromium e ficam no pacote \texttt{packages/e2e}. Foram escritos com o auxílio do Claude Code, conforme a Subseção~\ref{subsec:uso-ia}.
     \item Verificação técnica da interface: verifica, na primeira etapa do assistente de personalização, a navegação por teclado, a adaptação a larguras de computador e de celular e as regras de acessibilidade que uma ferramenta automática consegue avaliar. Usa o Playwright para conduzir o navegador e o axe-core para a análise.
@@ -20,45 +20,12 @@ Os testes unitários, de integração e E2E também foram planejados para rodar 
 \section{Testes automatizados}
 \label{sec:testes-automatizados}
 
-Os testes automatizados verificam o código da IDE e do compilador nos três níveis do planejamento e rodam também na integração contínua. A verificação técnica do assistente usa as mesmas ferramentas de automação do navegador e fecha esta seção.
+Os testes automatizados apresentados aqui verificam a IDE e seus fluxos de integração nos três níveis do planejamento e rodam também na integração contínua. A verificação técnica do assistente usa as mesmas ferramentas de automação do navegador e fecha esta seção. Os testes específicos do núcleo de tradução são tratados no trabalho complementar.
 
 \subsection{Testes unitários e de integração}
 \label{sec:testes-unitarios}
 
-A revisão de 16 de setembro de 2026 registrou 139 aprovações em 28 arquivos selecionados pelo comando de testes da IDE, além de seis verificações executadas separadamente. Após os merges, a configuração passou a descobrir arquivos \texttt{.spec.ts} e \texttt{.spec.tsx} em toda a árvore de fontes, mantendo oito exclusões explícitas de testes do assistente ainda pendentes de atualização. Em 19 de setembro de 2026, a execução local do comando \texttt{npm test} do pacote aprovou 274 testes em 54 arquivos. Em 19 de outubro, o mesmo comando aprovou 312 testes em 60 arquivos, sem falhas, com as mesmas oito exclusões (Apêndice~\ref{ap:verificacao}). Entre os arquivos novos estão os testes do menu da IDE, do painel de linguagem, dos arquivos iniciais e do cartão de turma do professor. A ampliação documenta o conjunto executado, sem representar a execução dos arquivos excluídos ou uma medição de cobertura total. O pacote E2E não foi executado na revisão de outubro, porque depende dos serviços em execução; o resultado mais recente dele é o de 19 de setembro, descrito na Seção~\ref{subsec:resultado-e2e}.
-
-A preparação do ambiente de testes passou a incluir uma implementação de armazenamento em memória quando o armazenamento global não fornece as operações esperadas, além de substitutos para APIs de rolagem e consulta de mídia ausentes no ambiente simulado. A nova execução não exigiu o ajuste manual de armazenamento registrado na revisão anterior. Esses substitutos viabilizam os testes dos componentes, mas não reproduzem o cálculo de layout de um navegador real.
-
-Para tornar concreta essa estratégia, a Figura~\ref{lst:teste-storage} apresenta um recorte de dois casos que verificam a persistência da customização, construção sobre a qual repousa a continuidade da linguagem escolhida pelo usuário entre recarregamentos da página. Os auxiliares e algumas asserções foram omitidos para abreviar a listagem; o arquivo original contém a verificação completa. O primeiro caso verifica a normalização do nome da linguagem em uma chave de armazenamento; o segundo, que a gravação permite recuperar a linguagem pelo identificador.
-
-\begin{figure}[H]
-\centering
-\caption{Casos de teste da persistência da linguagem personalizada (\texttt{keyword-language-storage.spec.ts}).}
-\label{lst:teste-storage}
-\begin{lstlisting}[language=typescript]
-describe("keyword-language-storage", () => {
-  beforeEach(() => { localStorage.clear(); });
-
-  it("slugifies the language name for localStorage keys", () => {
-    expect(slugifyLanguageName("  Minha Linguagem++  "))
-      .toBe("minha-linguagem");
-    expect(slugifyLanguageName("JAVA   MM")).toBe("java-mm");
-  });
-
-  it("persists the saved language in the registry, active key, "
-   + "and runtime customization", () => {
-    const savedLanguage = createSavedLanguage();
-
-    saveSavedKeywordLanguage(savedLanguage);
-
-    expect(loadSavedKeywordLanguage(savedLanguage.slug))
-      .toEqual(savedLanguage);
-  });
-});
-\end{lstlisting}
-\legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
+Os testes unitários e de integração verificaram a configuração das linguagens, sua persistência local e os componentes da IDE, incluindo o assistente de personalização. Na execução registrada em 19 de outubro de 2026, foram aprovados 312 testes em 60 arquivos, sem falhas (Apêndice~\ref{ap:verificacao}). O resultado corresponde aos casos executados; oito arquivos de testes do assistente ainda estavam excluídos da configuração e, portanto, não compõem essa contagem.
 
 \input{texto/testes-e2e}
 

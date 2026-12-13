@@ -6,14 +6,14 @@ Esta seção descreve a implementação da interface e sua integração com o n�
 \subsection{Interpretador}
 \label{sec:interpretador-nucleo}
 
-O interpretador constitui o núcleo de tradução comum a este projeto e foi desenvolvido de forma colaborativa pelos dois autores, Victor de Souza Vilela da Silva e Igor Lamoia Queiroz, conforme a divisão de responsabilidades registrada no Apêndice~\ref{ap:plano}. Implementado em TypeScript e consumido pela IDE como dependência local, conforme descrito na Seção~\ref{sec:arquitetura-plataforma}, o núcleo encadeia as fases de análise léxica, análise sintática, geração de código intermediário em três endereços e execução pelo interpretador, recebendo dinamicamente a configuração da linguagem definida pelo usuário (palavras-chave, operadores em forma de palavra, literais booleanos, delimitadores de bloco e terminador de instrução).
+O interpretador constitui o núcleo de tradução comum a este projeto e foi desenvolvido de forma colaborativa pelos dois autores, Victor de Souza Vilela da Silva e Igor Lamoia Queiroz, conforme a divisão de responsabilidades registrada no Apêndice~\ref{ap:plano}. Implementado em TypeScript e consumido pela IDE como dependência local, conforme descrito na Seção~\ref{sec:arquitetura-plataforma}, o núcleo encadeia as fases de análise léxica, análise sintática, geração de código intermediário em três endereços e execução pelo interpretador, recebendo a configuração da linguagem definida pelo usuário a cada análise (palavras-chave, operadores em forma de palavra, literais booleanos, delimitadores de bloco e terminador de instrução).
 
 Por se tratar da base técnica compartilhada entre os dois textos, o detalhamento interno de cada fase do núcleo, incluindo as estratégias de varredura léxica, a análise sintática por descida recursiva, a geração de código de três endereços e o funcionamento do interpretador, é objeto do trabalho complementar de autoria de Victor de Souza Vilela da Silva. Este texto concentra-se na forma como a IDE aciona e integra esse núcleo, detalhada nas seções seguintes.
 
 \subsection{Customização de \textit{Tokens} e Sintaxe}
 \label{sec:customizacao-dinamica}
 
-A funcionalidade central da plataforma, que consiste na possibilidade de o usuário personalizar dinamicamente a sintaxe e o vocabulário da linguagem, foi materializada em um conjunto coordenado de componentes, \textit{contexts} e utilitários. O elemento central dessa funcionalidade é o \texttt{KeywordContext}, um \textit{context} do React que mantém, em memória e na camada de armazenamento local do navegador, o estado completo da customização ativa, incluindo o mapeamento de palavras-chave personalizadas, os operadores em forma de palavra, os literais booleanos, os delimitadores de bloco e o terminador de instrução.
+A funcionalidade central da plataforma, que consiste na possibilidade de o usuário personalizar a sintaxe e o vocabulário da linguagem, foi materializada em um conjunto coordenado de componentes, \textit{contexts} e utilitários. O elemento central dessa funcionalidade é o \texttt{KeywordContext}, um \textit{context} do React que mantém, em memória e na camada de armazenamento local do navegador, o estado completo da customização ativa, incluindo o mapeamento de palavras-chave personalizadas, os operadores em forma de palavra, os literais booleanos, os delimitadores de bloco e o terminador de instrução.
 
 O contrato técnico que sustenta a customização é definido pelo módulo \texttt{config.ts} do pacote \texttt{compiler}, que declara, por meio de tipos TypeScript, todos os elementos da linguagem passíveis de personalização. A Figura~\ref{lst:lexer-config} apresenta esses tipos, que funcionam como a interface formal entre a camada de interface, responsável pela coleta das preferências do usuário, e o núcleo do tradutor, responsável pela aplicação da configuração no momento da varredura léxica.
 
@@ -58,67 +58,13 @@ export type LexerConfig = {
 
 A definição de quais elementos da linguagem seriam exibidos como configuráveis foi guiada pelos achados empíricos de \citeonline{stefik2013}, segundo os quais a sintaxe tradicional derivada da família C atua como uma barreira significativa para estudantes iniciantes. Foram disponibilizadas para customização as palavras-chave de declarações de tipo (\texttt{int}, \texttt{float}, \texttt{bool}, \texttt{string}), de controle de fluxo (\texttt{if}, \texttt{else}, \texttt{for}, \texttt{while}, \texttt{break}, \texttt{continue}, \texttt{return}, \texttt{switch}, \texttt{case}), as operações de entrada e saída (\texttt{print}, \texttt{scan}), os operadores lógicos (\texttt{\&\&}, \texttt{||}, \texttt{!}) e relacionais (\texttt{==}, \texttt{!=}, \texttt{>}, \texttt{>=}, \texttt{<}, \texttt{<=}), os literais booleanos (\texttt{true}, \texttt{false}), os delimitadores de bloco (chaves ou indentação) e o terminador de instrução. Essas opções abrangem precisamente os elementos que oneram a carga cognitiva inicial discutidos por \citeonline{stefik2013}, mantendo intactos os aspectos estruturais responsáveis pela consistência das demais fases do compilador.
 
-A consolidação do estado da customização no \texttt{KeywordContext} é exposta às demais camadas da aplicação por meio do utilitário \texttt{buildLexerConfig}, apresentado na Figura~\ref{lst:build-lexer-config}. Esse utilitário traduz o estado em memória, contendo os mapeamentos de palavras-chave, os operadores, os literais booleanos, os delimitadores de bloco e o terminador de instrução, em um descritor compatível com o tipo \texttt{LexerConfig} do pacote \texttt{compiler}, atuando como a fronteira efetiva entre o estado da interface e a invocação do tradutor.
-
-\begin{figure}[htbp]
-\centering
-\caption{Utilitário \texttt{buildLexerConfig} do \texttt{KeywordContext}, que materializa a configuração corrente em um descritor consumível pelo lexer.}
-\label{lst:build-lexer-config}
-\begin{lstlisting}[language=typescript]
-const buildKeywordMap = useCallback((): Record<string, number> => {
-  const map: Record<string, number> = {};
-  for (const m of customization.mappings) {
-    map[m.custom] = m.tokenId;
-  }
-  return map;
-}, [customization.mappings]);
-
-const buildLexerConfig = useCallback((): IDECompilerConfigPayload => {
-  return buildLexerConfigFromCustomization(customization);
-}, [customization]);
-\end{lstlisting}
-\legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-A interface de customização foi implementada como um assistente progressivo no formato \textit{wizard}, materializado no componente \texttt{keyword-customizer}, que conduz o usuário por etapas independentes, cada uma responsável por um aspecto específico da personalização. O fluxo é controlado pelo \texttt{wizard-model}, que mantém o estado de navegação e valida cada passo antes de permitir o avanço. A declaração formal das etapas do assistente é apresentada na Figura~\ref{lst:wizard-steps}, na qual cada elemento do arranjo \texttt{WIZARD\_STEPS} associa um identificador, um título exibido na barra de progresso, uma descrição textual e um ícone semântico, oferecendo ao usuário um mapa visual contínuo do fluxo de personalização.
-
-\begin{figure}[htbp]
-\centering
-\caption{Declaração do arranjo \texttt{WIZARD\_STEPS}, que organiza as etapas do assistente de personalização.}
-\label{lst:wizard-steps}
-\begin{lstlisting}[language=typescript]
-export const WIZARD_STEPS = [
-  { id: "identity",  title: "Identidade",
-    description: "Escolha o ponto de partida da linguagem.",
-    icon: "fingerprint" },
-  { id: "IO",        title: "Entrada/Saida",
-    description: "Defina saida, leitura e a linguagem das variaveis.",
-    icon: "cable" },
-  { id: "types",     title: "Tipagem",
-    description: "Defina leitura, escrita e o vocabulario usado para declarar variaveis.",
-    icon: "book-open-text" },
-  { id: "structure", title: "Estrutura",
-    description: "Configure blocos, delimitadores e o fim das instrucoes.",
-    icon: "blocks" },
-  { id: "rules",     title: "Operadores",
-    description: "Ajuste os operadores, literais booleanos e regras de decisao.",
-    icon: "sigma" },
-  { id: "flow",      title: "Fluxo",
-    description: "Customize o vocabulario de controle.",
-    icon: "route" },
-  { id: "review",    title: "Revisao",
-    description: "Confira o resumo final antes de salvar.",
-    icon: "clipboard-check" },
-] as const;
-\end{lstlisting}
-\legend{Fonte: Elaborado pelo autor.}
-\end{figure}
+As escolhas feitas no assistente compõem a configuração ativa da linguagem, aplicada pela IDE sempre que o programa é analisado ou executado. O assistente organiza essas escolhas em sete etapas: identidade, entrada e saída, tipagem, estrutura, operadores, fluxo e revisão. A interface mostra o progresso e verifica as opções informadas antes de permitir o avanço entre as etapas.
 
 A cada alteração proposta pelo usuário, o componente \texttt{preview-builder} produz, em tempo real, um trecho de código exemplificativo que reflete a customização corrente, oferecendo uma visualização imediata do impacto das mudanças sobre a aparência dos programas. A Figura~\ref{lst:preview-builder} ilustra a função \texttt{buildDelimiterSnippet}, responsável por interpolar, em um molde fixo, as palavras-chave e os delimitadores efetivamente escolhidos pelo usuário, produzindo um trecho ilustrativo com a configuração corrente.
 
 \begin{figure}[H]
 \centering
-\caption{Função \texttt{buildDelimiterSnippet}, que gera o \textit{preview} dinâmico exibido durante a personalização.}
+\caption{Função \texttt{buildDelimiterSnippet}, que atualiza a pré-visualização exibida durante a personalização.}
 \label{lst:preview-builder}
 \begin{lstlisting}[language=typescript]
 export function buildDelimiterSnippet(
@@ -142,46 +88,9 @@ export function buildDelimiterSnippet(
 
 A pré-visualização permite inspecionar a escrita resultante antes de salvar a configuração. A avaliação desse recurso pelo painel de participantes é apresentada na Seção~\ref{sec:resultado-assistente}.
 
-A validação das customizações é centralizada em um conjunto de funções utilitárias dedicadas, hospedadas no diretório \texttt{contexts/keyword/keyword-validator.ts}. A função \texttt{validateCustomKeyword} garante que palavras-chave personalizadas atendam às restrições léxicas elementares e não colidam entre si; \texttt{validateBlockDelimiters} verifica a consistência dos delimitadores de bloco. Toda a verificação ocorre de forma preventiva, no momento da alteração pelo usuário, impedindo que configurações inválidas sejam persistidas ou propagadas ao analisador léxico, em conformidade com os princípios de detecção precoce de erros discutidos por \citeonline{cooper2012}.
+Ao personalizar a linguagem, o assistente verifica as palavras-chave e os delimitadores informados antes de salvar a configuração. Ele identifica, por exemplo, palavras repetidas, delimitadores iguais e conflitos com termos reservados, e apresenta uma mensagem para que o usuário corrija a escolha. Essa verificação antecipa erros comuns durante a criação da linguagem, conforme o princípio de detecção precoce de erros discutido por \citeonline{cooper2012}. Alguns delimitadores formados por sinais de pontuação ainda podem ser aceitos pelo assistente sem serem reconhecidos como uma unidade pelo interpretador; essa limitação é discutida no trabalho complementar.
 
-A Figura~\ref{lst:validate-delimiters} ilustra a estratégia de verificação aplicada aos delimitadores de bloco. A função encadeia as restrições elementares (ambos os delimitadores preenchidos, ausência de espaços, distinção entre o delimitador de abertura e o de fechamento e ausência de colisão com palavras reservadas), devolvendo, em caso de violação, a mensagem internacionalizada correspondente. Até setembro, a segunda verificação exigia forma de identificador, com \texttt{WORD\_REGEX}. Ela foi trocada por \texttt{DELIMITER\_REGEX}, que recusa apenas espaços, para que a predefinição livre do assistente pudesse informar as próprias chaves como delimitadores. Com isso a interface aceita também delimitadores como \texttt{<:} e \texttt{:>}, que o analisador léxico do núcleo não reconhece como um único \textit{token}; a limitação está descrita no texto complementar. Quando todas as restrições são atendidas, a função retorna \texttt{null}, sinalizando à interface que a configuração pode ser persistida.
-
-\begin{figure}[htbp]
-\centering
-\caption{Função \texttt{validateBlockDelimiters}, responsável pela verificação preventiva dos delimitadores de bloco.}
-\label{lst:validate-delimiters}
-\begin{lstlisting}[language=typescript]
-export function validateBlockDelimiters(
-  value: BlockDelimiters,
-): string | null {
-  const open = value.open.trim();
-  const close = value.close.trim();
-
-  if (!open && !close) return null;
-  if (!open || !close) {
-    return ui.validation_fill_delimiters;
-  }
-
-  if (!DELIMITER_REGEX.test(open) || !DELIMITER_REGEX.test(close)) {
-    return ui.validation_invalid_delimiter_format;
-  }
-
-  if (open === close) {
-    return ui.validation_delimiters_must_differ;
-  }
-
-  if (
-    ORIGINAL_KEYWORDS.includes(open) ||
-    ORIGINAL_KEYWORDS.includes(close)
-  ) {
-    return ui.validation_delimiters_reserved;
-  }
-
-  return null;
-}
-\end{lstlisting}
-\legend{Fonte: Elaborado pelo autor.}
-\end{figure}
+\input{texto/jornada-criacao-linguagem}
 
 \subsubsection{Linguagens predefinidas e identidade da configuração}
 
@@ -197,42 +106,18 @@ A IDE oferece quatro linguagens prontas no seletor, definidas em \texttt{lib/def
 \hline
 \textbf{Configuração} & \textbf{Blocos} & \textbf{Tipagem e arranjos} & \textbf{Terminador} \\\hline
 Portugol & \texttt{inicio}/\texttt{fim} & Tipos explícitos; arranjos fixos & Ponto e vírgula obrigatório \\\hline
-Python-like & Indentação & Sem declaração explícita de tipo; arranjos dinâmicos & Opcional no fim da linha \\\hline
+Python-like & Indentação & Sem declaração explícita de tipo; arranjos de tamanho variável & Opcional no fim da linha \\\hline
 C-like & Chaves & Tipos explícitos; arranjos fixos & Ponto e vírgula obrigatório \\\hline
-Ruby-like & \texttt{do}/\texttt{end} & Sem declaração explícita de tipo; arranjos dinâmicos & Opcional no fim da linha \\\hline
+Ruby-like & \texttt{do}/\texttt{end} & Sem declaração explícita de tipo; arranjos de tamanho variável & Opcional no fim da linha \\\hline
 \end{tabular}
 \legend{Fonte: Elaborado pelo autor a partir de \texttt{default-languages.ts}.}
 \end{table}
 
-O \textit{hook} \texttt{useLanguageChoices} reúne essas quatro opções com as linguagens locais do visitante ou com o acervo remoto do usuário autenticado. Selecionar uma opção predefinida aplica sua configuração e grava a escolha no armazenamento local, sem criar uma linguagem no banco. Para uma linguagem remota, o \textit{hook} recupera o detalhe e solicita a atualização da linguagem ativa pela API. As predefinições do seletor são distintas dos pontos de partida do assistente, definidos em \texttt{wizard-model.ts}, que incluem também as opções livre e inspirada no vocabulário mineiro.
+O seletor reúne as quatro configurações predefinidas e as linguagens criadas pelo usuário. A escolha de uma predefinição é mantida no navegador; usuários autenticados também podem recuperar linguagens salvas em sua conta. Essas opções prontas são diferentes dos pontos de partida oferecidos pelo assistente de criação, que inclui as opções livre e inspirada no vocabulário mineiro.
 
-A persistência da customização foi modelada em duas camadas complementares. As configurações ativas no editor são salvas localmente, no \textit{localStorage} do navegador, por meio do utilitário \texttt{keyword-language-storage}, garantindo que o estado da personalização sobreviva ao recarregamento da página e à navegação entre rotas da aplicação. Linguagens nomeadas e exportadas pelo usuário, por sua vez, são persistidas no \textit{back-end} via API, viabilizando o compartilhamento entre dispositivos e a vinculação de linguagens específicas a exercícios oferecidos pelo professor. O utilitário \texttt{language-creator-navigation} orquestra as transições entre as etapas de criação, gravação e ativação de linguagens, mantendo coesão entre o estado em memória, o estado no \textit{localStorage} e o estado remoto.
+A linguagem ativa fica armazenada no navegador para que a personalização continue disponível após recarregar a página ou navegar pela plataforma. Usuários autenticados podem salvar linguagens no servidor, retomá-las em outros dispositivos e vinculá-las aos exercícios propostos pelo professor. Ao criar, salvar ou selecionar uma linguagem, a plataforma mantém a configuração exibida na IDE em consonância com a escolha do usuário.
 
-Por fim, o impacto visual imediato da customização sobre o editor Monaco é mediado pela função \texttt{updateJavaMMKeywords}. Essa função reconstrói dinamicamente a gramática léxica registrada no editor cada vez que o \texttt{KeywordContext} sinaliza uma alteração na customização, refletindo de imediato o realce de sintaxe, a sugestão automática de palavras-chave e a documentação contextual exibida pelo Monaco. A Figura~\ref{lst:update-monaco} apresenta sua assinatura, evidenciando o desacoplamento entre o módulo de personalização e o módulo de edição: a função recebe a instância do Monaco, o conjunto atualizado de mapeamentos e as opções de linguagem, delegando à função interna \texttt{registerJavaMMLanguage} o registro completo do dialeto sob o identificador \texttt{java--}. Essa abordagem evita a necessidade de reinicializar o editor a cada mudança e preserva a instância do editor durante a personalização.
-
-\begin{figure}[htbp]
-\centering
-\caption{Função \texttt{updateJavaMMKeywords}, ponto de integração entre o estado da customização e o Monaco Editor.}
-\label{lst:update-monaco}
-\begin{lstlisting}[language=typescript]
-export const JAVAMM_LANGUAGE_ID = "java--";
-
-export type JavaMMKeywordMapping = {
-  original: string;
-  custom: string;
-  tokenId: number;
-};
-
-export function updateJavaMMKeywords(
-  monaco: typeof monacoEditor,
-  keywordMappings: JavaMMKeywordMapping[],
-  options: JavaMMLanguageOptions = {},
-) {
-  registerJavaMMLanguage(monaco, keywordMappings, options);
-}
-\end{lstlisting}
-\legend{Fonte: Elaborado pelo autor.}
-\end{figure}
+As alterações da linguagem também aparecem de imediato no editor Monaco. O realce de sintaxe, as sugestões de palavras-chave e a ajuda contextual acompanham o vocabulário escolhido, sem reiniciar o editor ou interromper a edição do programa.
 
 \subsection{Edição de Código e Sistema de Arquivos Virtual}
 \label{sec:edicao-codigo}
@@ -260,7 +145,7 @@ A Figura~\ref{fig:ide-execucao} mostra a IDE na área de resolução de exercíc
 
 A invocação das análises do compilador a partir da IDE foi modelada por meio de \textit{hooks} dedicados que encapsulam toda a interação entre a camada de interface e o núcleo de tradução. Diferentemente da estratégia adotada por ferramentas como a plataforma Laila, discutida no Capítulo~\ref{cap:trabalhos-relacionados}, na qual o código submetido pelo usuário é encaminhado a um serviço remoto para processamento, neste trabalho a execução das análises foi modelada inteiramente no navegador, sem intermediação de rotas HTTP. Essa decisão arquitetural foi viabilizada pela organização \textit{monorepo} descrita na Seção~\ref{sec:arquitetura-plataforma}, que permite à IDE consumir o pacote \texttt{compiler} como dependência local e instanciar suas classes diretamente no contexto de execução do cliente.
 
-O \textit{hook} \texttt{useLexerAnalyse} concentra a orquestração da fase léxica. A cada solicitação do usuário, o \textit{hook} recupera o código-fonte corrente, consulta o \texttt{KeywordContext} para obter a configuração ativa da linguagem dinâmica, normaliza o mapeamento efetivo de palavras-chave por meio do utilitário \texttt{buildEffectiveKeywordMap} e instancia uma nova classe \texttt{Lexer} do pacote \texttt{compiler}, passando como parâmetros o mapa de palavras-chave personalizadas, os operadores em forma de palavra, os literais booleanos, o terminador de instrução, os delimitadores de bloco e o \textit{locale} ativo. A varredura é então executada pelo método \texttt{scanTokens}, e a coleção de \textit{tokens} resultante, juntamente com eventuais avisos e mensagens informativas coletadas pelo sistema de \textit{issues}, é devolvida diretamente ao componente que originou a invocação, sem qualquer ida ao servidor.
+O \textit{hook} \texttt{useLexerAnalyse} concentra a orquestração da fase léxica. A cada solicitação do usuário, o \textit{hook} recupera o código-fonte corrente, consulta o \texttt{KeywordContext} para obter a configuração ativa da linguagem, normaliza o mapeamento efetivo de palavras-chave por meio do utilitário \texttt{buildEffectiveKeywordMap} e instancia uma nova classe \texttt{Lexer} do pacote \texttt{compiler}, passando como parâmetros o mapa de palavras-chave personalizadas, os operadores em forma de palavra, os literais booleanos, o terminador de instrução, os delimitadores de bloco e o \textit{locale} ativo. A varredura é então executada pelo método \texttt{scanTokens}, e a coleção de \textit{tokens} resultante, juntamente com eventuais avisos e mensagens informativas coletadas pelo sistema de \textit{issues}, é devolvida diretamente ao componente que originou a invocação, sem qualquer ida ao servidor.
 
 A Figura~\ref{lst:run-lexer} evidencia essa instanciação direta. Observa-se a importação do símbolo \texttt{Lexer} a partir do pacote local \texttt{@ts-compilator-for-java/compiler}, viabilizada pela organização em \textit{monorepo}, e a construção do analisador com a configuração derivada do \texttt{KeywordContext}, sem qualquer chamada HTTP intermediária.
 
@@ -306,9 +191,7 @@ Os \textit{tokens} obtidos por essa execução local são renderizados na IDE co
 
 O \textit{hook} \texttt{useIntermediatorCode} segue uma abordagem análoga. Após reaproveitar a tabela de \textit{tokens} produzida pela fase léxica, o \textit{hook} instancia um \texttt{TokenIterator} e aciona o analisador sintático diretamente no cliente, integrado a um \texttt{Emitter} responsável pela geração das instruções de código intermediário em três endereços. A lista de instruções resultante é igualmente exibida na IDE em um painel dedicado, permitindo ao estudante inspecionar a tradução do código-fonte para uma forma de representação intermediária. Essa execução também ocorre integralmente no navegador, sem qualquer requisição HTTP intermediária.
 
-A escolha por executar as análises léxica e sintática diretamente no cliente, em vez de delegá-las ao servidor por meio de rotas internas do Next.js, atende a três objetivos correlacionados. Primeiro, minimiza a latência percebida pelo usuário, ao eliminar o ciclo de requisição e resposta exigido por uma arquitetura cliente-servidor convencional. Segundo, permite acionar edição, análise e interpretação sem uma requisição ao serviço de persistência, após o carregamento da aplicação. Terceiro, simplifica a manutenção do código, uma vez que a lógica do compilador é consumida como dependência direta, sem necessidade de empacotamento, serialização ou conversão de tipos entre cliente e servidor. As rotas HTTP do servidor Next.js, situadas sob o caminho \texttt{/api}, atendem à validação automatizada de submissões e a recursos como busca de imagens de linguagem, conforme detalhado na Seção~\ref{sec:sistema-correcao}.
-
-Por fim, o \textit{hook} \texttt{use-api-queries} consolida, por meio do \textit{TanStack React Query}, todas as consultas relacionadas a turmas, exercícios, listas de exercícios e submissões, oferecendo cache automático, revalidação em segundo plano e tratamento padronizado de erros para toda a aplicação. Essas consultas, distintamente das análises locais discutidas anteriormente, envolvem comunicação remota com o serviço de persistência, mantendo claras as fronteiras entre a execução local do compilador e o consumo de recursos do Ambiente Virtual de Aprendizagem.
+A IDE analisa e executa o código no navegador, permitindo que o usuário teste programas e veja os resultados sem esperar uma resposta do servidor a cada ação. A plataforma consulta o servidor para obter e guardar dados de turmas, exercícios e submissões. A validação das submissões enviadas pelo aluno também ocorre no servidor, como descrito na Seção~\ref{sec:sistema-correcao}.
 
 A Figura~\ref{fig:ide-analise-lexica} mostra o início da sequência de \textit{tokens} produzida para o mesmo programa. Cada cartão traz a categoria do \textit{token}, seu código numérico, a linha, a coluna e o lexema lido. O lexema \texttt{numero\_inteiro} recebe o código 21, o mesmo de \texttt{int}, e \texttt{inicio} é classificado como abre chaves: o analisador reconhece as palavras configuradas e as associa aos \textit{tokens} canônicos da linguagem.
 
@@ -329,9 +212,7 @@ A execução dos programas foi modelada de modo que as operações \texttt{print
 
 Na depuração, a função \texttt{appendOutputLines} acumula os fragmentos de saída mantendo o estado da linha aberta. Fragmentos sem quebra de linha são concatenados, enquanto as sequências de fim de linha são normalizadas. Assim, a chegada de um novo fragmento durante um passo de execução não cria, por si só, uma linha adicional no terminal.
 
-O núcleo compartilhado também passou a oferecer igualdade estrita (\texttt{===}) e expressão condicional ternária (\texttt{condicao ? valorA : valorB}). A igualdade estrita e os símbolos do ternário não integram os campos de operadores em forma de palavra do assistente atual.
-
-O nome \textit{modo tipado} designa a exigência de declarar tipos de variáveis e funções; não significa que todas as operações rejeitem conversões implícitas. Nesse modo, atribuições e retornos são verificados em relação aos tipos declarados, mas uma expressão \texttt{float} atribuída a \texttt{int} gera aviso na análise e tem a parte fracionária descartada na execução. Uma atribuição de \texttt{string} a \texttt{int} também pode gerar aviso na análise, mas causa erro se a instrução for executada. Além disso, a igualdade não estrita (\texttt{==}) admite coerção entre operandos de tipos diferentes, enquanto \texttt{===} exige tipos coincidentes. No \textit{modo sem declaração explícita de tipos}, antes chamado de \textit{modo não tipado}, as declarações usam uma palavra genérica e as variáveis podem receber valores de tipos diferentes; os valores ainda possuem tipos durante a execução. Assim, a linguagem admite coerções em ambos os modos e não deve ser descrita como fortemente tipada no sentido de proibir conversões implícitas. A interface consome os avisos e erros pelos mesmos canais usados pelas demais construções.
+O nome \textit{modo tipado} designa a exigência de declarar tipos de variáveis e funções; não significa que todas as operações rejeitem conversões implícitas. Nesse modo, atribuições e retornos são verificados em relação aos tipos declarados, mas uma expressão \texttt{float} atribuída a \texttt{int} gera aviso na análise e tem a parte fracionária descartada na execução. Uma atribuição de \texttt{string} a \texttt{int} também pode gerar aviso na análise, mas causa erro se a instrução for executada.
 
 No exemplo da Figura~\ref{fig:ide-execucao}, o programa escreve ``Digite um numero:'', recebe 7 pelo terminal, imprime \texttt{IMPAR} e o terminal registra o início e o fim da execução.
 
@@ -342,7 +223,7 @@ Para garantir que mensagens de erro sejam pedagogicamente úteis, mesmo quando a
 \subsection{Sistema de Correção e Avaliação Automatizada}
 \label{sec:sistema-correcao}
 
-A plataforma incorpora um subsistema de avaliação automatizada relacionado ao ciclo de submissão e veredito documentado pelo Beecrowd \cite{beecrowd2026faq}, materializado pela rota \texttt{/api/submissions/validate}. A modelagem do fluxo de submissão de exercícios partiu da estrutura conceitual desses juízes, mas foi adaptada ao contexto da linguagem dinâmica: enquanto os juízes tradicionais exigem que o aluno se adapte à sintaxe rígida de uma linguagem comercial, a plataforma proposta permite que cada exercício carregue sua própria configuração da linguagem, podendo, inclusive, restringir o aluno a um vocabulário específico definido pelo professor.
+A plataforma incorpora um subsistema de avaliação automatizada relacionado ao ciclo de submissão e veredito documentado pelo Beecrowd \cite{beecrowd2026faq}, materializado pela rota \texttt{/api/submissions/validate}. A modelagem do fluxo de submissão de exercícios partiu da estrutura conceitual desses juízes, mas foi adaptada ao contexto da linguagem configurável: enquanto os juízes tradicionais exigem que o aluno se adapte à sintaxe rígida de uma linguagem comercial, a plataforma proposta permite que cada exercício carregue sua própria configuração da linguagem, podendo, inclusive, restringir o aluno a um vocabulário específico definido pelo professor.
 
 
 Entre as entidades persistidas estão \texttt{User}, \texttt{Class}, \texttt{Exercise}, \texttt{ExerciseList}, \texttt{Submission} e \texttt{Language}. A linguagem armazena a configuração do vocabulário e das variantes gramaticais; não se resume à imagem utilizada como identificação visual. Exercícios e listas podem definir uma política aberta ou vincular uma linguagem obrigatória, e a submissão registra uma cópia da configuração utilizada. O FastAPI e o SQLAlchemy mantêm esses registros, enquanto o \textit{TanStack React Query} gerencia consultas e atualização de dados na interface.
@@ -419,14 +300,10 @@ Os componentes obtêm o texto de duas formas. A maioria chama a função \texttt
 
 Dois conteúdos didáticos acompanham o idioma escolhido. O primeiro são os arquivos iniciais da IDE, declarados em \texttt{defaultFiles.ts}: a área de trabalho não começa vazia, mas com uma árvore que reproduz a estrutura de um tradutor, em que cada arquivo traz um texto comentado sobre a fase correspondente. Ao trocar de idioma esses arquivos são reescritos, com uma exceção: o arquivo do programa do próprio estudante é preservado, para que a troca não descarte o trabalho já feito. O segundo é a amostra de linguagem exibida no painel lateral, montada pela função \texttt{buildHelloWorldSample} a partir da personalização ativa; os identificadores e as cadeias do exemplo também vêm do pacote de idioma, de modo que um exemplo em português não apresente nomes de variáveis em inglês.
 
-A cobertura, porém, é parcial. Os componentes foram contados como os arquivos \texttt{.tsx} de \texttt{components}, \texttt{views} e \texttt{pages} que importam \texttt{i18n}. Na revisão de 22 de setembro, 56 dos 180 componentes da interface usavam o mecanismo de tradução. Na versão de 19 de outubro, contados da mesma forma, são 98 de 187. O total de componentes aumentou de 180 para 187 porque a interface ganhou sete arquivos entre as duas versões, e nenhum foi removido: os dois componentes dos tutoriais, a página Sobre, o diálogo de regras do compilador e o painel da IDE na correção de submissões, descritos na Seção~\ref{sec:orientacao-usuario} e na Subseção~\ref{subsec:correcao-professor}, e dois componentes visuais de \texttt{components/ui}. Nesse intervalo passaram a ser traduzidos as listas e o catálogo de exercícios, as telas de submissão e de linguagens, o cadastro e a entrada no sistema.
-
-O \texttt{AuthContext} recupera o perfil autenticado e o utilitário \texttt{auth-cookies} mantém o token em um \textit{cookie} acessível por JavaScript. A interface distingue os papéis administrador, professor, aluno e comunidade, e o modelo de dados inclui ainda um papel interno de sistema.
-
 \subsection{Recursos de Orientação ao Usuário}
 \label{sec:orientacao-usuario}
 
-A revisão de outubro acrescentou recursos que explicam a plataforma a quem a usa pela primeira vez: tutoriais guiados, um diálogo com um exemplo da linguagem ativa, um diálogo com as regras do compilador e uma página sobre o projeto. Nenhum deles altera a linguagem configurada ou a execução dos programas.
+A revisão de outubro acrescentou recursos que explicam a plataforma a quem a usa pela primeira vez: tutoriais guiados, um diálogo com um exemplo da linguagem ativa e um diálogo com as regras do compilador. Nenhum deles altera a linguagem configurada ou a execução dos programas.
 
 \subsubsection{Tutoriais guiados}
 \label{subsec:tutoriais}
@@ -503,22 +380,5 @@ O diálogo de regras, aberto na mesma tela, apresenta os trechos com \texttt{int
     \caption{Diálogo de regras do compilador aberto com a linguagem Didática em Português ativa.}
     \label{fig:dialogo-regras}
     \includegraphics[width=\textwidth,height=0.34\textheight,keepaspectratio]{IDE/regras_compilador.png}
-    \legend{Fonte: Elaborado pelo autor.}
-\end{figure}
-
-\subsubsection{Página Sobre}
-\label{subsec:pagina-sobre}
-
-A página \texttt{/about}, aberta pelo ícone de informação do rodapé, apresenta o projeto como trabalho de conclusão de curso. Ela traz os autores, a área, quatro destaques da plataforma e uma galeria com quatro capturas de tela: a IDE, o painel de \textit{tokens}, a criação de linguagem e o painel do professor. Como as demais telas novas, a página obtém seus textos dos arquivos de idioma.
-
-
-
-A Figura~\ref{fig:pagina-sobre} mostra a parte inicial da página, com o título do projeto, a descrição, os autores, a área e a primeira imagem da galeria.
-
-\begin{figure}[htbp]
-    \centering
-    \caption{Página Sobre.}
-    \label{fig:pagina-sobre}
-    \includegraphics[width=\textwidth,height=0.36\textheight,keepaspectratio]{Sobre/pagina_sobre.png}
     \legend{Fonte: Elaborado pelo autor.}
 \end{figure}

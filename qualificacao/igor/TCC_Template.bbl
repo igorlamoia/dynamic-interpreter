@@ -106,6 +106,13 @@ Dispon{\'\i}vel em:
   \url{https://csteachers.org/learn-about-the-new-quorum-studio/}. Acesso em:
   12 set. 2026.}
 
+\bibitem[Lesk e Schmidt 1975]{lesk1975lex}
+\abntrefinfo{Lesk e Schmidt}{LESK; SCHMIDT}{1975}
+{LESK, M.~E.; SCHMIDT, E. \textbf{Lex: A Lexical Analyzer Generator}. 1975.
+Dispon{\'\i}vel em:
+  \url{https://wolfram.schneider.org/bsd/7thEdManVol2/lex/lex.pdf}. Acesso em:
+  11 dez. 2026.}
+
 \bibitem[Likert 1932]{likert1932}
 \abntrefinfo{Likert}{LIKERT}{1932}
 {LIKERT, R. A technique for the measurement of attitudes.
@@ -269,11 +276,6 @@ Dispon{\'\i}vel em:
   syntax.
 \textbf{ACM Transactions on Computing Education}, ACM, v.~13, n.~4, 2013.}
 
-\bibitem[Sweller 1988]{sweller1988}
-\abntrefinfo{Sweller}{SWELLER}{1988}
-{SWELLER, J. Cognitive load during problem solving: effects on learning.
-\textbf{Cognitive Science}, v.~12, n.~2, p. 257--285, 1988.}
-
 \bibitem[Ueyama 2020]{ueyama2020}
 \abntrefinfo{Ueyama}{UEYAMA}{2020}
 {UEYAMA, R. \textbf{chibicc: A small C compiler}. 2020.
@@ -286,19 +288,6 @@ Dispon{\'\i}vel em: \url{https://github.com/rui314/chibicc}. Acesso em: 12 set.
   Inova{\c{c}}{\~a}o Tecnol{\'o}gica na Educa{\c{c}}{\~a}o, 2026.
 Dispon{\'\i}vel em: \url{https://univali-lite.github.io/Portugol-Studio/}.
   Acesso em: 12 set. 2026.}
-
-\bibitem[{VERCEL} 2026a]{nextapi2026}
-\abntrefinfo{{VERCEL}}{{VERCEL}}{2026a}
-{{VERCEL}. \textbf{API Routes}. 2026a.
-Dispon{\'\i}vel em:
-  \url{https://nextjs.org/docs/pages/building-your-application/routing/api-routes}.
-  Acesso em: 12 set. 2026.}
-
-\bibitem[{VERCEL} 2026b]{nextpages2026}
-\abntrefinfo{{VERCEL}}{{VERCEL}}{2026b}
-{{VERCEL}. \textbf{Pages Router}. 2026b.
-Dispon{\'\i}vel em: \url{https://nextjs.org/docs/pages}. Acesso em: 12 set.
-  2026.}
 
 \bibitem[Vocke 2018]{vocke2018pyramid}
 \abntrefinfo{Vocke}{VOCKE}{2018}

@@ -2,12 +2,12 @@
 \section{Modelagem da Plataforma}
 \label{cap:modelagem}
 
-Esta seção reúne os modelos elaborados para a plataforma. A Subseção~\ref{sec:casos-de-uso} apresenta o diagrama de casos de uso, a Subseção~\ref{sec:arquitetura-plataforma} descreve a implantação e a Subseção~\ref{sec:modelo-dados} apresenta o modelo do banco de dados.
+Esta seção reúne o diagrama de casos de uso, os requisitos derivados dos fluxos representados, a implantação da plataforma e o modelo de dados. A Subseção~\ref{sec:casos-de-uso} apresenta os atores e as tarefas oferecidas; a Subseção~\ref{sec:escopo-requisitos} especifica o que a solução deve fazer; as Subseções~\ref{sec:arquitetura-plataforma} e~\ref{sec:modelo-dados} descrevem a organização técnica necessária para atender a esses requisitos.
 
 \subsection{Diagrama de Casos de Uso}
 \label{sec:casos-de-uso}
 
-Um diagrama de casos de uso mostra um conjunto de casos de uso, os atores e os relacionamentos entre eles. Na UML, esse diagrama é usado para organizar e modelar o comportamento de um sistema tal como ele é percebido de fora, isto é, o que o sistema oferece a quem o utiliza, sem descrever como cada funcionalidade é implementada \cite{booch2006uml}. Cada caso de uso representa uma tarefa que envolve interação com o sistema, e os atores podem ser pessoas ou outros sistemas \cite{sommerville2018}. Neste trabalho, o diagrama serviu para delimitar os fluxos da plataforma e para derivar os requisitos apresentados no Capítulo~\ref{cap:proposta}.
+Um diagrama de casos de uso mostra um conjunto de casos de uso, os atores e os relacionamentos entre eles. Na UML, esse diagrama é usado para organizar e modelar o comportamento de um sistema tal como ele é percebido de fora, isto é, o que o sistema oferece a quem o utiliza, sem descrever como cada funcionalidade é implementada \cite{booch2006uml}. Cada caso de uso representa uma tarefa que envolve interação com o sistema, e os atores podem ser pessoas ou outros sistemas \cite{sommerville2018}. Neste trabalho, o diagrama serviu para delimitar os fluxos da plataforma e para derivar os requisitos apresentados na Subseção~\ref{sec:escopo-requisitos}.
 
 A Figura~\ref{fig:casos-de-uso} apresenta os fluxos da plataforma e os quatro atores que interagem com ela. Suas ações são explicadas após o diagrama.
 
@@ -100,6 +100,8 @@ A Figura~\ref{fig:casos-de-uso} apresenta os fluxos da plataforma e os quatro at
 
 O Visitante usa a plataforma sem conta: pode cadastrar-se, autenticar-se, usar a IDE e criar linguagens personalizadas, mas a linguagem criada fica apenas no armazenamento local do navegador. O Usuário autenticado acrescenta o gerenciamento do perfil, a gravação das linguagens no servidor e o compartilhamento e a importação de linguagens da comunidade. O Aluno e o Professor são especializações do Usuário autenticado: herdam os casos de uso dele e acrescentam, respectivamente, a participação em turmas, com consulta e submissão de exercícios, e a gestão pedagógica de turmas, exercícios e listas.
 
+\input{texto/proposta}
+
 \subsection{Implantação e Organização da Plataforma}
 \label{sec:arquitetura-plataforma}
 
@@ -109,13 +111,13 @@ O \textit{front-end} foi implementado com o \textit{framework} Next.js, em sua a
 
 A camada de \textit{back-end} foi implementada em Python sobre o \textit{framework} FastAPI, escolhido pelas características de alto desempenho, validação automática via \textit{Pydantic} e geração automatizada de documentação OpenAPI discutidas por \citeonline{fastapi2026}. A persistência foi sustentada pelo ORM SQLAlchemy assíncrono, com versionamento de \textit{schema} via Alembic, isolando o modelo de dados das regras de negócio em conformidade com os princípios de Arquitetura Limpa apresentados por \citeonline{martin_clean}. Essa separação mantém o modelo de persistência confinado a uma camada própria, de modo que o núcleo de compilação e a interface web não dependam diretamente do banco de dados nem de suas particularidades. Não se trata de minimizar a importância da persistência, mas de restringir seu alcance: mudanças no esquema ou no mecanismo de armazenamento não devem propagar-se para as regras de tradução nem para a camada de apresentação.
 
-O diagrama de implantação da Figura~\ref{fig:arquitetura-plataforma} situa a execução em quatro nós. No dispositivo do usuário, o navegador executa a IDE e o núcleo TypeScript para analisar e interpretar o programa do editor. No servidor da aplicação, o \texttt{docker-compose.yml} define um contêiner Next.js, que também reutiliza o núcleo na validação de submissões, e um contêiner FastAPI, responsável pela autenticação e pelos recursos persistentes. O serviço FastAPI consulta o PostgreSQL no endereço configurado por \texttt{DB\_HOST}; a configuração não determina, por si só, se o banco está no mesmo servidor físico. Após o carregamento da aplicação, as análises locais não exigem uma chamada ao serviço para cada execução; isso não garante o carregamento inicial da plataforma sem conexão.
+O diagrama de implantação da Figura~\ref{fig:arquitetura-plataforma} representa quatro nós lógicos: o dispositivo do usuário, o servidor de aplicação, o serviço de \textit{back-end} e o banco de dados. No navegador, a IDE e o núcleo TypeScript analisam e interpretam o programa do editor. O contêiner Next.js, definido no \texttt{docker-compose.yml}, serve a aplicação e também reutiliza o núcleo na validação de submissões. O contêiner FastAPI atende às requisições de autenticação e aos recursos persistentes, inclusive os usados na consulta de exercícios e no registro das submissões. Esse serviço consulta o PostgreSQL no endereço configurado por \texttt{DB\_HOST}. A separação dos nós no diagrama expressa suas responsabilidades e não determina que estejam em servidores físicos distintos. Após o carregamento da aplicação, as análises locais não exigem uma chamada ao serviço para cada execução; isso não garante o carregamento inicial da plataforma sem conexão.
 
 \begin{figure}[htbp]
     \centering
     \caption[Implantação da plataforma.]{Diagrama de implantação da plataforma: nós de execução e comunicação.}
     \label{fig:arquitetura-plataforma}
-    \resizebox{\linewidth}{!}{\input{Figuras/arquitetura-atual.tex}}
+    \resizebox{!}{0.58\textheight}{\input{Figuras/arquitetura-atual.tex}}
     \legend{Fonte: Elaborado pelo autor.}
 \end{figure}
 
@@ -126,7 +128,9 @@ Cabe explicitar quais padrões de projeto foram efetivamente empregados nessa or
 \subsection{Modelo de Dados}
 \label{sec:modelo-dados}
 
-As atividades, os dados dos alunos e as linguagens personalizadas ficam em um banco de dados relacional PostgreSQL, acessado apenas pelo serviço de \textit{back-end}. As tabelas são definidas pelos modelos do ORM SQLAlchemy, e o esquema é versionado por migrações do Alembic. A Figura~\ref{fig:esquema-banco} mostra as onze tabelas de domínio, os tipos dos campos exibidos e as referências entre elas. Para manter o diagrama legível, os demais atributos aparecem resumidos; sua função é descrita a seguir e o dicionário completo está no trabalho complementar.
+Embora a análise e a execução dos programas ocorram no navegador, a plataforma precisa conservar contas, turmas, linguagens salvas e submissões para que professores e alunos retomem suas atividades. O modelo de dados organiza esses registros e os vínculos entre eles.
+
+As atividades, os dados dos alunos e as linguagens personalizadas ficam em um banco de dados relacional PostgreSQL, acessado apenas pelo serviço de \textit{back-end}. As tabelas são definidas pelos modelos do ORM SQLAlchemy, e o esquema é versionado por migrações do Alembic. A Figura~\ref{fig:esquema-banco} mostra as onze tabelas de domínio, os tipos dos campos exibidos e as referências entre elas.
 
 \begin{figure}[htbp]
     \centering
